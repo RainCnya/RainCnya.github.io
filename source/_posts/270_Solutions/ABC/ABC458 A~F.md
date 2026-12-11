@@ -1,5 +1,6 @@
 ---
-title: '[Solution] ABC458 A~F'
+title: 'ABC458 A~F'
+status: reviewed
 categories:
   - 270_Solutions
   - ABC

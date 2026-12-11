@@ -1,5 +1,5 @@
 ---
-title: '[Solution] 2025_CCPC_Chongqing'
+title: '2025_CCPC_Chongqing'
 categories:
   - 270_Solutions
 abbrlink: e02d7750

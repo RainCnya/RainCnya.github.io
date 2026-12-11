@@ -1,9 +1,9 @@
 ---
-title: '[Solution] NKSummer4'
+title: NKSummer4
 status: reviewed
 categories:
   - 270_Solutions
-  - NKSummer
+  - HDS_NKS
 abbrlink: cf59853
 date: 2026-07-29 00:00:00
 updated: 2026-07-29 00:00:00

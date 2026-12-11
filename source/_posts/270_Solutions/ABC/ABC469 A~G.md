@@ -1,5 +1,5 @@
 ---
-title: '[Solution] ABC469 A~G'
+title: 'ABC469 A~G'
 status: reviewed
 categories:
   - 270_Solutions

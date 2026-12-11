@@ -1,5 +1,5 @@
 ---
-title: '[Solution] 2022_CCPC_Final'
+title: '2022_CCPC_Final'
 categories:
   - 270_Solutions
 abbrlink: 4767817a

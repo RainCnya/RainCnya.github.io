@@ -2,6 +2,7 @@
 title: HDSpring4
 categories:
   - 270_Solutions
+  - HDS_NKS
 abbrlink: bbf66394
 date: 2026-04-12 00:00:00
 ---
