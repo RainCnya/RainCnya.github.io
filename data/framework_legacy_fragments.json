@@ -18773,7 +18773,7 @@
     },
     "_posts/240_Math/01_数学语言与证明/01_集合.md": {
       "route": "posts/d366874c/index.html",
-      "sourceSha256": "52db53d374727f4e079a6da58ed1713b972e1ab842b5ab65a65dc56fc3973e5a",
+      "sourceSha256": "4c0a7f8514fc3c3dfe78965b6916f91bbf165dfdf8f62bc01d8730a4994394d4",
       "headingVector": [
         [
           2,
@@ -18834,6 +18834,10 @@
         [
           3,
           "9.4 补集"
+        ],
+        [
+          3,
+          "9.5 对称差"
         ],
         [
           2,
@@ -18905,11 +18909,11 @@
         ],
         [
           2,
-          "18 与后续内容的联系"
+          "17 与后续内容的联系"
         ],
         [
           2,
-          "19 本章思考题"
+          "18 本章思考题"
         ]
       ],
       "headings": [
@@ -18918,7 +18922,7 @@
           "level": 2,
           "normalizedText": "1 集合与元素",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0be7f2a79d0e25266d4619cc1b3cf2a5b26589b4ad6c8009cf3e92a2e3de70a1",
+          "contextDigest": "780aec29f31a23d947eb06f3b427c415a58fde0d719c98fea626b9d5f98ca5ea",
           "oldCanonicalId": "1-集合与元素"
         },
         {
@@ -18926,7 +18930,7 @@
           "level": 2,
           "normalizedText": "2 集合的表示方法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b8064c6c0b262be7af6b287816b1b410e84ef2474596f8e10d7f2265223f10f7",
+          "contextDigest": "777ca79848ba2469cdca7ae4e1176cf78b3f253cc1642aa87460603b5e11e921",
           "oldCanonicalId": "2-集合的表示方法"
         },
         {
@@ -18934,7 +18938,7 @@
           "level": 3,
           "normalizedText": "2.1 列举法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "36ed5f91bf41772c3a4f4a2f64cfb49fa2117853cee90164be1b1de2cd4ec7db",
+          "contextDigest": "a7011c27e6c53c14d95c784dc53a67b9827edbef42de8f803fb0757f70f5b2b3",
           "oldCanonicalId": "2-1-列举法"
         },
         {
@@ -18942,7 +18946,7 @@
           "level": 3,
           "normalizedText": "2.2 描述法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "7e299560335d4c1e1bc5e474eb89c4199a7c017db9794472adba3d07cc777deb",
+          "contextDigest": "3c5618cc2e59c3ef28a3f2a215768f4c558365baae506fbcb1b82701f1d11133",
           "oldCanonicalId": "2-2-描述法"
         },
         {
@@ -18950,7 +18954,7 @@
           "level": 2,
           "normalizedText": "3 常见数集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "987207a9834d16b7b2da986b4965191b22fbcd5c20be15c87d44ff8c2cc86b61",
+          "contextDigest": "62237832aa1fec437de9ad9bcfcb1b6e2b5eb97b01fe1157a808042402b58428",
           "oldCanonicalId": "3-常见数集"
         },
         {
@@ -18958,7 +18962,7 @@
           "level": 2,
           "normalizedText": "4 集合相等",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "697571bfcef9414b71e8f3cb23e14f38d3698ba19dd350a08d84700d4bf3b373",
+          "contextDigest": "e8c3a53794258e57fcafe2eb038d135af2af5daf0003daeebb6b08d015e07464",
           "oldCanonicalId": "4-集合相等"
         },
         {
@@ -18966,7 +18970,7 @@
           "level": 2,
           "normalizedText": "5 子集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "09e3d74e3db15e4da44c310ff6e58db00f63989612c4f7750b11224d11fd11ef",
+          "contextDigest": "f520c7d76de8b574a408d6af53361e3466c29e4809dff558dabc265c22ab2dca",
           "oldCanonicalId": "5-子集"
         },
         {
@@ -18974,7 +18978,7 @@
           "level": 2,
           "normalizedText": "6 区分属于与包含",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "806185c8c30caca0d09dbcf506f3a0a5109c5acbb0d5ea8221c98a89cba015df",
+          "contextDigest": "55535c9aaa037cf1d1b54c7c59ed588e70ed7d0f1092750e1d575e3dd2b28420",
           "oldCanonicalId": "6-区分属于与包含"
         },
         {
@@ -18982,7 +18986,7 @@
           "level": 2,
           "normalizedText": "7 空集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4bdc656e6675591c1a6f2747dc68d6a57c83f66034ec17e2ec072ba7ddbd5013",
+          "contextDigest": "1b11f978332fd46bfb79a0b7845e47d19c5e5c9055222d34b68a7a110c4f777a",
           "oldCanonicalId": "7-空集"
         },
         {
@@ -18990,7 +18994,7 @@
           "level": 2,
           "normalizedText": "8 全集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e4bbc66dcc45f6eadbc5685c0d4c392bdab755d9b869e44b1b22a5f43fd6e301",
+          "contextDigest": "f83f5ca2e2155a086fa30a4a16f381d2f11c734928151a1c433c14493d7cc3ea",
           "oldCanonicalId": "8-全集"
         },
         {
@@ -18998,7 +19002,7 @@
           "level": 2,
           "normalizedText": "9 集合运算",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "bd93edde0547c9fe67761150734c208d650de901c71abbab7c24ab0a33684226",
+          "contextDigest": "18ee1e9e181306f0074b5f37cba72022431a9ed725d80e0f675cb80640c9d236",
           "oldCanonicalId": "9-集合运算"
         },
         {
@@ -19006,7 +19010,7 @@
           "level": 3,
           "normalizedText": "9.1 并集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "112a694eeea008a9131a4bad1e576a05bb9a940613419a479fb0e22e8c2bef61",
+          "contextDigest": "9d45a3821c7eb8fcaf3001d65fb5f187c41400623c471bcaa19c36528b8cd20f",
           "oldCanonicalId": "9-1-并集"
         },
         {
@@ -19014,7 +19018,7 @@
           "level": 3,
           "normalizedText": "9.2 交集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "12296aa4c2805cede2f4ee78868f47caa799df2ad89949846bf32727e370a336",
+          "contextDigest": "17feac2ad5c75476675aad8a830a31ec8fffacf56f0736489e1adc26bb873c91",
           "oldCanonicalId": "9-2-交集"
         },
         {
@@ -19022,7 +19026,7 @@
           "level": 3,
           "normalizedText": "9.3 差集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c33b915adbd9fc3406d05a1884afdf9bb0e49036526b042ba304ad119c9c1ac3",
+          "contextDigest": "39ed913de0eaef6ce7f8aabd454f08b4e80c7f6ea841c8c2c6367daa67c601ef",
           "oldCanonicalId": "9-3-差集"
         },
         {
@@ -19030,166 +19034,174 @@
           "level": 3,
           "normalizedText": "9.4 补集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c3001753957602fbe014db325df2b0e1fcb90e90d58addd51ff89b3989d3a1d4",
+          "contextDigest": "4b563eb6f95e3d866672ae64970d62f26f2498a507e913aa9db466cdbc4b82df",
           "oldCanonicalId": "9-4-补集"
         },
         {
           "bodyOrdinal": 15,
-          "level": 2,
-          "normalizedText": "10 用元素法证明集合恒等式",
+          "level": 3,
+          "normalizedText": "9.5 对称差",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "319d85d73b57feed6f2b97149329ae3d3f338260b1c0f1c827a823d339f666fa",
-          "oldCanonicalId": "10-用元素法证明集合恒等式"
+          "contextDigest": "140263e93c2ae85a47fff75c953b092c47f0b7857ff0307bb8ed879cfaa4435a",
+          "oldCanonicalId": "9-5-对称差"
         },
         {
           "bodyOrdinal": 16,
           "level": 2,
-          "normalizedText": "11 基本运算律",
+          "normalizedText": "10 用元素法证明集合恒等式",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c7745e80b86ff32286d39484a696057c71d0b2315fd255042d937db2ef2bbf80",
-          "oldCanonicalId": "11-基本运算律"
+          "contextDigest": "8c7cbd79e5526087871cc1fa2d3ffe74e2edde2be2a916faf9ad6646f92131af",
+          "oldCanonicalId": "10-用元素法证明集合恒等式"
         },
         {
           "bodyOrdinal": 17,
-          "level": 3,
-          "normalizedText": "11.1 交换律",
+          "level": 2,
+          "normalizedText": "11 基本运算律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d1e6bb8a11db841a40a90a50e29e9e57fd1a28bcf51ff080fcc1398af66d45d7",
-          "oldCanonicalId": "11-1-交换律"
+          "contextDigest": "2c5f0bbc596f10afc83dd6a952cdd8fda02759a1bac2fcfac7354695fab5f6b0",
+          "oldCanonicalId": "11-基本运算律"
         },
         {
           "bodyOrdinal": 18,
           "level": 3,
-          "normalizedText": "11.2 结合律",
+          "normalizedText": "11.1 交换律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8f3c30d7e4d4db681942e5b5b1d1cee9570791f2d3e2d750e703617f658eeae2",
-          "oldCanonicalId": "11-2-结合律"
+          "contextDigest": "83237c9bcc29269dbb69809a4a4939fcaa1d1431dd375d1f128b33100ecd16b3",
+          "oldCanonicalId": "11-1-交换律"
         },
         {
           "bodyOrdinal": 19,
           "level": 3,
-          "normalizedText": "11.3 分配律",
+          "normalizedText": "11.2 结合律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c0201e2f4271d5124b75e6bdc8c59c112d034fc94f9b2cc24aedd115d0e8e798",
-          "oldCanonicalId": "11-3-分配律"
+          "contextDigest": "0f959c8aaea4d94c829a04bd21a031178fd5635cbe77bb21c6979fea9f301c2d",
+          "oldCanonicalId": "11-2-结合律"
         },
         {
           "bodyOrdinal": 20,
           "level": 3,
-          "normalizedText": "11.4 幂等律",
+          "normalizedText": "11.3 分配律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "02dd1feade2778f950748f4f75e77e80552278a49746504d762b22f7419d893f",
-          "oldCanonicalId": "11-4-幂等律"
+          "contextDigest": "c9a1b9237c897418e5b3f707841ec4531b819b0ff5b535a92a51384aeea663cf",
+          "oldCanonicalId": "11-3-分配律"
         },
         {
           "bodyOrdinal": 21,
           "level": 3,
-          "normalizedText": "11.5 吸收律",
+          "normalizedText": "11.4 幂等律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3502e1a37bc12f89ecdc7fe9ab3065dfc51f020cf8cb9ed628f6be1fc6787e4e",
-          "oldCanonicalId": "11-5-吸收律"
+          "contextDigest": "6c58f994909e2a1eab83ee5d7a3382d1ed8bf04ed543809cdf055ba7ce1bb5be",
+          "oldCanonicalId": "11-4-幂等律"
         },
         {
           "bodyOrdinal": 22,
           "level": 3,
-          "normalizedText": "11.6 与空集、全集的运算",
+          "normalizedText": "11.5 吸收律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "7e920a59269bf4267f78984ed53f7e59f4560ee73a64480e6572710d177d880f",
-          "oldCanonicalId": "11-6-与空集、全集的运算"
+          "contextDigest": "293f4d3512845ef9f3a357e9c75ae77bcbbde6c096c1b30fb6b57d50c4cbbe19",
+          "oldCanonicalId": "11-5-吸收律"
         },
         {
           "bodyOrdinal": 23,
-          "level": 2,
-          "normalizedText": "12 德摩根律",
+          "level": 3,
+          "normalizedText": "11.6 与空集、全集的运算",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8f138aabd9580193a95f245b64330779da3ee56d7607361fef07918f3e2a0ce8",
-          "oldCanonicalId": "12-德摩根律"
+          "contextDigest": "8b95a9b5b477c7fe1ace03a71aa12b562b94ba2a92d518780a1347476b153a3d",
+          "oldCanonicalId": "11-6-与空集、全集的运算"
         },
         {
           "bodyOrdinal": 24,
           "level": 2,
-          "normalizedText": "13 集合的大小",
+          "normalizedText": "12 德摩根律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e550139516801b7a8574dbbd61328f8dcb1f1b148db44c9382a39fb3dfcdeeec",
-          "oldCanonicalId": "13-集合的大小"
+          "contextDigest": "35b4f43c7c597fda42650f7c1e7659e58c9a628d3120322a7bc11c7b84aaaa48",
+          "oldCanonicalId": "12-德摩根律"
         },
         {
           "bodyOrdinal": 25,
           "level": 2,
-          "normalizedText": "14 幂集",
+          "normalizedText": "13 集合的大小",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8ae4e5f6111b98aac9e78376fb73c5de22143185e1cd7715279d3bc49d0c8c26",
-          "oldCanonicalId": "14-幂集"
+          "contextDigest": "099c489fdea68d5563dffe9301fdcaef0b7a696f20d805c9e729aa171fea2561",
+          "oldCanonicalId": "13-集合的大小"
         },
         {
           "bodyOrdinal": 26,
           "level": 2,
-          "normalizedText": "15 笛卡尔积",
+          "normalizedText": "14 幂集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a35d276737191ad7df045108b4e1767c154e10bcae101a7d30431fd8637e2b50",
-          "oldCanonicalId": "15-笛卡尔积"
+          "contextDigest": "bb45e9d3cf9aeacbce642cc001ad58f6969a87ecebf48e3cdca06c4677284d49",
+          "oldCanonicalId": "14-幂集"
         },
         {
           "bodyOrdinal": 27,
           "level": 2,
-          "normalizedText": "16 集合与算法",
+          "normalizedText": "15 笛卡尔积",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b74bd9e317ef925ecf54d223a421720209d5bd63713cbd984085286b888b3921",
-          "oldCanonicalId": "16-集合与算法"
+          "contextDigest": "a23c89c4e0338fac68cb8cdc44f212714310a2a0ab773180ea6b8368b0cdf7de",
+          "oldCanonicalId": "15-笛卡尔积"
         },
         {
           "bodyOrdinal": 28,
-          "level": 3,
-          "normalizedText": "16.1 访问状态",
+          "level": 2,
+          "normalizedText": "16 集合与算法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "bff7daf4aed7f6c498f798e3bf0003960e7f3444bb3331ef4a36b7a95b80182f",
-          "oldCanonicalId": "16-1-访问状态"
+          "contextDigest": "eb342f3d0164b2e02338d737f9176adf2dd87b5bdcff5674ace5d1af702e744d",
+          "oldCanonicalId": "16-集合与算法"
         },
         {
           "bodyOrdinal": 29,
           "level": 3,
-          "normalizedText": "16.2 连通分量",
+          "normalizedText": "16.1 访问状态",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "522748f5e8cab1342bb75c7237bc333d91d8966a96941bad6c74b4b6d2f32c72",
-          "oldCanonicalId": "16-2-连通分量"
+          "contextDigest": "b676249a245e91967c77b16a7c8fd4010b30345f1e2cae9400fed377b2dd936c",
+          "oldCanonicalId": "16-1-访问状态"
         },
         {
           "bodyOrdinal": 30,
           "level": 3,
-          "normalizedText": "16.3 子集枚举",
+          "normalizedText": "16.2 连通分量",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8e562beabc7460f294265702ba8e75e736673db8faecb10ad580fb4bc6182a64",
-          "oldCanonicalId": "16-3-子集枚举"
+          "contextDigest": "3fe067cf77d59ca9f403531388f9b6b0a5521c326ee31c73bb3e035775f037c8",
+          "oldCanonicalId": "16-2-连通分量"
         },
         {
           "bodyOrdinal": 31,
           "level": 3,
-          "normalizedText": "16.4 集合运算与位运算",
+          "normalizedText": "16.3 子集枚举",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c139506cf26c0a3e2b743f853fa576b1b9b0bb66bd471ff8960db12a408e52bf",
-          "oldCanonicalId": "16-4-集合运算与位运算"
+          "contextDigest": "28cfd200936cbf50edb1eb28ef1bfe10d740b0e9d8a5a15e73b4ce0f9c5b9e8d",
+          "oldCanonicalId": "16-3-子集枚举"
         },
         {
           "bodyOrdinal": 32,
-          "level": 2,
-          "normalizedText": "18 与后续内容的联系",
+          "level": 3,
+          "normalizedText": "16.4 集合运算与位运算",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0f99bfe0818e2a0d71cc9b5956a914e8310a7f1c3a007877bba55b1b5ab95ca1",
-          "oldCanonicalId": "18-与后续内容的联系"
+          "contextDigest": "9950a1e9b7a25bf21fdf81501e3c71269a223b056896c5341c3bdfe72811ccb2",
+          "oldCanonicalId": "16-4-集合运算与位运算"
         },
         {
           "bodyOrdinal": 33,
           "level": 2,
-          "normalizedText": "19 本章思考题",
+          "normalizedText": "17 与后续内容的联系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "64b0fd3116600df3dff3d77991d2e69c06557bf47b61c0f5d93c7f089a53be73",
+          "contextDigest": "0944d08fbc438a18013b547ac7158461eb05350e6c8aea874b80030c2374fcf2",
+          "oldCanonicalId": "18-与后续内容的联系"
+        },
+        {
+          "bodyOrdinal": 34,
+          "level": 2,
+          "normalizedText": "18 本章思考题",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "3a7225f782577060b3949d4fa5f83e6d96ea3134289bbe6a7767087b829a1d76",
           "oldCanonicalId": "19-本章思考题"
         }
       ]
     },
     "_posts/240_Math/01_数学语言与证明/03_映射.md": {
       "route": "posts/7cfbd722/index.html",
-      "sourceSha256": "2a071751b537fc93dab3372a7573043125354adcf5e6f88c2c2c9cfc31c5dd11",
+      "sourceSha256": "f71e7d40f08e1e7214918572cb8e0073f6577d16cb9ba49ab6803f0461bb3474",
       "headingVector": [
         [
           2,
@@ -19337,11 +19349,11 @@
         ],
         [
           2,
-          "19 与后续内容的联系"
+          "18 与后续内容的联系"
         ],
         [
           2,
-          "20 本章思考题"
+          "19 本章思考题"
         ]
       ],
       "headings": [
@@ -19350,7 +19362,7 @@
           "level": 2,
           "normalizedText": "1 从关系到映射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "179fe4de1c17e583a8dba1d3cff5e8d55bcb795c495015ad8b90c05b66733a96",
+          "contextDigest": "26b65b4b9281b0a3c9073156bb88704126875680d250ead07bbbc80b6e12228f",
           "oldCanonicalId": "1-从关系到映射"
         },
         {
@@ -19358,7 +19370,7 @@
           "level": 2,
           "normalizedText": "2 映射的定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6a041a26b7c99d47fcbd5de9e7fb6e88d3ed38ccc693e86ee12ca6e66bde1f40",
+          "contextDigest": "05ef10da6a4b125bb017dc4665787afb83c5ba5ca3586204e4c6cf6d8d28ce61",
           "oldCanonicalId": "2-映射的定义"
         },
         {
@@ -19366,7 +19378,7 @@
           "level": 2,
           "normalizedText": "3 什么不是映射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e75ee69195257ca02247b7f823c0cd3f3245014ed9f65619054ea755acc1f4b8",
+          "contextDigest": "28cff17f756b0221e5b9a2be9237fb29eeb0f5c0b5ef7f81ce62ff989f6e42f1",
           "oldCanonicalId": "3-什么不是映射"
         },
         {
@@ -19374,7 +19386,7 @@
           "level": 3,
           "normalizedText": "情形一：有元素没有对应值",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8eb02e91b26109183812b3e7bc3388652c160b27f142ce8e8e81c584ea719d77",
+          "contextDigest": "487ae25bbe68dd3d5590a3f7e92b1b51d7911236d0d2ae4e70b349e3962a4e76",
           "oldCanonicalId": "情形一：有元素没有对应值"
         },
         {
@@ -19382,7 +19394,7 @@
           "level": 3,
           "normalizedText": "情形二：一个元素有多个对应值",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "62cff890d0d68b9ec8003cf39154ef1f4d242e78be2e4b208f8dfb7d7e93db0b",
+          "contextDigest": "5649f6b7cc21d34ca692baa209f6901b075a588f689021a0e4782d97503deea8",
           "oldCanonicalId": "情形二：一个元素有多个对应值"
         },
         {
@@ -19390,7 +19402,7 @@
           "level": 3,
           "normalizedText": "情形三：多个元素对应同一个值",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a15fee3623eb093af697b9465d7f57876f56768fc50e0228da5515c5da4ae0f9",
+          "contextDigest": "2729eaaa6bf34b9fc4f20df4eb32ca44765e381f57020038fb2cf31253d95150",
           "oldCanonicalId": "情形三：多个元素对应同一个值"
         },
         {
@@ -19398,7 +19410,7 @@
           "level": 2,
           "normalizedText": "4 定义域、陪域和值域",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e869c49df14b6c3604a3fca808c88d6763d6c1bcf06039e31af62bda9c0a6bd5",
+          "contextDigest": "9cbbd38df3ce83b46d2596be4046d975c1b89fb116f14eca13f8e4abeb863a5e",
           "oldCanonicalId": "4-定义域、陪域和值域"
         },
         {
@@ -19406,7 +19418,7 @@
           "level": 2,
           "normalizedText": "5 映射的三种表示方法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "acd8e9d9c045d74f17c90f7cbb780633060505e062bc3f3e409af6de1a099a9a",
+          "contextDigest": "03448b05ba8193313e6d97babee5457b9b8b974171359053bed08f1388b68959",
           "oldCanonicalId": "5-映射的三种表示方法"
         },
         {
@@ -19414,7 +19426,7 @@
           "level": 3,
           "normalizedText": "5.1 有序对集合",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "950ca17465977dc6e86c18045a57cf6bcb2e84fabc65969e2ea57cf8918e277f",
+          "contextDigest": "50e5dcbb89968734e1df56b2a0820d0659650adba8c9e5ca42782a0ea84e85ae",
           "oldCanonicalId": "5-1-有序对集合"
         },
         {
@@ -19422,7 +19434,7 @@
           "level": 3,
           "normalizedText": "5.2 对应规则",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2cb5aec69bcd2ae39b477bd130639cd2d35c25ed290583c650a7fee11919f915",
+          "contextDigest": "ddd0caf75957db8e9526f3ae2a0bf775a38772750f4c91c7c64f5cbfdb0f53f1",
           "oldCanonicalId": "5-2-对应规则"
         },
         {
@@ -19430,7 +19442,7 @@
           "level": 3,
           "normalizedText": "5.3 箭头图",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "38e106e8879e7baca8c848fcf4261f19b654d59f4fd80fe3b1b9a958e1fc3c50",
+          "contextDigest": "e1f7476da4d932f988d3f5868d2263951906bd4f59f8da549b2d4dbdc144aeda",
           "oldCanonicalId": "5-3-箭头图"
         },
         {
@@ -19438,7 +19450,7 @@
           "level": 2,
           "normalizedText": "6 映射必须是良定义的",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "13c8c04dfda19cfd7f40308d51cbe9906d63d067968a7877b7494c66305bfa35",
+          "contextDigest": "552e7467fa0e3b8561d2ee8728a333fea5535b7e4d7612799dfe59c02f26d451",
           "oldCanonicalId": "6-映射必须是良定义的"
         },
         {
@@ -19446,7 +19458,7 @@
           "level": 2,
           "normalizedText": "7 像与原像",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9830aea776e8a1150e811277e5576924317a4f39bb3dd844e75f05ea1194bb24",
+          "contextDigest": "ec2c61c3e3233f991dc74f262aee4f38d5ed99754e322a19b5003bf05ddf9958",
           "oldCanonicalId": "7-像与原像"
         },
         {
@@ -19454,7 +19466,7 @@
           "level": 3,
           "normalizedText": "7.1 元素的像",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b3544bd918751f285d23ca1d43ce38850da3701ce46a3d6b9ea23e7b34d02903",
+          "contextDigest": "a0eb2c2f3c6dade82d2dca6aa49b04fc88e9720d1e0c6ccf52dfdb1ae4f3fbe0",
           "oldCanonicalId": "7-1-元素的像"
         },
         {
@@ -19462,7 +19474,7 @@
           "level": 3,
           "normalizedText": "7.2 子集的像",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "abd29d81691661b8a4ea1418eaaf680c83f38fb02f40d1f813edd75b767128ac",
+          "contextDigest": "d7e132a6d14cd1aaf1b7c091dbe94f9c5d1b47620d53eef499856601dbc70483",
           "oldCanonicalId": "7-2-子集的像"
         },
         {
@@ -19470,7 +19482,7 @@
           "level": 3,
           "normalizedText": "7.3 子集的原像",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "079ff2012ffab0da1c9e7ff7317b82335abcec0a0058631c34ac4a3e5cb636b1",
+          "contextDigest": "2a71e8ba3be0cd656cf030316d51509a95742e80d06640835e51918cd5d92ea0",
           "oldCanonicalId": "7-3-子集的原像"
         },
         {
@@ -19478,7 +19490,7 @@
           "level": 2,
           "normalizedText": "8 单射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f022ad83714be3a7f35902141038c9e72fc23c6535254a286c5881850a15a3f1",
+          "contextDigest": "b9a7bcc3158ffbe980cf5eb3665199d3f0ceb5a38cd5bbae4c603379d8c2fffa",
           "oldCanonicalId": "8-单射"
         },
         {
@@ -19486,7 +19498,7 @@
           "level": 3,
           "normalizedText": "8.1 定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6aa249c296fcb880d95f572b4b6638c8232e8c42c237d1319a03f26c8375ebbf",
+          "contextDigest": "2e179c8027448438786838a53ff1db749ddf060bcd3b12515182829a773dfcaa",
           "oldCanonicalId": "8-1-定义"
         },
         {
@@ -19494,7 +19506,7 @@
           "level": 3,
           "normalizedText": "8.2 判断单射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "02e0a1f9e39db545163ec3125229dbbf3bca81a25fcfff79080b4206fc6ede9a",
+          "contextDigest": "f2761e8b6d18b6d4956a50d8da5c66524af57fc03e3c27a611a09b0e29bc0b13",
           "oldCanonicalId": "8-2-判断单射"
         },
         {
@@ -19502,7 +19514,7 @@
           "level": 3,
           "normalizedText": "8.3 单射与信息损失",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "55809ec4fa753a998cae9b9db2c828019c2a3eebc03fb54634eed19eb2f6e785",
+          "contextDigest": "ad863636a8170042186e5358252e16fa746a9f6ab3608d14403ae20f6c7ee049",
           "oldCanonicalId": "8-3-单射与信息损失"
         },
         {
@@ -19510,7 +19522,7 @@
           "level": 2,
           "normalizedText": "9 满射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "34d1ae6e77a92906dbdaccfeb1481a91d50cc5cd138d61cacb6118879907da46",
+          "contextDigest": "d94b3e370ab2ba3bcafca65561b70229c9252b9825fd49255974bd9b5a9a07fc",
           "oldCanonicalId": "9-满射"
         },
         {
@@ -19518,7 +19530,7 @@
           "level": 3,
           "normalizedText": "9.1 定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a1a70a4e9c31fca2366581a2defdca651f879aa7b1e2ef7f715381cfe879fa86",
+          "contextDigest": "83d35a3d9143699fd14611512c0f53110d98ab2ce5da8912015b409e255502c4",
           "oldCanonicalId": "9-1-定义"
         },
         {
@@ -19526,7 +19538,7 @@
           "level": 3,
           "normalizedText": "9.2 判断满射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d95ace375cc8381fda6ffbce313ba956b4b49e235d74e00a1c8e914113ca5979",
+          "contextDigest": "5e3bc8f5c3e893c4f51007b9534d63680a125a1f30061debabd707b36f09a452",
           "oldCanonicalId": "9-2-判断满射"
         },
         {
@@ -19534,7 +19546,7 @@
           "level": 2,
           "normalizedText": "10 双射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e8066cadce74d1f4a3d3fc499af6648839084b1e568f161e7c8196c4900374ce",
+          "contextDigest": "1d9d29e9672d7c93dc25fb0cdb77194ee26bf9db7e6c388b3886958824df98b1",
           "oldCanonicalId": "10-双射"
         },
         {
@@ -19542,7 +19554,7 @@
           "level": 2,
           "normalizedText": "11 逆映射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4d9e250d048a97bda87963c64a697c12638e933a7890195cb148bfd8d4c8299b",
+          "contextDigest": "78c30236c876595c69db634fec6168e636bb2ecbda2a9f1a163b48e171944b7e",
           "oldCanonicalId": "11-逆映射"
         },
         {
@@ -19550,7 +19562,7 @@
           "level": 2,
           "normalizedText": "12 恒等映射",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "63103e7875b6e9581ca33b6df4f8d416ad2d1424896a8cd80782ab82df81c07c",
+          "contextDigest": "a7dbbc68fd8d9a5f72ea34534855e84f174ab022a81141149135a38176c0a228",
           "oldCanonicalId": "12-恒等映射"
         },
         {
@@ -19558,7 +19570,7 @@
           "level": 2,
           "normalizedText": "13 映射的复合",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d4fbc71b0ef8f6c66705d21345015d309da87884db7ff6330c0bff24ae39b7f2",
+          "contextDigest": "bd3359cca8d26cbc8470751a1a3f99f749101a9321853f56be14bee639f07e2c",
           "oldCanonicalId": "13-映射的复合"
         },
         {
@@ -19566,7 +19578,7 @@
           "level": 2,
           "normalizedText": "14 复合映射的结合律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b5da6419d4186df79a1b400973262ae8afeb70966ce955da968a12b7c0bc7832",
+          "contextDigest": "bb03e51c9b52d5a02ea9e400aed6fb474b3d3f59cff8f323083cf8e02d1685f7",
           "oldCanonicalId": "14-复合映射的结合律"
         },
         {
@@ -19574,7 +19586,7 @@
           "level": 2,
           "normalizedText": "15 单射、满射在复合下的性质",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "207838380f43bd0aec8cc885c9b77e387d159765f913cb5871a727fd8edd37a6",
+          "contextDigest": "06ca09433098b14f18779f1006a1febaba6fcdccde58e7092624b3be9246d0da",
           "oldCanonicalId": "15-单射、满射在复合下的性质"
         },
         {
@@ -19582,7 +19594,7 @@
           "level": 2,
           "normalizedText": "16 映射与算法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2abfb928ca6ffb9fc70b05780e10b9ea9bfd26409f8c9384f53051ab825727bf",
+          "contextDigest": "89306171750c7b93783f65be62853460d755c510bd91e30d3e1dc494ca80a125",
           "oldCanonicalId": "16-映射与算法"
         },
         {
@@ -19590,7 +19602,7 @@
           "level": 3,
           "normalizedText": "16.1 坐标压缩",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e06b46cdb4155e23cca2488073d6dcedcd31c97d26c21b714add9e12e10813cd",
+          "contextDigest": "1b12c7ad1de6a7d0992e8874063bcd4d117301acce8006663996916896047e81",
           "oldCanonicalId": "16-1-坐标压缩"
         },
         {
@@ -19598,7 +19610,7 @@
           "level": 3,
           "normalizedText": "16.2 哈希",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "7d7aad838cf7eb5f8bcbf213b75b5ad4f73c4abf30943b0dde36ad38cf084ebb",
+          "contextDigest": "d4644084f95178b730ab0632eea8b52905104ee89933546c081d2be46ed0b82f",
           "oldCanonicalId": "16-2-哈希"
         },
         {
@@ -19606,7 +19618,7 @@
           "level": 3,
           "normalizedText": "16.3 状态转移",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1fc3a477d4948278c63f983f479abf67de7a61d66c01e1c340a92d794e7d4fa7",
+          "contextDigest": "227bc037e010bfb63ce5a389366b38c24c684aa5afe33c703354f15bb3d2edaf",
           "oldCanonicalId": "16-3-状态转移"
         },
         {
@@ -19614,7 +19626,7 @@
           "level": 3,
           "normalizedText": "16.4 父亲数组",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d750a5fdb167d5cd2173718c47fe5b7faca6b5cc7323a4e6ab7534d6b45e294d",
+          "contextDigest": "60bcfff3aac0e03b4ada4626e649efa13d5fbe58f2563b22b9fd454b51dd05b7",
           "oldCanonicalId": "16-4-父亲数组"
         },
         {
@@ -19622,7 +19634,7 @@
           "level": 3,
           "normalizedText": "16.5 函数图",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "98b40d068efec1800dc291ff4017ad73f3c5e4edc3b430132c4e15e6ac39aac6",
+          "contextDigest": "44929d5936a65b96ed653fd9e3551aae99c5bad83e626bd683a36d8cb81b547d",
           "oldCanonicalId": "16-5-函数图"
         },
         {
@@ -19630,23 +19642,23 @@
           "level": 2,
           "normalizedText": "17 映射与关系的区别",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9b635f4b67e6fa5bebe221766f3278677a805a2ef4e60f5716fec65e0da1dcf8",
+          "contextDigest": "2e398fbe10404e2c02e029065d06ecf6410c6781b0e634cde74b917fac123969",
           "oldCanonicalId": "17-映射与关系的区别"
         },
         {
           "bodyOrdinal": 36,
           "level": 2,
-          "normalizedText": "19 与后续内容的联系",
+          "normalizedText": "18 与后续内容的联系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3728cab1e99748906b6fdbe061e9a6fbb5d7b3c33f04dd1965a6863f7a8084c9",
+          "contextDigest": "5356f14da78280acec7dc820b35652bd7b1a1023a695d10a30a26f58104dbeae",
           "oldCanonicalId": "19-与后续内容的联系"
         },
         {
           "bodyOrdinal": 37,
           "level": 2,
-          "normalizedText": "20 本章思考题",
+          "normalizedText": "19 本章思考题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "09fe6594c3fa1769bc51c5695e53bc0e8893816c76f5c42c28a5dd34f2dbdbed",
+          "contextDigest": "884873e239853d023bda1f0e30bdd8b9fbb3e4478fd565fcdf52c0262f5aa914",
           "oldCanonicalId": "20-本章思考题"
         }
       ]
@@ -19673,7 +19685,7 @@
     },
     "_posts/240_Math/01_数学语言与证明/04_命题逻辑与证明方法.md": {
       "route": "posts/5efd66d4/index.html",
-      "sourceSha256": "ebd2fd75b72143d6416389b2faa204eb8bc19e655eafbf1693c80b31849a7947",
+      "sourceSha256": "4f5c58693f02e4150110b2384294022543a246d9797eb23c590f6368a3524af4",
       "headingVector": [
         [
           2,
@@ -19709,7 +19721,23 @@
         ],
         [
           2,
-          "9 量词"
+          "9 真值表、永真式与逻辑等价"
+        ],
+        [
+          3,
+          "9.1 真值表与公式分类"
+        ],
+        [
+          3,
+          "9.2 用真值表验证蕴含与逆否命题"
+        ],
+        [
+          3,
+          "9.3 常用逻辑等价律"
+        ],
+        [
+          2,
+          "10 量词"
         ],
         [
           3,
@@ -19721,11 +19749,7 @@
         ],
         [
           2,
-          "10 含量词命题的否定"
-        ],
-        [
-          2,
-          "11 德摩根律"
+          "11 含量词命题的否定"
         ],
         [
           2,
@@ -19853,11 +19877,11 @@
         ],
         [
           2,
-          "28 与后续内容的联系"
+          "27 与后续内容的联系"
         ],
         [
           2,
-          "29 本章思考题"
+          "28 本章思考题"
         ]
       ],
       "headings": [
@@ -19866,7 +19890,7 @@
           "level": 2,
           "normalizedText": "1 命题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2b33f2700a34e86e0f16eaccd6400963a7952d6b3bea63b7e602e3a792773b2c",
+          "contextDigest": "6b1afcaafa7263b4b70f6c0e82ff7d61a243297f9b72e1d79087cc3efe877993",
           "oldCanonicalId": "1-命题"
         },
         {
@@ -19874,7 +19898,7 @@
           "level": 2,
           "normalizedText": "2 否定",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0494e5b43c193199ad00f3708ac0f1d311a1f3280ac838d4c15ff0ad3bf595aa",
+          "contextDigest": "3b13b2b123f07a9626ebf4de5341e8513cf7721e361ed27c88aaa86458e5ec27",
           "oldCanonicalId": "2-否定"
         },
         {
@@ -19882,7 +19906,7 @@
           "level": 2,
           "normalizedText": "3 合取",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b383c47cea99c5901464de4cd323974c81c42280151fc42354b2d0081f10cf74",
+          "contextDigest": "3eed4936887a15767c2fd7585ce3f5f6a76e9ae274cbb3bd137f4b7274b61f27",
           "oldCanonicalId": "3-合取"
         },
         {
@@ -19890,7 +19914,7 @@
           "level": 2,
           "normalizedText": "4 析取",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "fa5438388cd6b13949fc9d45773d3c7f59f135db82dbc35a95f5d9894ac97c84",
+          "contextDigest": "e20180566317c62868eec57904e3be65a621e56951e447dade675b661e2ccf16",
           "oldCanonicalId": "4-析取"
         },
         {
@@ -19898,7 +19922,7 @@
           "level": 2,
           "normalizedText": "5 蕴含",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "45e2b5e504bc885f104809ae6a2a90639e700030869b4c4ad57b1a569c352148",
+          "contextDigest": "86bb09aa055ecbd1e8c6958115c3ec878a598d58326c0fe69e97608669dd94d3",
           "oldCanonicalId": "5-蕴含"
         },
         {
@@ -19906,7 +19930,7 @@
           "level": 2,
           "normalizedText": "6 充分条件与必要条件",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "383a0f39f7c0522762cc7e2ebae7d4235755274acab6d764ade5a4c4d3927c60",
+          "contextDigest": "cc1111765d48ec4e6f4af43811055a6f7c969bc25eadaabb2401e18092cf8f9f",
           "oldCanonicalId": "6-充分条件与必要条件"
         },
         {
@@ -19914,7 +19938,7 @@
           "level": 2,
           "normalizedText": "7 逆命题、否命题与逆否命题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9782331b157a4f0c56cfd8f93f64f75861316b2347db02a98224ce50770927ab",
+          "contextDigest": "541a5c04060f508a1de7b49d8de527c8407c27659a81add754f324877e2b5a82",
           "oldCanonicalId": "7-逆命题、否命题与逆否命题"
         },
         {
@@ -19922,311 +19946,335 @@
           "level": 2,
           "normalizedText": "8 充要条件",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b225b6110706021f5bddf06d4ef87ac931930370d64d4632f4df06980b550202",
+          "contextDigest": "959fe60b2fd2677cf324c764c5bd41b2b8637ed2dbdc83f4665f02303a08ae36",
           "oldCanonicalId": "8-充要条件"
         },
         {
           "bodyOrdinal": 8,
           "level": 2,
-          "normalizedText": "9 量词",
+          "normalizedText": "9 真值表、永真式与逻辑等价",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1952f1f635bc70aeec3b52f35d8eec64a2b2718ee0c53b6460b7ed576f063925",
-          "oldCanonicalId": "9-量词"
+          "contextDigest": "911f8f51a7ed9dc15951df229d594d2c3bc8fb34bf9480d16b0b21af4d3f6106",
+          "oldCanonicalId": "9-真值表、永真式与逻辑等价"
         },
         {
           "bodyOrdinal": 9,
           "level": 3,
-          "normalizedText": "9.1 全称量词",
+          "normalizedText": "9.1 真值表与公式分类",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6479b0ebf34d8939fe774ad48926baf02b67e41dd0491f718277ed181f7ac8fd",
-          "oldCanonicalId": "9-1-全称量词"
+          "contextDigest": "7774261b5e47fac3bead7c645e512f8cb58355c9953177a1ec79e9d6cde21715",
+          "oldCanonicalId": "9-1-真值表与公式分类"
         },
         {
           "bodyOrdinal": 10,
           "level": 3,
-          "normalizedText": "9.2 存在量词",
+          "normalizedText": "9.2 用真值表验证蕴含与逆否命题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "da03873eb7b9be71a1c5d5de6b45b2a9180b0ff420256ea884f071c836b5e373",
-          "oldCanonicalId": "9-2-存在量词"
+          "contextDigest": "1a417d013c2ef2259cbe95f8b5c4877a9a171c1c7423b70db8398362888b86bb",
+          "oldCanonicalId": "9-2-用真值表验证蕴含与逆否命题"
         },
         {
           "bodyOrdinal": 11,
-          "level": 2,
-          "normalizedText": "10 含量词命题的否定",
+          "level": 3,
+          "normalizedText": "9.3 常用逻辑等价律",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f2d09f53521acc6b1b98ffc35feeb5c2cd8af12f815388f08617eb8d80ea45d2",
-          "oldCanonicalId": "10-含量词命题的否定"
+          "contextDigest": "61f67c23071e9710746958904dfba239de9af8d8f00352efd1af35341e76c3bb",
+          "oldCanonicalId": "11-德摩根律"
         },
         {
           "bodyOrdinal": 12,
           "level": 2,
-          "normalizedText": "11 德摩根律",
+          "normalizedText": "10 量词",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1c59d3cc48962c9d62b6380215404b6ee3d1abc091b330d9431d8f10e61d48e8",
-          "oldCanonicalId": "11-德摩根律"
+          "contextDigest": "1b3fdc2207d3ae0ef4031ea7169a5ddd08cf90d162ff2528a20602f463718139",
+          "oldCanonicalId": "9-量词"
         },
         {
           "bodyOrdinal": 13,
-          "level": 2,
-          "normalizedText": "12 直接证明",
+          "level": 3,
+          "normalizedText": "9.1 全称量词",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "94e1032d98c75b4bd23384157b2968382daeba23e4e796157cd239cb090b2e08",
-          "oldCanonicalId": "12-直接证明"
+          "contextDigest": "cc527dc978afa2595090bd6021d2653a82f9515ed8ca9a23324b5aa41151df0e",
+          "oldCanonicalId": "9-1-全称量词"
         },
         {
           "bodyOrdinal": 14,
-          "level": 2,
-          "normalizedText": "13 逆否证明",
+          "level": 3,
+          "normalizedText": "9.2 存在量词",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "14588a2cdda8a98e3e666f7a725c850724e0f3eabd67d6f8c616d934960fb0c6",
-          "oldCanonicalId": "13-逆否证明"
+          "contextDigest": "4c4b16feeceaa1a841dfc6b64c749f0f09fb07a52fa4f333a2eb91a770e2d907",
+          "oldCanonicalId": "9-2-存在量词"
         },
         {
           "bodyOrdinal": 15,
           "level": 2,
-          "normalizedText": "14 反证法",
+          "normalizedText": "11 含量词命题的否定",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a7bcca33527e63aa127315dcb5026398b9791e2a26edd00ee351c532d1343a2b",
-          "oldCanonicalId": "14-反证法"
+          "contextDigest": "cd6625db9ee1dc9fe568114a7e3fdaae0e0b7c0f4ea7ad2200f6b93f601c169d",
+          "oldCanonicalId": "10-含量词命题的否定"
         },
         {
           "bodyOrdinal": 16,
           "level": 2,
-          "normalizedText": "15 分类讨论",
+          "normalizedText": "12 直接证明",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "266fd80519ffc146707372dd6f215bfd68da92af0df3cecae4e608d3afc6aada",
-          "oldCanonicalId": "15-分类讨论"
+          "contextDigest": "0bdfe80cffe50e4159279ce9e4884a316260cf467d061a453eba0b279b9d6c66",
+          "oldCanonicalId": "12-直接证明"
         },
         {
           "bodyOrdinal": 17,
           "level": 2,
-          "normalizedText": "16 数学归纳法",
+          "normalizedText": "13 逆否证明",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0d38abf6d724b30aaea5347e6591f0040818b176a65f3fadcd556ee3f3c0b00b",
-          "oldCanonicalId": "16-数学归纳法"
+          "contextDigest": "d6b6f930812f1567801f563a89a1d3b37ce20c104fb55c2bce5c9035ccc1132a",
+          "oldCanonicalId": "13-逆否证明"
         },
         {
           "bodyOrdinal": 18,
           "level": 2,
-          "normalizedText": "17 强归纳法",
+          "normalizedText": "14 反证法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "380bbd44b485747bd6009ba5ee09070b99c582fa30b5ea491e2b8c45abedc8de",
-          "oldCanonicalId": "17-强归纳法"
+          "contextDigest": "7db396c9b31b565a4de22bbd7ccc066d76e9333ca96fe8b160031ecef93bc216",
+          "oldCanonicalId": "14-反证法"
         },
         {
           "bodyOrdinal": 19,
           "level": 2,
-          "normalizedText": "18 构造证明",
+          "normalizedText": "15 分类讨论",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0e107b1ea0b7011c08f12dfb3bf1337f62239f07cbfb310e08429c4b270c5a48",
-          "oldCanonicalId": "18-构造证明"
+          "contextDigest": "036c8075c289636abe0915351435cdf543e8c0f1e93c7e8e1e388c234015f06f",
+          "oldCanonicalId": "15-分类讨论"
         },
         {
           "bodyOrdinal": 20,
           "level": 2,
-          "normalizedText": "19 反例",
+          "normalizedText": "16 数学归纳法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b0596a18ffbc568d190841605254471d9e1af305f656ffb09a7f9f99ab96f3ed",
-          "oldCanonicalId": "19-反例"
+          "contextDigest": "2e65cd506bf3eb0ebd7957a2d3b1ef885daf375edabddc2f4c5d5fbdbd258343",
+          "oldCanonicalId": "16-数学归纳法"
         },
         {
           "bodyOrdinal": 21,
           "level": 2,
-          "normalizedText": "20 不变量",
+          "normalizedText": "17 强归纳法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5f304118cd4f6e5ba238b7c314aa9d09c2a386beb9367746573eb8660fc96d90",
-          "oldCanonicalId": "20-不变量"
+          "contextDigest": "c921f143c0d7abd0f460d335446c83a93206be4d737d65593c927ab61983851d",
+          "oldCanonicalId": "17-强归纳法"
         },
         {
           "bodyOrdinal": 22,
           "level": 2,
-          "normalizedText": "21 循环不变量",
+          "normalizedText": "18 构造证明",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2744836c0f269e22f6586ec53bbcb6b9cc7945a3384f20dc8b5c1848342806f0",
-          "oldCanonicalId": "21-循环不变量"
+          "contextDigest": "dc08a0630ce8d45607b4e04a01777bb1c11beacbea04c399dd449bfdf009757b",
+          "oldCanonicalId": "18-构造证明"
         },
         {
           "bodyOrdinal": 23,
           "level": 2,
-          "normalizedText": "22 极小反例法",
+          "normalizedText": "19 反例",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8812981a87f833e5374da7c0e6101395ff78387d19bbb2dca515ff03f22a1872",
-          "oldCanonicalId": "22-极小反例法"
+          "contextDigest": "a84a9c13d7db147898e7ef7077ddc43e25d8212a1a79a77af6bb34142d05b6e7",
+          "oldCanonicalId": "19-反例"
         },
         {
           "bodyOrdinal": 24,
           "level": 2,
-          "normalizedText": "23 交换论证",
+          "normalizedText": "20 不变量",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4afcbeb04d8110e153278f53ccc1242b0b8618f3d1efe094f7f34c6a59ad28ab",
-          "oldCanonicalId": "23-交换论证"
+          "contextDigest": "0fa89067d2fd4cd728be38946ffa726e24413efafe475e683e599157fb974da6",
+          "oldCanonicalId": "20-不变量"
         },
         {
           "bodyOrdinal": 25,
           "level": 2,
-          "normalizedText": "24 算法证明的基本结构",
+          "normalizedText": "21 循环不变量",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b0e6b26f1e7ab0631a8fcb866b1859f027a45b8020f96602dd87c37a8f1e9cf8",
-          "oldCanonicalId": "24-算法证明的基本结构"
+          "contextDigest": "d83dfe4a8e5d6e3173656ce646971482d0ea2dc6664db313fbe98ac973dd3915",
+          "oldCanonicalId": "21-循环不变量"
         },
         {
           "bodyOrdinal": 26,
-          "level": 3,
-          "normalizedText": "24.1 可行性",
+          "level": 2,
+          "normalizedText": "22 极小反例法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "05d92206a0fecaacdf710af7e9cf8409608bf17f0188e9f83b5115c399d950af",
-          "oldCanonicalId": "24-1-可行性"
+          "contextDigest": "2d7db04fdd9a52d55a9e35732a7a6422f929b4575a8cdf435d9724b7eda45f68",
+          "oldCanonicalId": "22-极小反例法"
         },
         {
           "bodyOrdinal": 27,
-          "level": 3,
-          "normalizedText": "24.2 完备性",
+          "level": 2,
+          "normalizedText": "23 交换论证",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3a9eef69df7192e73cbbe641fe5b4d18573292f4816ef97a36251245c614f244",
-          "oldCanonicalId": "24-2-完备性"
+          "contextDigest": "b8e383f288abfff0e19b018b04cba8c62b5d425db3c88f7acc9ccbd048022897",
+          "oldCanonicalId": "23-交换论证"
         },
         {
           "bodyOrdinal": 28,
-          "level": 3,
-          "normalizedText": "24.3 最优性",
+          "level": 2,
+          "normalizedText": "24 算法证明的基本结构",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c40d4b97c325e21482692f621536da3bd6191b0b8f01148407924efbe66dbe49",
-          "oldCanonicalId": "24-3-最优性"
+          "contextDigest": "a9dc776b709e31aa4fa73773f2fc44de3d8cfa771b894a0bdfce7001737cfe82",
+          "oldCanonicalId": "24-算法证明的基本结构"
         },
         {
           "bodyOrdinal": 29,
           "level": 3,
-          "normalizedText": "24.4 终止性",
+          "normalizedText": "24.1 可行性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1d994f05fe780b25fc293f842855b9325685e2d02f4ee86e81dda54fa77ce146",
-          "oldCanonicalId": "24-4-终止性"
+          "contextDigest": "56a6c2e9a0eaf1562ef0fe10b058d76483d2a58a5f5d9f671af9ef44bca3cf6a",
+          "oldCanonicalId": "24-1-可行性"
         },
         {
           "bodyOrdinal": 30,
-          "level": 2,
-          "normalizedText": "25 常见逻辑错误",
+          "level": 3,
+          "normalizedText": "24.2 完备性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f7c2f0967daa45b25fbacad07f2962500d642c5e10a0810d64ba60b95b3e913e",
-          "oldCanonicalId": "25-常见逻辑错误"
+          "contextDigest": "a42ae5e83e92577e1cb10577a42e78417a53cfdfb75f2672977e374244fb8505",
+          "oldCanonicalId": "24-2-完备性"
         },
         {
           "bodyOrdinal": 31,
           "level": 3,
-          "normalizedText": "25.1 证明了逆命题",
+          "normalizedText": "24.3 最优性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "13c32d2ae0b2acc36e4a80b8087b63956733bed1f200654984b4637a703f3bbc",
-          "oldCanonicalId": "25-1-证明了逆命题"
+          "contextDigest": "7943d115cce8b6326b8d27e55d71a148ac07edf77abdac22cd89e6e76978718d",
+          "oldCanonicalId": "24-3-最优性"
         },
         {
           "bodyOrdinal": 32,
           "level": 3,
-          "normalizedText": "25.2 把必要条件当充分条件",
+          "normalizedText": "24.4 终止性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1a6e7d1ea4a08fe481feb088de09ca4991e49ad9b38b4beb04f6f7dc3df9b0ab",
-          "oldCanonicalId": "25-2-把必要条件当充分条件"
+          "contextDigest": "0cc075881685dce868739bab6456c02b5bd5bb3609c358bee6930d4d7d5ef170",
+          "oldCanonicalId": "24-4-终止性"
         },
         {
           "bodyOrdinal": 33,
-          "level": 3,
-          "normalizedText": "25.3 用若干例子代替证明",
+          "level": 2,
+          "normalizedText": "25 常见逻辑错误",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8203c5ca29aabc786c30a7551d07aed3d0b50704b11d46caa8f57b2f6ee3f148",
-          "oldCanonicalId": "25-3-用若干例子代替证明"
+          "contextDigest": "aee29c572b7056ee35856a32fb98710c5db48483b9e8ee006baa05f37a39bec6",
+          "oldCanonicalId": "25-常见逻辑错误"
         },
         {
           "bodyOrdinal": 34,
           "level": 3,
-          "normalizedText": "25.4 漏掉边界情况",
+          "normalizedText": "25.1 证明了逆命题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "65f35216e28f235b065bc5ea4f2295d9e1b59b2dc6c0f76cd26b4e165215ea64",
-          "oldCanonicalId": "25-4-漏掉边界情况"
+          "contextDigest": "5d13f299fc1162b734147b813ddf8c16b064a044f6b6976313f92ece49f9182c",
+          "oldCanonicalId": "25-1-证明了逆命题"
         },
         {
           "bodyOrdinal": 35,
           "level": 3,
-          "normalizedText": "25.5 循环论证",
+          "normalizedText": "25.2 把必要条件当充分条件",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f7d5a8df5ee32dece5e2d34f3123d03d4e13b02a494a02cf06e34e6b46655233",
-          "oldCanonicalId": "25-5-循环论证"
+          "contextDigest": "569c629415cb01ef9243b81bfdde267c621361b042d4d5cb5c2685cee3b447c5",
+          "oldCanonicalId": "25-2-把必要条件当充分条件"
         },
         {
           "bodyOrdinal": 36,
           "level": 3,
-          "normalizedText": "25.6 量词顺序混淆",
+          "normalizedText": "25.3 用若干例子代替证明",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "429406b8a563a45fcf0cc7540f880aca305dad0afb78e61b9739c1b679109038",
-          "oldCanonicalId": "25-6-量词顺序混淆"
+          "contextDigest": "e71ac86197f6ae9684b97b9d963bafffd5541031cec5ce319fb730168ae5532f",
+          "oldCanonicalId": "25-3-用若干例子代替证明"
         },
         {
           "bodyOrdinal": 37,
-          "level": 2,
-          "normalizedText": "26 与算法的联系",
+          "level": 3,
+          "normalizedText": "25.4 漏掉边界情况",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9e40778e63c8309cf8dfce7a6f993426b21df286c252bcd8e981a2d70a830871",
-          "oldCanonicalId": "26-与算法的联系"
+          "contextDigest": "eceeee0ddecb3ff906eb2e6a35d62aabc2398108b425accb480f829d6ce987aa",
+          "oldCanonicalId": "25-4-漏掉边界情况"
         },
         {
           "bodyOrdinal": 38,
           "level": 3,
-          "normalizedText": "并查集",
+          "normalizedText": "25.5 循环论证",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "004c94f1e139c9f63213031a3d0cd97254b05f5e93f260ffc3758f0033427a09",
-          "oldCanonicalId": "并查集-2"
+          "contextDigest": "873c9908b798bd50d70780df419c1a1f9d6129d6766e15dcbd5dbc3d5e9a1dca",
+          "oldCanonicalId": "25-5-循环论证"
         },
         {
           "bodyOrdinal": 39,
           "level": 3,
-          "normalizedText": "二分答案",
+          "normalizedText": "25.6 量词顺序混淆",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "922238820cd2d74d7be6f51289955d8776722971df07dba54b79f7a0ab27594e",
-          "oldCanonicalId": "二分答案-2"
+          "contextDigest": "dea40a28955ee5c24adfdfb4fc317c137897994e7efe3825e590e76a524e0965",
+          "oldCanonicalId": "25-6-量词顺序混淆"
         },
         {
           "bodyOrdinal": 40,
-          "level": 3,
-          "normalizedText": "Kruskal",
+          "level": 2,
+          "normalizedText": "26 与算法的联系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3cc596791ce9f33b9fe043f515dca9a8b117a28ba4c149980dea969481b125df",
-          "oldCanonicalId": "Kruskal-2"
+          "contextDigest": "3cbde224589f18abdb44507d921e1731c321b7bb0903e104434b543b9ee08e4a",
+          "oldCanonicalId": "26-与算法的联系"
         },
         {
           "bodyOrdinal": 41,
           "level": 3,
-          "normalizedText": "Dijkstra",
+          "normalizedText": "并查集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b5fa042b19e6e570c0eeee33af1ecc20e708d5fbe579cafacdd1aeb9e19a6039",
-          "oldCanonicalId": "Dijkstra"
+          "contextDigest": "1c621c778dcfeddb9663b03348fc8ecb490d741a2d3c0077b20a19ef2f51a888",
+          "oldCanonicalId": "并查集-2"
         },
         {
           "bodyOrdinal": 42,
           "level": 3,
-          "normalizedText": "动态规划",
+          "normalizedText": "二分答案",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "ac936133ffa0adaaf18dce9752ffc9b4cfe9d6f5a4d2b0c8bcdc468594ba5bac",
-          "oldCanonicalId": "动态规划"
+          "contextDigest": "31bf72c799804bde97017aaea55509da1b4d47645653a254294d67dbadd4fb5b",
+          "oldCanonicalId": "二分答案-2"
         },
         {
           "bodyOrdinal": 43,
           "level": 3,
-          "normalizedText": "拓扑排序",
+          "normalizedText": "Kruskal",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9298fd3364426edab8648ab79931285e3a89fe619045151c029117ac9d813546",
-          "oldCanonicalId": "拓扑排序"
+          "contextDigest": "488d38947a0c9b89bd8ae190ed8c6f2efc5513e55ad4229fe9ffbaa79994a24e",
+          "oldCanonicalId": "Kruskal-2"
         },
         {
           "bodyOrdinal": 44,
-          "level": 2,
-          "normalizedText": "28 与后续内容的联系",
+          "level": 3,
+          "normalizedText": "Dijkstra",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0c51af0832eb82f396348ceb25096bbfed17e7b7d1fd50ccb4084a26299782bb",
-          "oldCanonicalId": "28-与后续内容的联系"
+          "contextDigest": "970ad749a826e17d3f04e143e929ba91dd6a4339b8719b3aa6f76f297d120ee5",
+          "oldCanonicalId": "Dijkstra"
         },
         {
           "bodyOrdinal": 45,
-          "level": 2,
-          "normalizedText": "29 本章思考题",
+          "level": 3,
+          "normalizedText": "动态规划",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "553a3537bfcb90320f43a10511ec3a1a645ceebe6eec1366a81f8092a1cf16d3",
+          "contextDigest": "56e5c4ba6299fa6271ca53c6b890f03bfe299f699e64d73a24246c8b26f0cb64",
+          "oldCanonicalId": "动态规划"
+        },
+        {
+          "bodyOrdinal": 46,
+          "level": 3,
+          "normalizedText": "拓扑排序",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "cc0acd890f26bd678fdd4c9f2f53859ee783338983218d155b314cda11524348",
+          "oldCanonicalId": "拓扑排序"
+        },
+        {
+          "bodyOrdinal": 47,
+          "level": 2,
+          "normalizedText": "27 与后续内容的联系",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "ffad761fbe46cab09a03cf67b79e0f2b3b628dd9e67766f6b6143247e339368c",
+          "oldCanonicalId": "28-与后续内容的联系"
+        },
+        {
+          "bodyOrdinal": 48,
+          "level": 2,
+          "normalizedText": "28 本章思考题",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "861c089d6fe220d656c6ddca40f9d3419e8fa13211bb73d1b38df5ce8650fc1b",
           "oldCanonicalId": "29-本章思考题"
         }
       ]
@@ -20253,7 +20301,7 @@
     },
     "_posts/240_Math/01_数学语言与证明/02_关系.md": {
       "route": "posts/be7ca45e/index.html",
-      "sourceSha256": "5dda7817bec5689b87eae8811f458b4593aeb9fd50946db4ec391d0405153c69",
+      "sourceSha256": "caf6b3c4dfffc2a67d7e5d7b83f04a94240c333a9277bd269bbe6de27bf441b7",
       "headingVector": [
         [
           2,
@@ -20313,11 +20361,15 @@
         ],
         [
           3,
-          "6.5 对称与反对称的区别"
+          "6.5 非对称性"
         ],
         [
           3,
-          "6.6 传递性"
+          "6.6 对称、反对称与非对称的区别"
+        ],
+        [
+          3,
+          "6.7 传递性"
         ],
         [
           2,
@@ -20330,6 +20382,10 @@
         [
           3,
           "7.2 关系的复合"
+        ],
+        [
+          3,
+          "7.3 关系的闭包"
         ],
         [
           2,
@@ -20409,11 +20465,23 @@
         ],
         [
           2,
-          "16 偏序与 DAG"
+          "16 哈斯图与极值元"
+        ],
+        [
+          3,
+          "16.1 哈斯图"
+        ],
+        [
+          3,
+          "16.2 极小元与最小元"
         ],
         [
           2,
-          "17 等价关系与偏序关系的区别"
+          "17 偏序与 DAG"
+        ],
+        [
+          2,
+          "18 等价关系与偏序关系的区别"
         ],
         [
           2,
@@ -20430,7 +20498,7 @@
           "level": 2,
           "normalizedText": "1 从笛卡尔积到关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b82784450734c9d9f45306a284e6b100259b14e797e1bab8cb21bf884a375516",
+          "contextDigest": "16f0d61362e8916320b5c78e4f7060129c86246a2c52fae9bf3e571febdbd882",
           "oldCanonicalId": "1-从笛卡尔积到关系"
         },
         {
@@ -20438,7 +20506,7 @@
           "level": 2,
           "normalizedText": "2 关系的基本记法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "81abfb2e172d16ebb039dd8e337854a5fbe70ed547388fd0b593750cb23bdedc",
+          "contextDigest": "234ddd48a908788c04b385d3506488e13e1c60854398f5690a15c5c05e612431",
           "oldCanonicalId": "2-关系的基本记法"
         },
         {
@@ -20446,7 +20514,7 @@
           "level": 2,
           "normalizedText": "3 集合上的关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5acab2f9b2a654065244106a054b3ee521868b1d102a00474d695ccc0cd9bd9f",
+          "contextDigest": "817341311f65f73aeaba0476e8c791e833ee91b4b82879585ebed3b68cd8a45d",
           "oldCanonicalId": "3-集合上的关系"
         },
         {
@@ -20454,7 +20522,7 @@
           "level": 2,
           "normalizedText": "4 关系的定义域和值域",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f5e8e23a07e6019e9462a12caf4dc97d33110555d32e1ef775d6e21bfaecd2ca",
+          "contextDigest": "d91772134c6cefa6a3f0e527f502e98df2ac82e6159696c5869da540854274e5",
           "oldCanonicalId": "4-关系的定义域和值域"
         },
         {
@@ -20462,7 +20530,7 @@
           "level": 2,
           "normalizedText": "5 关系的表示方法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f830bb36a95b894ad95783f086c8c223f22435c879ee294e789751811a04a600",
+          "contextDigest": "d1d8225885b44a18417d75f9fafb3f5e88fc689acfd84f405528c4fd66ccdfca",
           "oldCanonicalId": "5-关系的表示方法"
         },
         {
@@ -20470,7 +20538,7 @@
           "level": 3,
           "normalizedText": "5.1 有序对集合",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0c03d4d6e4bfcafd8b25cdae9d11e6289215a878cb7952634a1188e03102bf7e",
+          "contextDigest": "cd10e15f93afa5a39470cfa53c7b1d873db4388a6093e84bed5489b56bb6b081",
           "oldCanonicalId": "5-1-有序对集合-2"
         },
         {
@@ -20478,7 +20546,7 @@
           "level": 3,
           "normalizedText": "5.2 条件描述",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "36264bf4a35a505eaceb42b14f59bd6ede1357f9dfb94b7fa96c72b2ce712958",
+          "contextDigest": "0b2b1b1140eb237b76030fdbde148ced5a736c6d740af6d9c3643e93e3ca140c",
           "oldCanonicalId": "5-2-条件描述"
         },
         {
@@ -20486,7 +20554,7 @@
           "level": 3,
           "normalizedText": "5.3 关系矩阵",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6689af898e5a514c3e96a7661ffad3ec556fe77e1d2c822bc4f35404ec5a7f76",
+          "contextDigest": "cb6604deb26bca5983c79befb4eee21100c95959b377a260a1c88e4dc9d2016a",
           "oldCanonicalId": "5-3-关系矩阵"
         },
         {
@@ -20494,7 +20562,7 @@
           "level": 3,
           "normalizedText": "5.4 有向图",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "18756949f9768d2c3816f0add2dbfbccda4645ab31ee1b52fbadaae56cb1a3cd",
+          "contextDigest": "571f3327c91a32de131b1cc51941d907538b7fc778ccd06af7e04627bf82ddc0",
           "oldCanonicalId": "5-4-有向图"
         },
         {
@@ -20502,7 +20570,7 @@
           "level": 2,
           "normalizedText": "6 关系的基本性质",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c506fda8f02aeffc99dbd2fbc664eedcad21738e95be4a419479e7322838d6c2",
+          "contextDigest": "5d82df24a324b54e9998d95c979512ee981e91ae49acf9225de26d3c04b3991f",
           "oldCanonicalId": "6-关系的基本性质"
         },
         {
@@ -20510,7 +20578,7 @@
           "level": 3,
           "normalizedText": "6.1 自反性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5f6d94db6abeae416698c286211ba25f2033ee25a78d9fbf41c76b2a7ca63ffd",
+          "contextDigest": "c843e56d23011eeff663f2b4e8d1809815f75df51949f89ba34ff20f17997534",
           "oldCanonicalId": "6-1-自反性"
         },
         {
@@ -20518,7 +20586,7 @@
           "level": 3,
           "normalizedText": "6.2 反自反性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "b2a3d0a6d2373a95e70cd770d97cbdecf2a7c70cb3ab7a3bfb5eec558248a1d8",
+          "contextDigest": "bdb2468f51ef77aa62d8ae9d04dc81934d9b098d411d98080517bf0e9031a666",
           "oldCanonicalId": "6-2-反自反性"
         },
         {
@@ -20526,7 +20594,7 @@
           "level": 3,
           "normalizedText": "6.3 对称性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a6e6e44d6c487620468236f62f3b32c1b20534d9929d10d6fb365b95d64e36dd",
+          "contextDigest": "8a47b708f49f6fc6ba962c638bec681fdf2f06759227836fce6d197d87ab053a",
           "oldCanonicalId": "6-3-对称性"
         },
         {
@@ -20534,231 +20602,271 @@
           "level": 3,
           "normalizedText": "6.4 反对称性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "235dc14a5c297c6fff6efbfee9a2b5dd92e26b50df371e577fa6e5d805c8112f",
+          "contextDigest": "4c0b357b59657bf6b2e3459ee6768d709e4ba67ca1fdca3af2b1dcf75ac6d960",
           "oldCanonicalId": "6-4-反对称性"
         },
         {
           "bodyOrdinal": 14,
           "level": 3,
-          "normalizedText": "6.5 对称与反对称的区别",
+          "normalizedText": "6.5 非对称性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "aec985bfa6c9bd15cae5a9f3f83d73d4dacb949eab80419849b2afd9439edf3c",
-          "oldCanonicalId": "6-5-对称与反对称的区别"
+          "contextDigest": "d61ade862663670704bd3e7b5dca9393ddc5bd2c7b83cc5c4f82216b0f08c8e1",
+          "oldCanonicalId": "6-5-非对称性"
         },
         {
           "bodyOrdinal": 15,
           "level": 3,
-          "normalizedText": "6.6 传递性",
+          "normalizedText": "6.6 对称、反对称与非对称的区别",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2b35a687edb8de9bdf91e1b10d480bda42070feb103f94cfac846d121b73d9c0",
-          "oldCanonicalId": "6-6-传递性"
+          "contextDigest": "4e3414388932d30751a96d6b25df64c1dd7f5af57144c01a320440998b1c4c74",
+          "oldCanonicalId": "6-5-对称与反对称的区别"
         },
         {
           "bodyOrdinal": 16,
-          "level": 2,
-          "normalizedText": "7 关系的运算",
+          "level": 3,
+          "normalizedText": "6.7 传递性",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "cf726528909d678200a6002672810473393054c226b7357836640d0b2652d8a5",
-          "oldCanonicalId": "7-关系的运算"
+          "contextDigest": "e07826ee3e23cdf389b09010084ac61d2d081953b3f5e29deaa35499c1a02e59",
+          "oldCanonicalId": "6-6-传递性"
         },
         {
           "bodyOrdinal": 17,
-          "level": 3,
-          "normalizedText": "7.1 逆关系",
+          "level": 2,
+          "normalizedText": "7 关系的运算",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5a7c22ca3e57444722622242c5daa4e8256c1a4a503913dfa43773c4dbcfa943",
-          "oldCanonicalId": "7-1-逆关系"
+          "contextDigest": "3ea398c828c828628c992d0dc826d933e044f5ae2e7501938b9a37bb6160afa6",
+          "oldCanonicalId": "7-关系的运算"
         },
         {
           "bodyOrdinal": 18,
           "level": 3,
-          "normalizedText": "7.2 关系的复合",
+          "normalizedText": "7.1 逆关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d1e9459045193124837bd4d99d6307225e0050c87ad672dd801cfece6e57bbb7",
-          "oldCanonicalId": "7-2-关系的复合"
+          "contextDigest": "23ac87e518bad06beeac8324ee12c193bbbd047ab144449a294960518ae6a7fe",
+          "oldCanonicalId": "7-1-逆关系"
         },
         {
           "bodyOrdinal": 19,
-          "level": 2,
-          "normalizedText": "8 等价关系",
+          "level": 3,
+          "normalizedText": "7.2 关系的复合",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "43936a70784fa9798d798de5c5b64579a05a50540247fc41ce484dce304e6bbb",
-          "oldCanonicalId": "8-等价关系"
+          "contextDigest": "5c6d3989ae38240b02fed74c7cb40963f1e3bd41460dcd17b9b53a069c37e9de",
+          "oldCanonicalId": "7-2-关系的复合"
         },
         {
           "bodyOrdinal": 20,
           "level": 3,
-          "normalizedText": "8.1 定义",
+          "normalizedText": "7.3 关系的闭包",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6fc7fdcc40fe3e8cb53aeae4f6b79ba2139226009a406925302494e846af7d6c",
-          "oldCanonicalId": "8-1-定义-2"
+          "contextDigest": "729af28df4fc2fe0943e8cd66f62fc2e9123ea90e870d8cd6422554ecf008360",
+          "oldCanonicalId": "7-3-关系的闭包"
         },
         {
           "bodyOrdinal": 21,
-          "level": 3,
-          "normalizedText": "8.2 相等关系",
+          "level": 2,
+          "normalizedText": "8 等价关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "dfedca079318902cd539ca6374f1b9f3d9b0e2444d99a7fae45b0f54cab89e1e",
-          "oldCanonicalId": "8-2-相等关系"
+          "contextDigest": "7fc7b9cce444ae00d0628ead152b031d8dcc6f2b5895001606529d2ae185549d",
+          "oldCanonicalId": "8-等价关系"
         },
         {
           "bodyOrdinal": 22,
           "level": 3,
-          "normalizedText": "8.3 模意义下的同余",
+          "normalizedText": "8.1 定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "91d596c44daf5ca7c5b5bb075fbe65de02539ed2cbd6fad39b42832f2c90fa9a",
-          "oldCanonicalId": "8-3-模意义下的同余"
+          "contextDigest": "854cf09095c345e9011da3929f66caea890d5f113f87e60d0b11c80323c41434",
+          "oldCanonicalId": "8-1-定义-2"
         },
         {
           "bodyOrdinal": 23,
           "level": 3,
-          "normalizedText": "8.4 无向图中的连通关系",
+          "normalizedText": "8.2 相等关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "db5fd4116033abacf2fbc788f17c7461ae6f92051ac2cbb8f0bf0c43a1c8fdd5",
-          "oldCanonicalId": "8-4-无向图中的连通关系"
+          "contextDigest": "4beb58cb668b5ea81d14f81f20cfd689e8c03923cd8c7f3de744379484b48df4",
+          "oldCanonicalId": "8-2-相等关系"
         },
         {
           "bodyOrdinal": 24,
-          "level": 2,
-          "normalizedText": "9 等价类",
+          "level": 3,
+          "normalizedText": "8.3 模意义下的同余",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a3af8d4b4f5515ec3fa52b62aa6a779cd5c530c6551bf84d833352677c2445a6",
-          "oldCanonicalId": "9-等价类"
+          "contextDigest": "490f810aad2b17f9c50d02d0675bf7054e681de2193ce73f2a2adff30dd11411",
+          "oldCanonicalId": "8-3-模意义下的同余"
         },
         {
           "bodyOrdinal": 25,
-          "level": 2,
-          "normalizedText": "10 等价类为何不会部分重叠",
+          "level": 3,
+          "normalizedText": "8.4 无向图中的连通关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "68201259aed72a2e219a4ecfca7a37656143c1e4c690bc8a9942e92f8be61382",
-          "oldCanonicalId": "10-等价类为何不会部分重叠"
+          "contextDigest": "5b557e5a47540ecbaca8bbe7d4837a965cb7d0108ec8ece819838d16ff385bdc",
+          "oldCanonicalId": "8-4-无向图中的连通关系"
         },
         {
           "bodyOrdinal": 26,
           "level": 2,
-          "normalizedText": "11 等价关系与集合划分",
+          "normalizedText": "9 等价类",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "942e32ec88fa1859d99b337b0da550d406f8af387440de88bbd456e7f1e6c332",
-          "oldCanonicalId": "11-等价关系与集合划分"
+          "contextDigest": "6435fc2492108e849b88c2e6f39d5607a45f6714946fdef375057f6a28e074e2",
+          "oldCanonicalId": "9-等价类"
         },
         {
           "bodyOrdinal": 27,
-          "level": 3,
-          "normalizedText": "11.1 集合划分",
+          "level": 2,
+          "normalizedText": "10 等价类为何不会部分重叠",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "deaf2666eb86399564ecca5c1ab06136ceb54a7598e8c23e1ec31444059561b8",
-          "oldCanonicalId": "11-1-集合划分"
+          "contextDigest": "ac48c6fb1ad4218e8f41a46d86c2684fdb98e73bf0f33e16fca46e074ce40640",
+          "oldCanonicalId": "10-等价类为何不会部分重叠"
         },
         {
           "bodyOrdinal": 28,
-          "level": 3,
-          "normalizedText": "11.2 等价关系产生集合划分",
+          "level": 2,
+          "normalizedText": "11 等价关系与集合划分",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a372b45f544914660399c3d7c36203f397a0453362a0c883423f57d5b912d93b",
-          "oldCanonicalId": "11-2-等价关系产生集合划分"
+          "contextDigest": "cfa9b4f7abcb7b243c5f73f0d29bbcfa2c98355608e4bb1a78ceec0406a91e40",
+          "oldCanonicalId": "11-等价关系与集合划分"
         },
         {
           "bodyOrdinal": 29,
           "level": 3,
-          "normalizedText": "11.3 集合划分产生等价关系",
+          "normalizedText": "11.1 集合划分",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "206ec3575e74e0c06d660a7c8eae7e9451693cc035454e2b76e263d1cc1fdbe5",
-          "oldCanonicalId": "11-3-集合划分产生等价关系"
+          "contextDigest": "4faa2b46d478a652cfb55a11852fabac3bbc57f8a9067358702e4d61b4c4717d",
+          "oldCanonicalId": "11-1-集合划分"
         },
         {
           "bodyOrdinal": 30,
-          "level": 2,
-          "normalizedText": "12 并查集的数学本质",
+          "level": 3,
+          "normalizedText": "11.2 等价关系产生集合划分",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e5b055e1e87e6f8dfbeea42bb5aab07cb33b05e5cd0b65403080927be8ba9108",
-          "oldCanonicalId": "12-并查集的数学本质"
+          "contextDigest": "8e4f1dc49da28d0f8a79ce327f02155539892696587eedfd96d750516a6df665",
+          "oldCanonicalId": "11-2-等价关系产生集合划分"
         },
         {
           "bodyOrdinal": 31,
-          "level": 2,
-          "normalizedText": "13 偏序关系",
+          "level": 3,
+          "normalizedText": "11.3 集合划分产生等价关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a24ad7f5d49b992b9e1c777ae1f168ab3df732add3797ab03eae2f52ea81ac17",
-          "oldCanonicalId": "13-偏序关系"
+          "contextDigest": "a2259d997c86143f835ca2def3de9aedd15133d076d4b98331dcd7fa2c0b8880",
+          "oldCanonicalId": "11-3-集合划分产生等价关系"
         },
         {
           "bodyOrdinal": 32,
-          "level": 3,
-          "normalizedText": "13.1 定义",
+          "level": 2,
+          "normalizedText": "12 并查集的数学本质",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "79f2d638fa2daadd901b8cba2d3ccddc69590ef313b8c944a8bb3801e3f6e557",
-          "oldCanonicalId": "13-1-定义"
+          "contextDigest": "69bf9caa840863137203e1802d4bb0101ac0037911ea2f6d70b6ddc220ff2104",
+          "oldCanonicalId": "12-并查集的数学本质"
         },
         {
           "bodyOrdinal": 33,
-          "level": 3,
-          "normalizedText": "13.2 数值大小关系",
+          "level": 2,
+          "normalizedText": "13 偏序关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "1366d2c0cc9d24644904d1e4e7be06ce839017c246c4f883f1d142a5d6599e09",
-          "oldCanonicalId": "13-2-数值大小关系"
+          "contextDigest": "c618f79c59201837f3368a69e23926ef3b9ab924903757e16ee97066c9d4c530",
+          "oldCanonicalId": "13-偏序关系"
         },
         {
           "bodyOrdinal": 34,
           "level": 3,
-          "normalizedText": "13.3 集合包含关系",
+          "normalizedText": "13.1 定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "671c1385469dd11e546966d0e97db62e140cd886b8cf5492d1f266af2aa37487",
-          "oldCanonicalId": "13-3-集合包含关系"
+          "contextDigest": "7e969ae3a05ffdfbb21d4ccff7191e6259dd6073063977b1e74ce1d55481a24b",
+          "oldCanonicalId": "13-1-定义"
         },
         {
           "bodyOrdinal": 35,
           "level": 3,
-          "normalizedText": "13.4 整除关系",
+          "normalizedText": "13.2 数值大小关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e858f7b2e1af5d3079be0ee39c2996caff939178b0ba1e0fb22bc70fa0194f8c",
-          "oldCanonicalId": "13-4-整除关系"
+          "contextDigest": "3348118fb07d46ab42ae20604ee14549df9c76ae2b473377c844f3b61bc9d912",
+          "oldCanonicalId": "13-2-数值大小关系"
         },
         {
           "bodyOrdinal": 36,
-          "level": 2,
-          "normalizedText": "14 可比较与不可比较",
+          "level": 3,
+          "normalizedText": "13.3 集合包含关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6fbf2e20381d20c2e3e31d07bdfa987f529fae8e0af043019aec1b00f734bd91",
-          "oldCanonicalId": "14-可比较与不可比较"
+          "contextDigest": "b09f376367989cb522899b6e4473a4894549d9542f38098bab401524e837858f",
+          "oldCanonicalId": "13-3-集合包含关系"
         },
         {
           "bodyOrdinal": 37,
-          "level": 2,
-          "normalizedText": "15 严格偏序",
+          "level": 3,
+          "normalizedText": "13.4 整除关系",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "baeacc0fd209254d44b41c1a4cee8d7d21d8ae63eeac225bbd329f6f861f3874",
-          "oldCanonicalId": "15-严格偏序"
+          "contextDigest": "5c70f7139a7846b7464baec8599cebee9ef7f2d98bd7d00a77c4c9ba95ad5544",
+          "oldCanonicalId": "13-4-整除关系"
         },
         {
           "bodyOrdinal": 38,
           "level": 2,
-          "normalizedText": "16 偏序与 DAG",
+          "normalizedText": "14 可比较与不可比较",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "ac9a2617984fe9591e06ec3615e8754d25d10bd1cc53edd58e08fc6b3fff1a9f",
-          "oldCanonicalId": "16-偏序与-DAG"
+          "contextDigest": "39a76e8798a1e85f53ec874453f9b838546bae495b0c1648a10343f45badfc75",
+          "oldCanonicalId": "14-可比较与不可比较"
         },
         {
           "bodyOrdinal": 39,
           "level": 2,
-          "normalizedText": "17 等价关系与偏序关系的区别",
+          "normalizedText": "15 严格偏序",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3714c8f56be3cd5f5e2561af43d9eba0e1b2efca4d0cd5cfd65b9625b5f04d75",
-          "oldCanonicalId": "17-等价关系与偏序关系的区别"
+          "contextDigest": "9df0241f72cb4209f5202f1eb316c104512ce3d48cd27b1d917a1927c90a8b11",
+          "oldCanonicalId": "15-严格偏序"
         },
         {
           "bodyOrdinal": 40,
           "level": 2,
-          "normalizedText": "19 与后续内容的联系",
+          "normalizedText": "16 哈斯图与极值元",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "fb1aeb512e38034154da5aaaaefa2173e7a3ab8ef65a333392e0df6ca0a874d4",
-          "oldCanonicalId": "19-与后续内容的联系-2"
+          "contextDigest": "354a88b06ed061b7b6ebc65af7eac7eef2990b79cf8a29fbb8f65f7b3607fc8a",
+          "oldCanonicalId": "16-哈斯图与极值元"
         },
         {
           "bodyOrdinal": 41,
+          "level": 3,
+          "normalizedText": "16.1 哈斯图",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "b01a25e58b3341b80882fdf2f24da2ee0f138a41ee9f0fe04bacfc173f8b09e4",
+          "oldCanonicalId": "16-1-哈斯图"
+        },
+        {
+          "bodyOrdinal": 42,
+          "level": 3,
+          "normalizedText": "16.2 极小元与最小元",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "d89b9b16c0c515753da3194c14b1e3ea5c69af037036229a116b8c9743a22a19",
+          "oldCanonicalId": "16-2-极小元与最小元"
+        },
+        {
+          "bodyOrdinal": 43,
+          "level": 2,
+          "normalizedText": "17 偏序与 DAG",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "337eb95f4dfe96cbc2a70549566c9401b3e663d15795eed59a9b05cc21caf7df",
+          "oldCanonicalId": "16-偏序与-DAG"
+        },
+        {
+          "bodyOrdinal": 44,
+          "level": 2,
+          "normalizedText": "18 等价关系与偏序关系的区别",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "1f225ac4dff658a47d322d160f55c00f1b2d1c4d937690b1e0fcb35c4be3de05",
+          "oldCanonicalId": "17-等价关系与偏序关系的区别"
+        },
+        {
+          "bodyOrdinal": 45,
+          "level": 2,
+          "normalizedText": "19 与后续内容的联系",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "da0116689f8cdbbf2cab1c30bff09e3b595624c2f20c2122dd795ff6389e715c",
+          "oldCanonicalId": "19-与后续内容的联系-2"
+        },
+        {
+          "bodyOrdinal": 46,
           "level": 2,
           "normalizedText": "20 本章思考题",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f479d1bd1bf338a56785d5ffe9f83c9c5d2ce4be4e38ea61027fdbcc807508d9",
+          "contextDigest": "d547e07b94ff5a0a05d5c0b05691f39f6047de3f976ab043b902ced6e9917c06",
           "oldCanonicalId": "20-本章思考题-2"
         }
       ]
@@ -23985,7 +24093,7 @@
     },
     "_posts/240_Math/02_离散结构/01_图论的基本数学结构.md": {
       "route": "posts/7d305a70/index.html",
-      "sourceSha256": "caf3dd1fd289ec9c194647aa2ca9e491c572662490117d58abd4e1d69afa0ab1",
+      "sourceSha256": "54077933316a8ef52bc855bf936fb6c9b1ebe9941a8a7feaac4de5933c32aa9e",
       "headingVector": [
         [
           2,
@@ -24048,116 +24156,124 @@
           "6.2 有向图的入度与出度"
         ],
         [
+          3,
+          "6.3 欧拉迹与欧拉回路"
+        ],
+        [
           2,
           "7 子图、生成子图与补图"
         ],
         [
           2,
-          "8 树"
-        ],
-        [
-          3,
-          "8.1 树的基本定义"
-        ],
-        [
-          3,
-          "8.2 树中任意两点之间路径唯一"
-        ],
-        [
-          3,
-          "8.3 唯一路径推出无环"
-        ],
-        [
-          3,
-          "8.4 树的边数"
-        ],
-        [
-          3,
-          "8.5 连通图的最少边数"
-        ],
-        [
-          3,
-          "8.6 无环图的最多边数"
-        ],
-        [
-          3,
-          "8.7 树的常用等价刻画"
+          "8 二分图"
         ],
         [
           2,
-          "9 生成树"
+          "9 树"
+        ],
+        [
+          3,
+          "9.1 树的基本定义"
+        ],
+        [
+          3,
+          "9.2 树中任意两点之间路径唯一"
+        ],
+        [
+          3,
+          "9.3 唯一路径推出无环"
+        ],
+        [
+          3,
+          "9.4 树的边数"
+        ],
+        [
+          3,
+          "9.5 连通图的最少边数"
+        ],
+        [
+          3,
+          "9.6 无环图的最多边数"
+        ],
+        [
+          3,
+          "9.7 树的常用等价刻画"
         ],
         [
           2,
-          "10 桥、割点与割"
-        ],
-        [
-          3,
-          "10.1 桥"
-        ],
-        [
-          3,
-          "10.2 割点"
-        ],
-        [
-          3,
-          "10.3 割"
+          "10 生成树"
         ],
         [
           2,
-          "11 DAG 与偏序"
+          "11 桥、割点与割"
         ],
         [
           3,
-          "11.1 拓扑序"
+          "11.1 桥"
         ],
         [
           3,
-          "11.2 DAG 上的动态规划"
+          "11.2 割点"
+        ],
+        [
+          3,
+          "11.3 割"
         ],
         [
           2,
-          "12 图的收缩与商结构"
+          "12 DAG 与偏序"
+        ],
+        [
+          3,
+          "12.1 拓扑序"
+        ],
+        [
+          3,
+          "12.2 DAG 上的动态规划"
         ],
         [
           2,
-          "13 图上的距离"
+          "13 图的收缩与商结构"
         ],
         [
           2,
-          "14 图论结构与算法"
-        ],
-        [
-          3,
-          "14.1 并查集"
-        ],
-        [
-          3,
-          "14.2 DFS 与 BFS"
-        ],
-        [
-          3,
-          "14.3 Kruskal"
-        ],
-        [
-          3,
-          "14.4 Tarjan 类算法"
-        ],
-        [
-          3,
-          "14.5 拓扑排序"
-        ],
-        [
-          3,
-          "14.6 缩点"
+          "14 图上的距离"
         ],
         [
           2,
-          "15 与后续内容的联系"
+          "15 图论结构与算法"
+        ],
+        [
+          3,
+          "15.1 并查集"
+        ],
+        [
+          3,
+          "15.2 DFS 与 BFS"
+        ],
+        [
+          3,
+          "15.3 Kruskal"
+        ],
+        [
+          3,
+          "15.4 Tarjan 类算法"
+        ],
+        [
+          3,
+          "15.5 拓扑排序"
+        ],
+        [
+          3,
+          "15.6 缩点"
         ],
         [
           2,
-          "16 本章思考题"
+          "16 与后续内容的联系"
+        ],
+        [
+          2,
+          "17 本章思考题"
         ]
       ],
       "headings": [
@@ -24166,7 +24282,7 @@
           "level": 2,
           "normalizedText": "1 图是什么",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c3179456af957d3d9bf77106c212b4ca19dc7f53213366eb36a9aec2661d3f4c",
+          "contextDigest": "26f016f22096d067c2a4e445dbca37ff1f9aa3a144d0c1ac4ce5802c37b87f6c",
           "oldCanonicalId": "1-图是什么"
         },
         {
@@ -24174,7 +24290,7 @@
           "level": 2,
           "normalizedText": "2 简单图、重边与自环",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8f6a88b7aa354e34404e519bc75f91cfa4e06c2be8a14df87bd9221617c6f37a",
+          "contextDigest": "4d9daa90349ec765c79135debb57b88a8fca41f2d97d41d95ba7318ea17cbf5e",
           "oldCanonicalId": "2-简单图、重边与自环"
         },
         {
@@ -24182,7 +24298,7 @@
           "level": 2,
           "normalizedText": "3 游走、迹、路径与环",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8c50386e84c482e3b7f9f78b3d9d106ba58c4259aed0429e955d15d9d34c3f58",
+          "contextDigest": "aae0e0187e267469c1b428ec0baca97f5ea0dcb3133029d5e8c913d7cb3b1732",
           "oldCanonicalId": "3-游走、迹、路径与环"
         },
         {
@@ -24190,7 +24306,7 @@
           "level": 3,
           "normalizedText": "3.1 游走",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0710ee0e9a15bac3899e4a00394f50d12721b889d801429ad4e89a7a4d29c26d",
+          "contextDigest": "3558645f435cd12328860b20187032f4734863f5edc796cc3404582eac44b1c6",
           "oldCanonicalId": "3-1-游走"
         },
         {
@@ -24198,7 +24314,7 @@
           "level": 3,
           "normalizedText": "3.2 迹",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "008cd701f246fe3efc228b1ba9bb1937ae8fbb270ba3ad15453b3bcc49ad11da",
+          "contextDigest": "cf38dbd82dd0d8e80291ffbbec5f16f9b7e581f8f8cfe7e098a274be2b9f0491",
           "oldCanonicalId": "3-2-迹"
         },
         {
@@ -24206,7 +24322,7 @@
           "level": 3,
           "normalizedText": "3.3 路径",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "a50c4b4d92d2533b693e8113ec8578fcdd9177eda487c4eac21c81b221b5f2f6",
+          "contextDigest": "a36947c370c7f76cfdb426104591e2f1de4c243e8c35cb94639a8ee30dcd3274",
           "oldCanonicalId": "3-3-路径"
         },
         {
@@ -24214,7 +24330,7 @@
           "level": 3,
           "normalizedText": "3.4 回路与环",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "f364855eb058aef55e51451ee65e30dbb04bf3f7c3b0be7b62246dcb5aae18bf",
+          "contextDigest": "5427c9cd6907e5b62176bef2cf4fcf21fb2e00efbe2f3e57255db7988a4f79c3",
           "oldCanonicalId": "3-4-回路与环"
         },
         {
@@ -24222,7 +24338,7 @@
           "level": 3,
           "normalizedText": "3.5 为什么存在游走就存在路径",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "875b09a2a2b0f0c7a187d06be14cf2b1427b0e804c44c3a51afb6c832938f92a",
+          "contextDigest": "ce56d63f499424747ea547e8065a1c1b98da7c469c59f26daa1cd748be041c08",
           "oldCanonicalId": "3-5-为什么存在游走就存在路径"
         },
         {
@@ -24230,7 +24346,7 @@
           "level": 2,
           "normalizedText": "4 连通与可达",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4efb7eb27f8d2c6e5fa2270c3f0de88e1b59ce67b532d93f37f3f629aeee719e",
+          "contextDigest": "e115f8071ce8c7263b1f29c7b6832aace21ed477776f4f056be714676cf01ad4",
           "oldCanonicalId": "4-连通与可达"
         },
         {
@@ -24238,7 +24354,7 @@
           "level": 3,
           "normalizedText": "4.1 无向图中的连通",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "bd07f23369261ba1c8b11331ff0f59f263e6c923bba7a7d75f01a77bcf6b80d6",
+          "contextDigest": "b2492e84bc1538a0685bbcf5e0a0ddd2fa8c00ff3839aee5be425580d50bcc3d",
           "oldCanonicalId": "4-1-无向图中的连通"
         },
         {
@@ -24246,7 +24362,7 @@
           "level": 3,
           "normalizedText": "4.2 有向图中的可达",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2bb73681b26b4587aed5c634d26fccec96a58fa5eafdde75b0f8b13af4969ba2",
+          "contextDigest": "221fecaa7dfdf7a22e294d062acbd7f2c9aa8d4936c5a2b3ad4c9d9bfdbc9217",
           "oldCanonicalId": "4-2-有向图中的可达"
         },
         {
@@ -24254,7 +24370,7 @@
           "level": 2,
           "normalizedText": "5 连通分量与图的划分",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0175d6992a0d5c4fa72f68508ab66e362a0592c4d97e5f325a3088ca6b532533",
+          "contextDigest": "cfaaf4f3e736cbb7e21164114b07ca0743e6acac32886461cfc5d22eeed6eeca",
           "oldCanonicalId": "5-连通分量与图的划分"
         },
         {
@@ -24262,7 +24378,7 @@
           "level": 2,
           "normalizedText": "6 度数与握手定理",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "77bf25a889d948401cad7fcad3405efd3dd5f5ed83a91ca94195c12a52ce63cd",
+          "contextDigest": "69f5566dcebe11006c303a70205b3501afd5fc2a8feda9fcce45c89b467d010a",
           "oldCanonicalId": "6-度数与握手定理"
         },
         {
@@ -24270,7 +24386,7 @@
           "level": 3,
           "normalizedText": "6.1 无向图的度数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "56a0ad303c3c9e3c67c768a00cbb74d909aabcb75a175acd704844fb3599d984",
+          "contextDigest": "9b293399dfcd7e1e0f8a8c8cff3bd2bf5e421d7606dc37d23629c8faa934563e",
           "oldCanonicalId": "6-1-无向图的度数"
         },
         {
@@ -24278,231 +24394,247 @@
           "level": 3,
           "normalizedText": "6.2 有向图的入度与出度",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5d80e7194678bba66710f69cfed99261fbc148d46ec7e85341081a716ac89f6d",
+          "contextDigest": "9777a9ba99d4248c6a062c14afc259bf003f948fc3cd6ea65cd45f4008ab1144",
           "oldCanonicalId": "6-2-有向图的入度与出度"
         },
         {
           "bodyOrdinal": 15,
-          "level": 2,
-          "normalizedText": "7 子图、生成子图与补图",
+          "level": 3,
+          "normalizedText": "6.3 欧拉迹与欧拉回路",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "969f5c17d5610306727a12a75dbac6ece9de4bb04f5c8c1ac2e84d7fa53b5c93",
-          "oldCanonicalId": "7-子图、生成子图与补图"
+          "contextDigest": "ddad8375e98530337ec9764db854c89a1852e1bdaf4ffc12718d1ae137f1c1c4",
+          "oldCanonicalId": "6-3-欧拉迹与欧拉回路"
         },
         {
           "bodyOrdinal": 16,
           "level": 2,
-          "normalizedText": "8 树",
+          "normalizedText": "7 子图、生成子图与补图",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9d6675b85cc7fe19ead850999bed5bf36d11dd43c44169760dc7a6c3a529379f",
-          "oldCanonicalId": "8-树"
+          "contextDigest": "c558d71555ca2ec25f18008fd79267b289556ffe37445645e2e7c7feaeb6ef07",
+          "oldCanonicalId": "7-子图、生成子图与补图"
         },
         {
           "bodyOrdinal": 17,
-          "level": 3,
-          "normalizedText": "8.1 树的基本定义",
+          "level": 2,
+          "normalizedText": "8 二分图",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "0b3b8dea5f4746943ffb403e7ac63edca1fbe8f65bdec5db6cc1e3aedefa64f2",
-          "oldCanonicalId": "8-1-树的基本定义"
+          "contextDigest": "24db98f728f19c30cddff8a3772887bed5ee15e94a0636a52c01b98415d3423e",
+          "oldCanonicalId": "8-二分图"
         },
         {
           "bodyOrdinal": 18,
-          "level": 3,
-          "normalizedText": "8.2 树中任意两点之间路径唯一",
+          "level": 2,
+          "normalizedText": "9 树",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "798903d6bcb17870121bb1c75b1266e0e6063431ad7d26ef7b392256bed05553",
-          "oldCanonicalId": "8-2-树中任意两点之间路径唯一"
+          "contextDigest": "4a8f6ab742a3384ce1e676f0cdd95d72d403b8a7a269e8243d18bbb3398df651",
+          "oldCanonicalId": "8-树"
         },
         {
           "bodyOrdinal": 19,
           "level": 3,
-          "normalizedText": "8.3 唯一路径推出无环",
+          "normalizedText": "9.1 树的基本定义",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "7720193954dbdc2c97078baff1610683b2f2dac9c16716b44cd313fbe1fde745",
-          "oldCanonicalId": "8-3-唯一路径推出无环"
+          "contextDigest": "d484f416350fac85e0a12ba9a07c629dc04b1e544a4c0c9a3d61a85988c1866e",
+          "oldCanonicalId": "8-1-树的基本定义"
         },
         {
           "bodyOrdinal": 20,
           "level": 3,
-          "normalizedText": "8.4 树的边数",
+          "normalizedText": "9.2 树中任意两点之间路径唯一",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c5431cedb13bf91fd60f44bbdda38b551a46851a4983ce583057905c4c5268d8",
-          "oldCanonicalId": "8-4-树的边数"
+          "contextDigest": "562a02e923ad5cab60b53b05df25a8a0c6afaa674d1d9d315af5e7c759329bd2",
+          "oldCanonicalId": "8-2-树中任意两点之间路径唯一"
         },
         {
           "bodyOrdinal": 21,
           "level": 3,
-          "normalizedText": "8.5 连通图的最少边数",
+          "normalizedText": "9.3 唯一路径推出无环",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6dbb91f8271bdbe05788ca19b24a4780d191771ebb2540f4910bf4a99cc378fa",
-          "oldCanonicalId": "8-5-连通图的最少边数"
+          "contextDigest": "a2f2a69dbfe92ea121da9507a3e64c4085d3d0afa7c5a98fc9c7557a2036ee41",
+          "oldCanonicalId": "8-3-唯一路径推出无环"
         },
         {
           "bodyOrdinal": 22,
           "level": 3,
-          "normalizedText": "8.6 无环图的最多边数",
+          "normalizedText": "9.4 树的边数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "6666409ca461c7aa267f3032545d89a10a1063c76c4fca1b21be143ddc953602",
-          "oldCanonicalId": "8-6-无环图的最多边数"
+          "contextDigest": "f6aeae48c003a186603d1c5b286def8c193fe78ca3b53efb228600d84b6dceb4",
+          "oldCanonicalId": "8-4-树的边数"
         },
         {
           "bodyOrdinal": 23,
           "level": 3,
-          "normalizedText": "8.7 树的常用等价刻画",
+          "normalizedText": "9.5 连通图的最少边数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2524a02604e8662c98729118a22f3d1e74b90025f11559dfbad8962974b9ad6a",
-          "oldCanonicalId": "8-7-树的常用等价刻画"
+          "contextDigest": "159f73e17af8bced72b279c82f51117f74be43217f7506356a20afc194d76410",
+          "oldCanonicalId": "8-5-连通图的最少边数"
         },
         {
           "bodyOrdinal": 24,
-          "level": 2,
-          "normalizedText": "9 生成树",
+          "level": 3,
+          "normalizedText": "9.6 无环图的最多边数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5d7b16a5f78392ece6fb7c3614ca7950b08f408fd75d145c1d9704669d9a6bd7",
-          "oldCanonicalId": "9-生成树"
+          "contextDigest": "280cfd37ddeb380aa67cef612988ed480fb153618be996c17ad5f58004dfbdd5",
+          "oldCanonicalId": "8-6-无环图的最多边数"
         },
         {
           "bodyOrdinal": 25,
-          "level": 2,
-          "normalizedText": "10 桥、割点与割",
+          "level": 3,
+          "normalizedText": "9.7 树的常用等价刻画",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "45fadc7e3e9ad0f224d2662f02291e3831e27c1ec0a50262cfc6983fad36b583",
-          "oldCanonicalId": "10-桥、割点与割"
+          "contextDigest": "7e46059bf7807d8cdf075a5e5be35b63c5512d700d7636c9be509fefb9e1cef6",
+          "oldCanonicalId": "8-7-树的常用等价刻画"
         },
         {
           "bodyOrdinal": 26,
-          "level": 3,
-          "normalizedText": "10.1 桥",
+          "level": 2,
+          "normalizedText": "10 生成树",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9f7a81996071e36c5e6b7453766cd6e7e9dff960fc45ac19e0234bc1c71ca05e",
-          "oldCanonicalId": "10-1-桥"
+          "contextDigest": "d2af164e23f07d9ab073c979bcd9f444dd848891484bb508bbfe71a06159e3ae",
+          "oldCanonicalId": "9-生成树"
         },
         {
           "bodyOrdinal": 27,
-          "level": 3,
-          "normalizedText": "10.2 割点",
+          "level": 2,
+          "normalizedText": "11 桥、割点与割",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "2fab76edda14e5925ed8544120b39ea6c1d2a822cb075b0d49d990e447f4c05a",
-          "oldCanonicalId": "10-2-割点"
+          "contextDigest": "aafab8704fd14b7f3712bd17f11329352161ef616edc6cc8de8ddf8fdc183101",
+          "oldCanonicalId": "10-桥、割点与割"
         },
         {
           "bodyOrdinal": 28,
           "level": 3,
-          "normalizedText": "10.3 割",
+          "normalizedText": "11.1 桥",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "dcb0626357024226c467e113c1f15dd7b1f48d2f6764e3422353ea5dfeb9b818",
-          "oldCanonicalId": "10-3-割"
+          "contextDigest": "d98d823f138efad000c36704ffb0645788cefc9a3f49a30925f009c2b8e24e31",
+          "oldCanonicalId": "10-1-桥"
         },
         {
           "bodyOrdinal": 29,
-          "level": 2,
-          "normalizedText": "11 DAG 与偏序",
+          "level": 3,
+          "normalizedText": "11.2 割点",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "aa87d14b7d8d5e6fb013f619ef36ac456a73022fbaa6f35d7de6b63f93860ae8",
-          "oldCanonicalId": "11-DAG-与偏序"
+          "contextDigest": "6e0795149618890594c588e65b3c0d6a6ca894beea8252399e10054f1f561993",
+          "oldCanonicalId": "10-2-割点"
         },
         {
           "bodyOrdinal": 30,
           "level": 3,
-          "normalizedText": "11.1 拓扑序",
+          "normalizedText": "11.3 割",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "7accf953e630192f7f1b4e8496e474c20407389738526a03a25f4d3da69d6563",
-          "oldCanonicalId": "11-1-拓扑序"
+          "contextDigest": "3967f619b676e30e65e239e15697444fbe72d0b31116c2ea58fcba72adb0a452",
+          "oldCanonicalId": "10-3-割"
         },
         {
           "bodyOrdinal": 31,
-          "level": 3,
-          "normalizedText": "11.2 DAG 上的动态规划",
+          "level": 2,
+          "normalizedText": "12 DAG 与偏序",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8ff1d3a9b073b4b1051c3e58304d1a9dad82b569fd055042c69587aa7f24207b",
-          "oldCanonicalId": "11-2-DAG-上的动态规划"
+          "contextDigest": "6a517cff99eaff141fd0b6d5236c99a318ec07dddbfde33e53d7c2433f960b3c",
+          "oldCanonicalId": "11-DAG-与偏序"
         },
         {
           "bodyOrdinal": 32,
-          "level": 2,
-          "normalizedText": "12 图的收缩与商结构",
+          "level": 3,
+          "normalizedText": "12.1 拓扑序",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "ec0f89e45f8d9743ffa452bf6b23337827b25d56c2594176ef7591e65dcb23e7",
-          "oldCanonicalId": "12-图的收缩与商结构"
+          "contextDigest": "d3bcafa5f3d435a75547343352858bda8082cee9f896b0b7bd54360d682c5d95",
+          "oldCanonicalId": "11-1-拓扑序"
         },
         {
           "bodyOrdinal": 33,
-          "level": 2,
-          "normalizedText": "13 图上的距离",
+          "level": 3,
+          "normalizedText": "12.2 DAG 上的动态规划",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "d3eff2a9580f476a12de8291b0708357b1f38d15b3911a96e276dc71d673d094",
-          "oldCanonicalId": "13-图上的距离"
+          "contextDigest": "23b3a51128146f95f9b5ef70f40c3c27fdf923a31326c2728182c7296b23f575",
+          "oldCanonicalId": "11-2-DAG-上的动态规划"
         },
         {
           "bodyOrdinal": 34,
           "level": 2,
-          "normalizedText": "14 图论结构与算法",
+          "normalizedText": "13 图的收缩与商结构",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9424469082ca68fa31b3f14420f1c2e9e87680496c5b2595e4ae712623c6dc25",
-          "oldCanonicalId": "14-图论结构与算法"
+          "contextDigest": "f276b381c935f6d5ce26f08a5bdf0ef633caaf7c49b2dc35c8ae35df6c7bc90d",
+          "oldCanonicalId": "12-图的收缩与商结构"
         },
         {
           "bodyOrdinal": 35,
-          "level": 3,
-          "normalizedText": "14.1 并查集",
+          "level": 2,
+          "normalizedText": "14 图上的距离",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "fcd05e9b5aabc3eadaa3d8aad69d2e748b2d1a5c5b13820e8fef86a73b474821",
-          "oldCanonicalId": "14-1-并查集"
+          "contextDigest": "30ff399d9c0efd9763795fad1d3d5eb0ce22033e3a3df78df7e60d5f5dbb672b",
+          "oldCanonicalId": "13-图上的距离"
         },
         {
           "bodyOrdinal": 36,
-          "level": 3,
-          "normalizedText": "14.2 DFS 与 BFS",
+          "level": 2,
+          "normalizedText": "15 图论结构与算法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9033dbda43f2835c9a4ba27c8a8da11e594c8564767f49d6d7f2f32bf63b7f77",
-          "oldCanonicalId": "14-2-DFS-与-BFS"
+          "contextDigest": "d6a81b11dc7c5a1958e471e9dd568099f02a30717a625ba8dcf08c2a877bfa23",
+          "oldCanonicalId": "14-图论结构与算法"
         },
         {
           "bodyOrdinal": 37,
           "level": 3,
-          "normalizedText": "14.3 Kruskal",
+          "normalizedText": "15.1 并查集",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "e7f26332a008ca168418552864d402ab23118e855694f619c57c90402b5b8e7c",
-          "oldCanonicalId": "14-3-Kruskal"
+          "contextDigest": "342234c5584082a79dde96caa49121757576e892ed58567be786f278d7acded9",
+          "oldCanonicalId": "14-1-并查集"
         },
         {
           "bodyOrdinal": 38,
           "level": 3,
-          "normalizedText": "14.4 Tarjan 类算法",
+          "normalizedText": "15.2 DFS 与 BFS",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4f891904edd84fb567714a0525301eb2769f19fe685e81c79cd5ee238dd24e4f",
-          "oldCanonicalId": "14-4-Tarjan-类算法"
+          "contextDigest": "a4b4fa10d272aa74fc21c8b067d03a2f2eba47ce4a6c8ead20af1da1a7dd53eb",
+          "oldCanonicalId": "14-2-DFS-与-BFS"
         },
         {
           "bodyOrdinal": 39,
           "level": 3,
-          "normalizedText": "14.5 拓扑排序",
+          "normalizedText": "15.3 Kruskal",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "34e6e1af25a1e6ec9e552db803f8290d385450588e83a8ef6fe2af506a7f6a4c",
-          "oldCanonicalId": "14-5-拓扑排序"
+          "contextDigest": "4f9d8a772502aad6f3041b5ac824412314b22ad813b5455d899ae3c53fa799a8",
+          "oldCanonicalId": "14-3-Kruskal"
         },
         {
           "bodyOrdinal": 40,
           "level": 3,
-          "normalizedText": "14.6 缩点",
+          "normalizedText": "15.4 Tarjan 类算法",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "eaff07187cc0a7e88acbcf9eb8a50284465daa115c2f1cb6e3b4220364dc7d6b",
-          "oldCanonicalId": "14-6-缩点"
+          "contextDigest": "50f8f395937bccb4fc0fe07a2815c8843755209a295766081277fa30b78eb37a",
+          "oldCanonicalId": "14-4-Tarjan-类算法"
         },
         {
           "bodyOrdinal": 41,
-          "level": 2,
-          "normalizedText": "15 与后续内容的联系",
+          "level": 3,
+          "normalizedText": "15.5 拓扑排序",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "4c888ad2a99737a405811e8d5e2e133aec96670d1d13858fd6fdfe81a9544025",
-          "oldCanonicalId": "15-与后续内容的联系"
+          "contextDigest": "197394689c39b1f5cf6bc1fefa75baacde1dd0b3bd8c4d07628814248dae828b",
+          "oldCanonicalId": "14-5-拓扑排序"
         },
         {
           "bodyOrdinal": 42,
-          "level": 2,
-          "normalizedText": "16 本章思考题",
+          "level": 3,
+          "normalizedText": "15.6 缩点",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "bc8eaf80bc1e7b7361e5aa3d73dfb67f5b6402d972f312b1e87d67bff3b1ac1d",
+          "contextDigest": "fc6eaa8d12b75b5cfb3e7360564406c520c7f27e68f88274ea1048a97cdf4b67",
+          "oldCanonicalId": "14-6-缩点"
+        },
+        {
+          "bodyOrdinal": 43,
+          "level": 2,
+          "normalizedText": "16 与后续内容的联系",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "87429defe97c1350a5bc92c44897222577d620b9a53d914069f0e51869ae7d70",
+          "oldCanonicalId": "15-与后续内容的联系"
+        },
+        {
+          "bodyOrdinal": 44,
+          "level": 2,
+          "normalizedText": "17 本章思考题",
+          "repeatedTextOccurrence": 1,
+          "contextDigest": "37e74da44dc84cbdfad921497483d78896a56485d55d421bd858703a8a8ad129",
           "oldCanonicalId": "16-本章思考题"
         }
       ]
