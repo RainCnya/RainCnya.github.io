@@ -2,7 +2,6 @@
 title: '[Leaf] [CF2163B] Siga ta Kymata'
 tags:
   - 策略/构造
-  - 字符串/基础
 categories:
   - 220_Library
   - 00_基础算法
