@@ -5,10 +5,12 @@ tags:
   - 字符串/LCP
 status: solved
 categories:
-  - 260_Records
+  - 210_Atlas
+  - 60_字符串
+  - Problems
 abbrlink: e9bb5639
-date: 2026-12-17
-updated: 2026-12-17
+date: 2026-12-17 00:00:00
+updated: 2026-12-17 00:00:00
 ---
 
 # QOJ6516 New but Nostalgic Problem
