@@ -11613,7 +11613,7 @@
     },
     "_posts/210_Atlas/60_字符串/前缀函数理论.md": {
       "route": "posts/242733d4/index.html",
-      "sourceSha256": "0dfbae81db12c7ab673b2837ae61a3ac12d1d586fcbafd2cefb21b834c5af1b4",
+      "sourceSha256": "0b66f097089737ed543a73d7effcaf26360b32dda3a7b8847b2bd12387870e4f",
       "headingVector": [
         [
           2,
@@ -11656,16 +11656,8 @@
           "六、前缀自动机"
         ],
         [
-          3,
-          "前缀自动机 与 AC 自动机"
-        ],
-        [
           2,
-          "七、信息边界与其他问题"
-        ],
-        [
-          2,
-          "八、代码实现"
+          "七、代码实现"
         ]
       ],
       "headings": [
@@ -11674,7 +11666,7 @@
           "level": 2,
           "normalizedText": "一、问题原型",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "43cfc26140b4de502d671421a5082286d665e22dd08f2a6bd1eca9d83278dbe2",
+          "contextDigest": "64e2856e04e651f5ab43365076ba938f36df7bc04c0b4ec5a7a4a3a227edcfa6",
           "oldCanonicalId": "一、问题原型-3"
         },
         {
@@ -11682,7 +11674,7 @@
           "level": 3,
           "normalizedText": "前后缀与 Border",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "8860f35ce18cc255274035ebc74ee41e0286827e116aa6895b4dcd11d1e87c23",
+          "contextDigest": "74d2b46c8ee83992cd48ab6d2d1765e406fff9dc8cd6c710d845d698dc09b07f",
           "oldCanonicalId": "前后缀与-Border"
         },
         {
@@ -11690,7 +11682,7 @@
           "level": 3,
           "normalizedText": "前缀函数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "47038636365ef4b85860d0cea63678e9278e39baec840aecf4eb47c962b71cf0",
+          "contextDigest": "2e552e5c9a78310e2801d69d30dc015beeb28fbe5c5dc2bfa8fe8e5ee5f65333",
           "oldCanonicalId": "前缀函数"
         },
         {
@@ -11698,7 +11690,7 @@
           "level": 2,
           "normalizedText": "二、如何计算前缀函数",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "cae801e3dc7c157de65c2f3e7a9d0a3d8d61e4ecc6eada272dd5ef9177c4aeb0",
+          "contextDigest": "7ebc8447d7e895a8383396b07c2a5b824f984da09374670cee457043af49af58",
           "oldCanonicalId": "二、如何计算前缀函数"
         },
         {
@@ -11706,7 +11698,7 @@
           "level": 3,
           "normalizedText": "优化1",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "96194330d784340cf48a72f8d4c98e207b56efa47cd0b0a4d5960991ab5509e9",
+          "contextDigest": "e2cbc071e651b942e81a9f8eaaa9a9ec65de9f38fe3df143067e82bc6f5c6cc0",
           "oldCanonicalId": "优化1"
         },
         {
@@ -11714,7 +11706,7 @@
           "level": 3,
           "normalizedText": "优化2",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "167f81d2aa1f6e99cf1f503d7d2012e07ddcaece1a6b6d80dca45f4a7096bc00",
+          "contextDigest": "86c47e0e67a4787ed43a274a1528d9908a4c5637c2b9e15140ae7b42df94c058",
           "oldCanonicalId": "优化2"
         },
         {
@@ -11722,7 +11714,7 @@
           "level": 2,
           "normalizedText": "三、Border 链与失配树",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "5431650f3dbe471c519b78a9a2263608c2d83b414a13eeab6a3755d69d3af33f",
+          "contextDigest": "7c9ea5fc9d951b21c05d07897e0eb5a8c6591e21c544f0eb0241f8dab64410dc",
           "oldCanonicalId": "三、Border-链与失配树"
         },
         {
@@ -11730,7 +11722,7 @@
           "level": 2,
           "normalizedText": "四、周期",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "38d44b1e9714cd30f8ffc1b2f51ce05e95700325a9fa4230ae455b471c25018e",
+          "contextDigest": "dabdc2c7f670853142f84680c95472ee4d6640769ead206168be7beab679a865",
           "oldCanonicalId": "四、周期"
         },
         {
@@ -11738,7 +11730,7 @@
           "level": 2,
           "normalizedText": "五、模式匹配",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "3bbf7d434eb4be89ebcb9a62a7d740cc94e271bbf7d013457e1eac67fe00d0e0",
+          "contextDigest": "2b94095b8e7f4af1a31553cba42be4a2fa63d24f9e1f39cdc11e6da7d81c7c4d",
           "oldCanonicalId": "五、模式匹配"
         },
         {
@@ -11746,32 +11738,16 @@
           "level": 2,
           "normalizedText": "六、前缀自动机",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "9bd98e66148e0cda69f1908a0c82042d69685c8f3ffb1b9c248a5c5c96316b70",
+          "contextDigest": "0f5c1c963bc3da5b428e497acce16a5fa3df660efa9e1c68c8f336d955ac8094",
           "oldCanonicalId": "六、前缀自动机"
         },
         {
           "bodyOrdinal": 10,
-          "level": 3,
-          "normalizedText": "前缀自动机 与 AC 自动机",
-          "repeatedTextOccurrence": 1,
-          "contextDigest": "6ef45b9d4ccb6e21465262c10735cb65698943e84153c73b39ee06da2b5e160e",
-          "oldCanonicalId": "前缀自动机-与-AC-自动机"
-        },
-        {
-          "bodyOrdinal": 11,
           "level": 2,
-          "normalizedText": "七、信息边界与其他问题",
+          "normalizedText": "七、代码实现",
           "repeatedTextOccurrence": 1,
-          "contextDigest": "c70d3e5a78195a757ecc41925985874e964557cb92b0f7fb41d06a538a250398",
-          "oldCanonicalId": "七、信息边界与其他问题"
-        },
-        {
-          "bodyOrdinal": 12,
-          "level": 2,
-          "normalizedText": "八、代码实现",
-          "repeatedTextOccurrence": 1,
-          "contextDigest": "18fdf773d1a5f0495d1e80991ce9ef80e7f1ee72f66431edb7eca99601549d99",
-          "oldCanonicalId": "八、代码实现"
+          "contextDigest": "02121c4b4db3b31d23c38a15f7884c5badff396066d185ed58823578c4fefcf5",
+          "oldCanonicalId": "七、代码实现"
         }
       ]
     },
