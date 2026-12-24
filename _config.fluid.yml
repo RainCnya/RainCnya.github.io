@@ -66,31 +66,31 @@ head:
     <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
 
 # -----------------------------------------------------------------
-# 视觉与色彩 (Purple Rain) (鸢尾花与雨)
+# 视觉与色彩 (基准 B 云母烟紫 / 基准 C 暗夜远星)
 # -----------------------------------------------------------------
 color:
-  body_bg_color: "#F3EFE7"
-  body_bg_color_dark: "#1A1B26"
-  navbar_bg_color: "#555166"
-  navbar_bg_color_dark: "#24283B"
-  navbar_text_color: "#F8F1E7"
-  navbar_text_color_dark: "#C0CAF5"
-  subtitle_color: "#FFFFFF"
-  subtitle_color_dark: "#C0CAF5"
-  text_color: "#35313F"
-  text_color_dark: "#A9B1D6"
-  board_color: "#FFFCF6"
-  board_color_dark: "#1F2335"
-  post_text_color: "#35313F"
-  post_text_color_dark: "#C0CAF5"
+  body_bg_color: "#EFECE6"
+  body_bg_color_dark: "#191919"
+  navbar_bg_color: "#EFECE6"
+  navbar_bg_color_dark: "#191919"
+  navbar_text_color: "#2E2A32"
+  navbar_text_color_dark: "#DEDAD5"
+  subtitle_color: "#2E2A32"
+  subtitle_color_dark: "#DEDAD5"
+  text_color: "#2E2A32"
+  text_color_dark: "#DEDAD5"
+  board_color: "#F6F4EF"
+  board_color_dark: "#23202A"
+  post_text_color: "#2E2A32"
+  post_text_color_dark: "#DEDAD5"
   
   # 核心点缀: 紫色
-  post_link_color: "#7863A3"
-  post_link_color_dark: "#BB9AF7"
-  link_hover_color: "#604B8D"
-  link_hover_color_dark: "#9D7CD8"
-  link_hover_bg_color: "#EEE8F2"
-  link_hover_bg_color_dark: "#292E42"
+  post_link_color: "#6D4C94"
+  post_link_color_dark: "#B48CF2"
+  link_hover_color: "#4E356B"
+  link_hover_color_dark: "#B48CF2"
+  link_hover_bg_color: "rgba(109, 76, 148, 0.08)"
+  link_hover_bg_color_dark: "rgba(180, 140, 242, 0.12)"
 
 # 字体配置 (霞鹜文楷)
 font:
@@ -209,7 +209,7 @@ index:
     enable: true
     text: "最近留下"
   auto_excerpt:
-    enable: true
+    enable: false
   post_url_target: _self
   post_meta:
     date: true
@@ -263,7 +263,7 @@ post:
     expand_all: false
     collapseDepth: 2
   copyright:
-    enable: true
+    enable: false
     license: 'BY'
     author:
       enable: true
@@ -278,7 +278,7 @@ post:
   image_caption:
     enable: true
   image_zoom:
-    enable: true
+    enable: false
     img_url_replace: ['', '']
   footnote:
     enable: true

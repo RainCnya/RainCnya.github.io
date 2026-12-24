@@ -1,7 +1,8 @@
 /* ==========================================================
-   Page Header v1
+   Page Header v2
    Fluid's large banner is reduced to a clean, content-driven
-   header. Home still hides it entirely via home_v1.css.
+   header. All background transitions follow --site-bg with
+   zero hardcoded RGB seams.
    ========================================================== */
 
 .header-inner {
@@ -27,7 +28,7 @@
 }
 
 .banner-text {
-  width: min(92vw, 860px);
+  width: min(92vw, var(--site-index-max-width, 800px));
   margin: 0;
   color: var(--site-text);
   text-align: left;
@@ -37,7 +38,7 @@
 .banner-text #subtitle {
   color: var(--site-text) !important;
   font-family: var(--site-font-ui) !important;
-  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 680;
   letter-spacing: 0.012em;
   line-height: 1.3;
@@ -72,7 +73,7 @@
 #banner #umami-page-views-container {
   color: var(--site-text-secondary) !important;
   font-family: var(--site-font-ui);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0.01em;
@@ -84,7 +85,7 @@
 #banner #busuanzi_container_page_pv i {
   margin-right: 0.28em;
   color: var(--site-accent) !important;
-  font-size: 0.92em;
+  font-size: 0.95em;
   text-shadow: none !important;
 }
 
@@ -99,7 +100,7 @@
 
 @media (max-width: 767px) {
   #banner .mask {
-    padding: 4rem 1rem 1rem;
+    padding: 4.5rem 1rem 1rem;
   }
 
   .banner-text {
@@ -114,21 +115,20 @@
   #banner .post-meta,
   #banner .post-meta time,
   #banner #leancloud-page-views-container {
-    font-size: 0.8rem;
+    font-size: 14px;
   }
 }
 
 /* ==========================================================
    Special page headers v2
    Selective image headers for About / Archive / Categories / Tags.
-   These are intentionally compact, not the old Fluid full-height banner.
    ========================================================== */
 
 /* Shared index-page header */
 body:has(.category-list) .header-inner,
 body:has(.tagcloud) .header-inner,
 body:has(.list-group > .h4) .header-inner {
-  height: 240px !important;
+  height: 220px !important;
   min-height: 0 !important;
 }
 
@@ -137,32 +137,46 @@ body:has(.about-avatar) .header-inner {
   min-height: 0 !important;
 }
 
-/* Restore existing, meaningful images for special pages */
+/* About banner: preserve OC train-window art, paper placeholder bg, no dark veil */
 body:has(.about-avatar) #banner {
+  background-color: var(--site-bg) !important;
   background-image: url('/img/banner_about_v2.webp') !important;
   background-size: cover !important;
   background-position: 72% 22% !important;
   background-repeat: no-repeat !important;
 }
 
-/* Light transition from About hero into the page background */
+/* Smooth transition from About hero into the active theme background */
 body:has(.about-avatar) #banner::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 24px;
-  background: linear-gradient(to bottom, rgba(247, 244, 239, 0), rgba(247, 244, 239, 0.72));
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, var(--site-bg));
   pointer-events: none;
   z-index: 1;
 }
 
-[data-user-color-scheme="dark"] body:has(.about-avatar) #banner::after {
-  background: linear-gradient(to bottom, rgba(24, 26, 36, 0), rgba(24, 26, 36, 0.72));
+body:has(.about-avatar) #banner .mask {
+  display: flex;
+  height: 100% !important;
+  padding: 0;
+  background: transparent !important;
 }
 
-/* Much lighter transition for Archive / Categories / Tags */
+/* Archive / Categories / Tags header */
+body:has(.category-list) #banner,
+body:has(.tagcloud) #banner,
+body:has(.list-group > .h4) #banner {
+  background-color: var(--site-bg) !important;
+  background-image: url('/img/banner_page_v2.webp') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
 body:has(.category-list) #banner::after,
 body:has(.tagcloud) #banner::after,
 body:has(.list-group > .h4) #banner::after {
@@ -171,28 +185,12 @@ body:has(.list-group > .h4) #banner::after {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18px;
-  background: linear-gradient(to bottom, rgba(247, 244, 239, 0), rgba(247, 244, 239, 0.68));
+  height: 22px;
+  background: linear-gradient(to bottom, transparent, var(--site-bg));
   pointer-events: none;
   z-index: 1;
 }
 
-[data-user-color-scheme="dark"] body:has(.category-list) #banner::after,
-[data-user-color-scheme="dark"] body:has(.tagcloud) #banner::after,
-[data-user-color-scheme="dark"] body:has(.list-group > .h4) #banner::after {
-  background: linear-gradient(to bottom, rgba(24, 26, 36, 0), rgba(24, 26, 36, 0.68));
-}
-
-body:has(.category-list) #banner,
-body:has(.tagcloud) #banner,
-body:has(.list-group > .h4) #banner {
-  background-image: url('/img/banner_page_v2.webp') !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Overlay and text for image headers */
 body:has(.about-avatar) .full-bg-img,
 body:has(.category-list) .full-bg-img,
 body:has(.tagcloud) .full-bg-img,
@@ -200,7 +198,6 @@ body:has(.list-group > .h4) .full-bg-img {
   height: 100% !important;
 }
 
-body:has(.about-avatar) #banner .mask,
 body:has(.category-list) #banner .mask,
 body:has(.tagcloud) #banner .mask,
 body:has(.list-group > .h4) #banner .mask {
@@ -208,11 +205,10 @@ body:has(.list-group > .h4) #banner .mask {
   height: 100% !important;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
-  background: linear-gradient(180deg, rgba(20, 22, 32, 0.12), rgba(20, 22, 32, 0.55)) !important;
+  padding: 3.5rem 1rem 1.5rem;
+  background: linear-gradient(180deg, rgba(25, 25, 25, 0.2), rgba(25, 25, 25, 0.52)) !important;
 }
 
-body:has(.about-avatar) .banner-text,
 body:has(.category-list) .banner-text,
 body:has(.tagcloud) .banner-text,
 body:has(.list-group > .h4) .banner-text {
@@ -220,8 +216,6 @@ body:has(.list-group > .h4) .banner-text {
   color: #ffffff;
 }
 
-body:has(.about-avatar) .banner-text .h2,
-body:has(.about-avatar) .banner-text #subtitle,
 body:has(.category-list) .banner-text .h2,
 body:has(.category-list) .banner-text #subtitle,
 body:has(.tagcloud) .banner-text .h2,
@@ -229,7 +223,7 @@ body:has(.tagcloud) .banner-text #subtitle,
 body:has(.list-group > .h4) .banner-text .h2,
 body:has(.list-group > .h4) .banner-text #subtitle {
   color: #ffffff !important;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* Hide Fluid scroll-down decoration on compact headers */
@@ -254,30 +248,29 @@ body:has(.list-group > .h4) .typed-cursor {
   }
 
   body:has(.about-avatar) #banner::after {
-    height: 16px;
+    height: 20px;
   }
 
   body:has(.category-list) #banner::after,
   body:has(.tagcloud) #banner::after,
   body:has(.list-group > .h4) #banner::after {
-    height: 12px;
+    height: 16px;
   }
 
   body:has(.about-avatar) #banner {
-    background-size: auto 125% !important;
-    background-position: 72% 70px !important;
+    background-size: cover !important;
+    background-position: 72% 48% !important;
   }
 
   body:has(.category-list) .header-inner,
   body:has(.tagcloud) .header-inner,
   body:has(.list-group > .h4) .header-inner {
-    height: 190px !important;
+    height: 185px !important;
   }
 
-  body:has(.about-avatar) #banner .mask,
   body:has(.category-list) #banner .mask,
   body:has(.tagcloud) #banner .mask,
   body:has(.list-group > .h4) #banner .mask {
-    padding: 1.5rem 1rem;
+    padding: 3rem 1rem 1.2rem;
   }
 }

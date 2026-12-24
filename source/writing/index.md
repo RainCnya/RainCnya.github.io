@@ -21,7 +21,7 @@ comments: false
       <a href="/works/">作品集索引 <span aria-hidden="true">↗</span></a>
     </div>
     <ul class="writing-collections">
-      <li>
+      <li data-collection="wind-trace">
         <a href="/works/wind-trace/">
           <div>
             <p class="writing-collection-meta">散文集 · 2026 夏至</p>

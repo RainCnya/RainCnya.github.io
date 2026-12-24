@@ -1,10 +1,16 @@
 /* ==========================================================
-   Article Reading v1
-   Modern, high-density reading for algorithm notes and
-   ordinary posts while preserving Fluid Fold / code blocks.
+   Article Reading v2
+   High-density reading with strict local horizontal scroll
+   for code, formulas, and tables, clean single-line HTTPS
+   copyright, and calm same-space prev/next navigation.
    ========================================================== */
 
 /* Long links and images should never break the layout */
+.markdown-body {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 .markdown-body a {
   overflow-wrap: anywhere;
 }
@@ -12,7 +18,7 @@
 .markdown-body img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 /* Inline code */
@@ -21,21 +27,41 @@
   font-size: 0.88em;
   padding: 0.16em 0.38em;
   background: var(--site-accent-soft);
-  border-radius: 6px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
 }
 
-/* Code blocks */
+/* Code blocks: scroll horizontally inside container, never widen page */
+.markdown-body .code-wrapper {
+  max-width: 100%;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-sm);
+  overflow: hidden;
+}
+
+.markdown-body .code-wrapper > pre {
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .markdown-body pre,
 .markdown-body figure.highlight {
-  border: 1px solid rgba(120, 120, 140, 0.18);
+  max-width: 100%;
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius-sm);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 20px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
+  box-shadow: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .markdown-body figure.highlight table {
   border: 0;
   background: transparent;
+  width: max-content;
+  min-width: 100%;
 }
 
 .markdown-body figure.highlight td {
@@ -49,24 +75,30 @@
 .markdown-body figure.highlight td.gutter pre {
   padding: 1.15rem 0.65rem 1.15rem 1rem;
   text-align: right;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.45);
   background: transparent;
+  border: 0;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: visible;
 }
 
 .markdown-body figure.highlight td.gutter pre span.line {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .markdown-body figure.highlight td.code > pre {
   padding: 1.15rem 1.1rem;
+  border: 0;
   border-radius: 0;
+  overflow: visible;
 }
 
 .markdown-body pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 /* Code widget / language label / copy button */
@@ -80,41 +112,39 @@
   gap: 0.28rem;
   padding: 0.18rem 0.5rem;
   font-family: var(--site-font-ui);
-  font-size: 0.66rem;
-  font-weight: 650;
-  letter-spacing: 0.07em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  opacity: 0.9;
-  transition: color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+  transition: color 0.16s ease, background-color 0.16s ease;
 }
 
 .markdown-body .code-widget:hover {
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(255, 255, 255, 0.12);
-  opacity: 1;
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .markdown-body .code-widget i {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   margin-right: 0;
 }
 
-/* Tables */
-.markdown-body > table,
-.markdown-body .callout-content > table {
+/* Tables: local horizontal scroll */
+.markdown-body table:not(.hljs-ln) {
   display: block;
   width: max-content;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
 }
 
-.markdown-body table {
-  border-collapse: collapse;
+.markdown-body figure.highlight table {
+  display: table;
 }
 
 .markdown-body th,
@@ -122,7 +152,15 @@
   border-color: var(--site-border);
 }
 
-/* Math */
+.markdown-body table tr {
+  background-color: transparent;
+}
+
+.markdown-body table tr:nth-child(2n) {
+  background-color: var(--site-surface-soft);
+}
+
+/* Math: local horizontal scroll */
 .markdown-body .katex-display {
   max-width: 100%;
   overflow-x: auto;
@@ -131,17 +169,21 @@
   padding: 0.25rem 0;
 }
 
-/* Blockquote */
+.markdown-body .katex-display > .katex {
+  white-space: nowrap !important;
+}
+
+/* Blockquote: high contrast on sunken surface */
 .markdown-body blockquote {
   margin: 1.4em 0;
-  padding: 0.7rem 1.1rem;
-  color: var(--site-text-secondary);
+  padding: 0.75rem 1.1rem;
+  color: var(--site-text-secondary-on-soft);
   background: var(--site-surface-soft);
-  border-left: 3px solid var(--site-accent);
+  border-left: 3px solid var(--site-accent-deco);
   border-radius: 0 var(--site-radius-sm) var(--site-radius-sm) 0;
 }
 
-/* Fluid Fold: keep compatible, slightly modernized */
+/* Fluid Fold */
 .fold {
   margin: 1.2rem 0;
   border: 1px solid var(--site-border);
@@ -175,24 +217,34 @@
 
 /* TOC */
 .sidebar #toc {
-  padding: 1rem 0.75rem;
+  padding: 0.75rem 0.5rem;
   background: transparent;
   border: 0;
 }
 
 .sidebar .toc-header {
   font-family: var(--site-font-ui);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--site-text-secondary);
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.sidebar .toc-header > i {
+  font-size: 14px;
+  color: var(--site-accent);
 }
 
 .sidebar .toc-body {
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-family: var(--site-font-ui);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.sidebar .tocbot-list a,
+.sidebar .tocbot-list ol a {
+  font-size: 14px;
 }
 
 .sidebar .toc-body a {
@@ -200,21 +252,133 @@
 }
 
 .sidebar .toc-body a:hover,
-.sidebar .toc-body .is-active-link {
+.sidebar .toc-body .is-active-link,
+.sidebar .toc-body .tocbot-active-link {
   color: var(--site-accent);
 }
 
-/* Light scrollbars for wide tables / formulas */
-.markdown-body > table::-webkit-scrollbar,
-.markdown-body .callout-content > table::-webkit-scrollbar,
-.markdown-body .katex-display::-webkit-scrollbar {
+.sidebar .toc-list-item::before {
+  background: var(--site-accent-deco);
+}
+
+/* Post bottom metadata */
+.post-content .post-metas {
+  font-size: 14px;
+  color: var(--site-text-secondary);
+}
+
+.post-content .post-metas a {
+  color: var(--site-text-secondary);
+}
+
+.post-content .post-metas a:hover {
+  color: var(--site-accent);
+}
+
+/* Concise single-line HTTPS copyright (Stage E) */
+.post-copyright-line {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--site-border);
+  color: var(--site-text-secondary);
+  font-family: var(--site-font-ui);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.post-copyright-line a {
+  color: var(--site-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.post-copyright-line a:hover,
+.post-copyright-line a:focus-visible {
+  color: var(--site-accent-strong);
+  border-bottom-color: var(--site-accent-strong);
+}
+
+/* Same-space Prev/Next navigation (Stage E) */
+.post-prevnext {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+  margin: 1.25rem 0 0 !important;
+  font-family: var(--site-font-ui);
+  font-size: 14px;
+}
+
+.post-prevnext .post-prev,
+.post-prevnext .post-next {
+  flex: none;
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+}
+
+.post-prevnext .post-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.post-prevnext a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 100%;
+  color: var(--site-text);
+  text-decoration: none;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.post-prevnext a:visited {
+  color: var(--site-text-visited);
+}
+
+.post-prevnext a:hover,
+.post-prevnext a:focus-visible {
+  color: var(--site-accent);
+}
+
+.post-prevnext a i {
+  flex: none;
+  font-size: 1rem;
+  color: var(--site-accent);
+  animation: none !important;
+}
+
+.post-prevnext .post-prevnext-title {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 575px) {
+  .post-prevnext {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .post-prevnext .post-next {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* Light scrollbars for wide tables / formulas / code */
+.markdown-body table::-webkit-scrollbar,
+.markdown-body .katex-display::-webkit-scrollbar,
+.markdown-body pre::-webkit-scrollbar {
   height: 6px;
 }
 
-.markdown-body > table::-webkit-scrollbar-thumb,
-.markdown-body .callout-content > table::-webkit-scrollbar-thumb,
-.markdown-body .katex-display::-webkit-scrollbar-thumb {
-  background: rgba(111, 112, 130, 0.4);
+.markdown-body table::-webkit-scrollbar-thumb,
+.markdown-body .katex-display::-webkit-scrollbar-thumb,
+.markdown-body pre::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color);
   border-radius: 999px;
 }
 
@@ -250,8 +414,8 @@
 }
 
 .markdown-body .task-list-item-checkbox:checked {
-  border-color: var(--site-accent);
-  background-color: var(--site-accent);
+  border-color: var(--site-accent-deco);
+  background-color: var(--site-accent-deco);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2.1 6.1 2.2 2.2 5.5-5.1' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'/%3E%3C/svg%3E");
 }
 

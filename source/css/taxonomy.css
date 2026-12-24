@@ -1,339 +1,229 @@
 /* ==========================================================
-   Taxonomy Pages
-   分类、标签、归档与单分类文章列表
+   Taxonomy Pages v2
+   Categories, tags, archives, and single-category lists.
+   Unified on Benchmark B/C theme variables, 800px index tier,
+   14px secondary metadata, rational UI headings, zero hardcoded
+   dark colors or extra text opacity.
    ========================================================== */
 
-
-/* ==========================================================
-   1. 分类总览容器
-   ========================================================== */
-
+/* 1. Category overview container */
 .category-list {
     margin: 1.2rem 0 0;
-    font-family: var(--mq-font-heading);
+    font-family: var(--site-font-ui);
 }
 
 .category-list > .category {
-    margin: 0 0 0.9rem !important;
+    margin: 0 0 0.85rem !important;
     overflow: hidden;
-
-    background: var(--mq-board-solid);
-
-    border: 1px solid var(--mq-border);
-    border-radius: var(--mq-radius);
-
-    box-shadow:
-        0 2px 10px rgba(34, 34, 59, 0.035);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-sm);
+    box-shadow: none;
+    transition: border-color 0.18s ease;
 }
 
 .category-list > .category:hover {
-    border-color: rgba(116, 111, 167, 0.22);
-
-    box-shadow:
-        0 8px 24px rgba(74, 78, 105, 0.07);
-
-    transform: translateY(-1px);
+    border-color: var(--site-border-strong);
 }
 
-
-/* ==========================================================
-   2. 一级分类
-   ========================================================== */
-
+/* 2. Top-level category */
 .category-list > .category > .category-item {
     display: flex;
-    min-height: 64px;
-    padding: 0.9rem 1.05rem !important;
-
-    color: var(--mq-heading) !important;
+    min-height: 58px;
+    padding: 0.85rem 1rem !important;
+    color: var(--site-text) !important;
     text-decoration: none !important;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--mq-board-solid),
-            var(--mq-soft-bg)
-        ) !important;
-
+    background: var(--site-surface) !important;
     border: 0 !important;
     border-radius: 0 !important;
-
     align-items: center;
-
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     font-weight: 600;
-    letter-spacing: 0.025em;
-
-    transition:
-        color 0.18s ease,
-        background-color 0.18s ease;
+    letter-spacing: 0.02em;
+    transition: color 0.16s ease, background-color 0.16s ease;
 }
 
 .category-list > .category > .category-item:hover {
-    color: var(--mq-iris) !important;
+    color: var(--site-accent) !important;
 }
 
 .category-list > .category > .category-item .icon-arrowright {
     margin-left: auto;
-
-    color: var(--mq-text-secondary);
-
-    font-size: 0.82rem;
-
-    transition:
-        color 0.18s ease,
-        transform 0.2s ease;
+    color: var(--site-text-secondary);
+    font-size: 0.85rem;
+    transition: color 0.16s ease, transform 0.18s ease;
 }
 
 .category-list
 > .category
 > .category-item[aria-expanded="true"]
 .icon-arrowright {
-    color: var(--mq-iris);
+    color: var(--site-accent);
     transform: rotate(90deg);
 }
 
-
-/* ==========================================================
-   3. 一级分类文章数量
-   ========================================================== */
-
+/* 3. Top-level category count (sunken surface -> high-contrast secondary) */
 .category-list > .category > .category-count {
     display: flex;
-    min-height: 64px;
-    padding: 0.8rem 0.55rem !important;
-
-    color: var(--mq-text-secondary);
+    min-height: 58px;
+    padding: 0.75rem 0.65rem !important;
+    color: var(--site-text-secondary-on-soft);
     text-decoration: none;
-
-    background: var(--mq-soft-bg);
-
+    background: var(--site-surface-soft);
     border: 0;
-    border-left: 1px solid var(--mq-border-light);
-
+    border-left: 1px solid var(--site-border);
     align-items: center;
     justify-content: center;
-    gap: 0.28rem;
-
-    font-family: var(--mq-font-code);
-    font-size: 0.78rem;
-
-    transition:
-        color 0.18s ease,
-        background-color 0.18s ease;
+    gap: 0.3rem;
+    font-family: var(--site-font-mono);
+    font-size: 14px;
+    transition: color 0.16s ease, background-color 0.16s ease;
 }
 
 .category-list > .category > .category-count:hover {
-    color: var(--mq-iris);
-    background: rgba(116, 111, 167, 0.11);
+    color: var(--site-accent);
+    background: var(--site-accent-soft);
 }
 
 .category-list > .category > .category-count i {
-    color: var(--mq-iris);
-    font-size: 0.84rem;
+    color: var(--site-accent);
+    font-size: 0.9rem;
 }
 
-
-/* ==========================================================
-   4. 折叠区域
-   ========================================================== */
-
+/* 4. Collapse body */
 .category-collapse {
     width: 100%;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(116, 111, 167, 0.025),
-            transparent 120px
-        );
+    background: var(--site-surface);
 }
 
-
-/* ==========================================================
-   5. 子分类
-   ========================================================== */
-
+/* 5. Subcategories */
 .category-sub {
     margin: 0 !important;
-
-    border-top: 1px solid var(--mq-border-light);
+    border-top: 1px solid var(--site-border);
 }
 
 .category-subitem {
     display: flex;
-    min-height: 52px;
-    padding: 0.72rem 1rem 0.72rem 1.55rem !important;
-
-    color: var(--mq-text) !important;
+    min-height: 50px;
+    padding: 0.7rem 1rem 0.7rem 1.45rem !important;
+    color: var(--site-text) !important;
     text-decoration: none !important;
-
     background: transparent !important;
-
     border: 0 !important;
     border-radius: 0 !important;
-
     align-items: center;
-
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     font-weight: 500;
-
-    transition:
-        color 0.18s ease,
-        background-color 0.18s ease;
+    transition: color 0.16s ease, background-color 0.16s ease;
 }
 
 .category-subitem::before {
     width: 5px;
     height: 5px;
     margin-right: 0.68rem;
-
     content: "";
-
-    background: var(--mq-iris);
+    background: var(--site-accent-deco);
     border-radius: 50%;
-
     flex: 0 0 auto;
-    opacity: 0.62;
 }
 
 .category-subitem:hover {
-    color: var(--mq-iris) !important;
-    background: var(--mq-soft-bg) !important;
+    color: var(--site-accent) !important;
+    background: var(--site-accent-soft) !important;
 }
 
 .category-subitem .icon-arrowright {
     margin-left: auto;
-
-    color: var(--mq-text-secondary);
-
-    font-size: 0.74rem;
-
-    transition:
-        color 0.18s ease,
-        transform 0.2s ease;
+    color: var(--site-text-secondary);
+    font-size: 0.78rem;
+    transition: color 0.16s ease, transform 0.18s ease;
 }
 
 .category-subitem[aria-expanded="true"] .icon-arrowright {
-    color: var(--mq-iris);
+    color: var(--site-accent);
     transform: rotate(90deg);
 }
 
-
-/* 子分类的文章数量 */
-
 .category-sub > .category-count {
     display: flex;
-    min-height: 52px;
-    padding: 0.65rem 0.5rem !important;
-
-    color: var(--mq-text-secondary);
+    min-height: 50px;
+    padding: 0.6rem 0.55rem !important;
+    color: var(--site-text-secondary);
     text-decoration: none;
-
     background: transparent;
-
     border: 0;
-    border-left: 1px solid var(--mq-border-light);
-
+    border-left: 1px solid var(--site-border);
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-
-    font-family: var(--mq-font-code);
-    font-size: 0.74rem;
+    font-family: var(--site-font-mono);
+    font-size: 14px;
 }
 
 .category-sub > .category-count:hover {
-    color: var(--mq-iris);
-    background: var(--mq-soft-bg);
+    color: var(--site-accent);
+    background: var(--site-accent-soft);
 }
 
-
-/* ==========================================================
-   6. 分类内文章列表
-   ========================================================== */
-
+/* 6. Category post list */
 .category-post-list {
     width: 100%;
     padding: 0.35rem 0 0.5rem;
-
-    border-top: 1px solid var(--mq-border-light);
+    border-top: 1px solid var(--site-border);
 }
 
 .category-post-list .list-group-item {
     position: relative;
-
-    padding: 0.58rem 1rem 0.58rem 2.15rem;
-
-    color: var(--mq-text-secondary);
+    padding: 0.58rem 1rem 0.58rem 2.1rem;
+    color: var(--site-text);
     text-decoration: none;
-
     background: transparent;
-
     border: 0;
     border-radius: 0;
-
-    font-family: var(--mq-font-body);
-    font-size: 0.91rem;
+    font-family: var(--site-font-ui);
+    font-size: 0.94rem;
     line-height: 1.55;
+    overflow-wrap: anywhere;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
 
-    transition:
-        color 0.18s ease,
-        background-color 0.18s ease,
-        padding-left 0.18s ease;
+.category-post-list .list-group-item:visited {
+    color: var(--site-text-visited);
 }
 
 .category-post-list .list-group-item::before {
     position: absolute;
     top: 50%;
-    left: 1.32rem;
-
+    left: 1.3rem;
     width: 4px;
     height: 4px;
-
     content: "";
-
-    background: var(--mq-text-secondary);
+    background: var(--site-text-secondary);
     border-radius: 50%;
-
-    opacity: 0.48;
     transform: translateY(-50%);
 }
 
-.category-post-list .list-group-item:hover {
-    padding-left: 2.28rem;
-
-    color: var(--mq-iris);
-    background: rgba(116, 111, 167, 0.055);
+.category-post-list .list-group-item:hover,
+.category-post-list .list-group-item:focus-visible {
+    color: var(--site-accent);
+    background: var(--site-accent-soft);
 }
 
 .category-post-list .list-group-item:hover::before {
-    background: var(--mq-iris);
-    opacity: 0.9;
+    background: var(--site-accent);
 }
 
 .category-post-list .list-group-item.active {
-    color: var(--mq-iris);
-    background: var(--mq-soft-bg);
+    color: var(--site-accent);
+    background: var(--site-accent-soft);
 }
 
-
-/* ==========================================================
-   7. 归档、单分类、单标签页的顶部统计
-   ========================================================== */
-
+/* 7. Archive / single category / single tag header */
 #board .list-group > .h4:first-child {
     margin: 1.5rem 0 1.1rem;
-
-    color: var(--mq-heading);
-
-    font-family: var(--mq-font-heading);
-    font-size: 1.12rem;
+    color: var(--site-text);
+    font-family: var(--site-font-ui);
+    font-size: 1.14rem;
     font-weight: 600;
     letter-spacing: 0.02em;
 }
@@ -342,21 +232,15 @@
     display: none;
 }
 
-
-/* ==========================================================
-   8. 归档年份
-   ========================================================== */
-
+/* 8. Archive year heading (annotation purple) */
 #board .list-group > .h5 {
     display: block;
-    margin: 2.4rem 0 0.6rem;
-
-    color: var(--mq-heading);
-
-    font-family: var(--mq-font-heading);
-    font-size: 1.1rem;
+    margin: 2.2rem 0 0.6rem;
+    color: var(--site-accent);
+    font-family: var(--site-font-ui);
+    font-size: 1.12rem;
     font-weight: 650;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.03em;
 }
 
 #board .list-group > .h5::after {
@@ -364,178 +248,104 @@
     content: none;
 }
 
-
-/* ==========================================================
-   9. 归档文章条目
-   ========================================================== */
-
+/* 9. Archive / category / tag item rows */
 #board .list-group > a.list-group-item {
     display: grid;
-    min-height: 54px;
-    margin-bottom: 0.42rem;
-    padding: 0.7rem 0.9rem;
-
-    color: var(--mq-text);
+    min-height: 48px;
+    margin-bottom: 0;
+    padding: 0.78rem 0.25rem;
+    color: var(--site-text);
     text-decoration: none;
-
-    background: var(--mq-board-solid);
-
-    border: 1px solid var(--mq-border-light);
-    border-radius: var(--mq-radius-small);
-
-    grid-template-columns: 58px minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-
-    transition:
-        color 0.18s ease,
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        transform 0.18s ease,
-        box-shadow 0.18s ease;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--site-border);
+    border-radius: 0;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.85rem;
+    transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-#board .list-group > a.list-group-item:hover {
-    color: var(--mq-iris);
+#board .list-group > a.list-group-item:visited {
+    color: var(--site-text-visited);
+}
 
-    background: var(--mq-soft-bg);
-    border-color: rgba(116, 111, 167, 0.22);
-
-    box-shadow:
-        0 5px 16px rgba(74, 78, 105, 0.055);
-
-    transform: translateX(2px);
+#board .list-group > a.list-group-item:hover,
+#board .list-group > a.list-group-item:focus-visible {
+    color: var(--site-accent);
+    background: transparent;
+    border-bottom-color: var(--site-accent);
 }
 
 #board .list-group > a.list-group-item time {
-    color: var(--mq-text-secondary);
-
-    font-family: var(--mq-font-code);
-    font-size: 0.76rem;
-    letter-spacing: 0.02em;
+    color: var(--site-text-secondary);
+    font-family: var(--site-font-mono);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
 }
 
 #board .list-group > a.list-group-item .list-group-item-title {
     min-width: 0;
-    overflow: hidden;
-
-    font-family: var(--mq-font-body);
-    font-size: 0.94rem;
+    font-family: var(--site-font-ui);
+    font-size: 0.98rem;
     line-height: 1.55;
-
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-
-/* ==========================================================
-   10. 标签总览
-   将传统大小不一的标签云改成整齐标签索引
-   ========================================================== */
-
+/* 10. Tag index */
 .tagcloud {
     display: flex;
     margin: 1.2rem auto 0;
     padding: 0;
-
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.62rem;
+    justify-content: flex-start;
+    gap: 0.6rem;
 }
 
 .tagcloud a {
     display: inline-flex;
     min-height: 36px;
-    padding: 0.42rem 0.78rem;
-
-    color: var(--mq-text-secondary) !important;
+    padding: 0.4rem 0.78rem;
+    color: var(--site-text) !important;
     text-decoration: none !important;
-
-    background: var(--mq-board-solid);
-
-    border: 1px solid var(--mq-border);
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
     border-radius: 999px;
-
     align-items: center;
     justify-content: center;
-
-    font-family: var(--mq-font-heading);
-    font-size: 0.88rem !important;
+    font-family: var(--site-font-ui);
+    font-size: 14px !important;
     font-weight: 500;
     line-height: 1.35;
-
-    transition:
-        color 0.18s ease,
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        transform 0.18s ease,
-        box-shadow 0.18s ease;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .tagcloud a::before {
-    margin-right: 0.18rem;
-
+    margin-right: 0.2rem;
     content: "#";
-
-    color: var(--mq-iris);
-    opacity: 0.72;
+    color: var(--site-accent);
 }
 
-.tagcloud a:hover {
-    color: var(--mq-iris) !important;
-
-    background: var(--mq-soft-bg);
-    border-color: rgba(116, 111, 167, 0.28);
-
-    box-shadow:
-        0 4px 14px rgba(74, 78, 105, 0.07);
-
-    transform: translateY(-1px);
+.tagcloud a:hover,
+.tagcloud a:focus-visible {
+    color: var(--site-accent) !important;
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent);
 }
 
-
-/* ==========================================================
-   11. 暗色模式
-   ========================================================== */
-
-[data-user-color-scheme="dark"]
-.category-list > .category {
-    background: rgba(31, 35, 53, 0.92);
-
-    box-shadow:
-        0 3px 14px rgba(0, 0, 0, 0.12);
+/* 11. Auxiliary navigation */
+.auxiliary-navigation {
+    font-size: 14px;
+    color: var(--site-text-secondary);
 }
 
-[data-user-color-scheme="dark"]
-.category-list > .category > .category-item {
-    background:
-        linear-gradient(
-            135deg,
-            rgba(31, 35, 53, 0.98),
-            rgba(147, 141, 190, 0.08)
-        ) !important;
+.auxiliary-navigation a {
+    color: var(--site-accent);
 }
 
-[data-user-color-scheme="dark"]
-#board .list-group > a.list-group-item,
-[data-user-color-scheme="dark"]
-.tagcloud a {
-    background: rgba(31, 35, 53, 0.82);
-}
-
-[data-user-color-scheme="dark"]
-#board .list-group > a.list-group-item:hover,
-[data-user-color-scheme="dark"]
-.tagcloud a:hover {
-    background: rgba(147, 141, 190, 0.11);
-    border-color: rgba(147, 141, 190, 0.26);
-}
-
-
-/* ==========================================================
-   12. 移动端
-   ========================================================== */
-
+/* 12. Mobile */
 @media (max-width: 767px) {
     .category-list {
         margin-top: 0.8rem;
@@ -547,73 +357,49 @@
 
     .category-list > .category > .category-item,
     .category-list > .category > .category-count {
-        min-height: 56px;
+        min-height: 52px;
     }
 
     .category-list > .category > .category-item {
-        padding: 0.78rem 0.85rem !important;
+        padding: 0.75rem 0.85rem !important;
         font-size: 0.98rem;
     }
 
     .category-subitem {
-        min-height: 48px;
+        min-height: 46px;
         padding-left: 1.15rem !important;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
     }
 
     .category-post-list .list-group-item {
         padding-right: 0.8rem;
         padding-left: 1.7rem;
-
-        font-size: 0.88rem;
+        font-size: 0.92rem;
     }
 
     .category-post-list .list-group-item::before {
         left: 1rem;
     }
 
-    .category-post-list .list-group-item:hover {
-        padding-left: 1.7rem;
-        transform: none;
-    }
-
     #board .list-group > a.list-group-item {
-        min-height: 50px;
-        padding: 0.62rem 0.72rem;
-
-        grid-template-columns: 50px minmax(0, 1fr);
-        gap: 0.55rem;
-    }
-
-    #board .list-group > a.list-group-item:hover {
-        transform: none;
-    }
-
-    #board .list-group > a.list-group-item time {
-        font-size: 0.7rem;
+        padding: 0.72rem 0.15rem;
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 0.6rem;
     }
 
     #board .list-group > a.list-group-item .list-group-item-title {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
     }
 
     .tagcloud {
-        justify-content: flex-start;
         gap: 0.5rem;
     }
 
     .tagcloud a {
-        min-height: 33px;
-        padding: 0.36rem 0.65rem;
-
-        font-size: 0.83rem !important;
+        min-height: 34px;
+        padding: 0.36rem 0.68rem;
     }
 }
-
-
-/* ==========================================================
-   13. 减少动态效果
-   ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
     .category-list > .category,

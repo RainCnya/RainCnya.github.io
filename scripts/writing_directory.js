@@ -1,24 +1,13 @@
 'use strict';
 
-const { load } = require('cheerio');
 const { escapeHTML, url_for } = require('hexo-util');
+const { extractExplicitSummary } = require('../lib/post_spaces.cjs');
 
 const yearArticle = /^_posts\/290_Writings\/\d{4}\/[^/]+\.(?:md|markdown)$/i;
 const slot = '<!-- writing-archive -->';
 
-function paragraph(html) {
-  const $ = load(html || '', {}, false);
-  const paragraphs = $('p').toArray()
-    .map(node => $(node).text().replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-  return paragraphs.find(text => text.length >= 18) || paragraphs[0] || '';
-}
-
 function renderEntry(post, date, url) {
-  const description = String(post.description ?? '').trim();
-  const excerpt = description || paragraph(post.excerpt) || paragraph(post.content);
-  const chars = Array.from(excerpt);
-  const summary = chars.length > 88 ? chars.slice(0, 88).join('').trimEnd() + '…' : excerpt;
+  const summary = extractExplicitSummary(post);
   return `<li class="writing-entry">
   <time datetime="${date}">${date.slice(5).replace('-', '.')}</time>
   <div>

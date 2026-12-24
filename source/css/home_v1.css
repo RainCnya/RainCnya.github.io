@@ -192,11 +192,11 @@ body:has(.miqiu-profile) .post-content {
 }
 
 .miqiu-latest > header > a {
-  color: var(--home-text-faint) !important;
+  color: var(--home-text-soft) !important;
   font-family: var(--home-font-ui);
-  font-size: 0.82rem;
+  font-size: 14px;
   text-decoration: none !important;
-  transition: color 0.18s ease;
+  transition: color 0.16s ease;
 }
 
 .miqiu-latest > header > a:hover {
@@ -290,11 +290,10 @@ body:has(.miqiu-profile) .post-content {
   align-items: center;
   color: var(--home-accent);
   font-family: var(--home-font-wenkai);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-style: normal;
   font-weight: 600;
   line-height: 1.7;
-  opacity: 0.85;
   text-align: left;
 }
 
