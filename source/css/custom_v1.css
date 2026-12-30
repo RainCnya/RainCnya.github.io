@@ -426,6 +426,11 @@ html[data-user-color-scheme="dark"] #board:has(.reading-header) {
     padding-inline: 0 !important;
   }
 
+  .post-layout--with-toc .post-toc-col {
+    --post-toc-top: 4.25rem;
+    align-self: stretch;
+  }
+
   .post-layout--with-toc #board-ctn {
     max-width: none;
     padding-inline: 0 !important;
@@ -438,7 +443,9 @@ html[data-user-color-scheme="dark"] #board:has(.reading-header) {
 
   .post-layout--with-toc .post-toc-col .sidebar {
     margin-left: 0 !important;
+    top: var(--post-toc-top);
     padding-top: 1.25rem;
+    padding-bottom: 0;
   }
 }
 

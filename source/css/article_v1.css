@@ -242,6 +242,21 @@
   line-height: 1.65;
 }
 
+.post-layout--with-toc .toc-body {
+  max-height: min(75vh, 100dvh - var(--post-toc-top) - 5rem);
+}
+
+.sidebar .tocbot-list .tocbot-list {
+  /* Tocbot scrolls to the active item's offset inside the root list. */
+  position: static;
+}
+
+.sidebar .toc-list-item:has(> ol) {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
 .sidebar .tocbot-list a,
 .sidebar .tocbot-list ol a {
   font-size: 14px;

@@ -262,6 +262,10 @@ post:
     headingSelector: "h1,h2,h3,h4,h5,h6"
     expand_all: false
     collapseDepth: 2
+    hasInnerContainers: true
+    # Match the heading scroll margin in css/anchor-offset.css.
+    headingsOffset: 80
+    scrollSmoothOffset: -80
   copyright:
     enable: false
     license: 'BY'
