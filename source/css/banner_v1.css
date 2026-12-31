@@ -132,145 +132,15 @@ body:has(.list-group > .h4) .header-inner {
   min-height: 0 !important;
 }
 
-body:has(.about-avatar) .header-inner {
-  height: 440px !important;
-  min-height: 0 !important;
-}
+body:has(.list-group > .h4, .category-list, .tagcloud) #banner {background:none !important}
 
-/* About banner: preserve OC train-window art, paper placeholder bg, no dark veil */
-body:has(.about-avatar) #banner {
-  background-color: var(--site-bg) !important;
-  background-image: url('/img/banner_about_v2.webp') !important;
-  background-size: cover !important;
-  background-position: 72% 22% !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Smooth transition from About hero into the active theme background */
-body:has(.about-avatar) #banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28px;
-  background: linear-gradient(to bottom, transparent, var(--site-bg));
-  pointer-events: none;
-  z-index: 1;
-}
-
-body:has(.about-avatar) #banner .mask {
-  display: flex;
-  height: 100% !important;
-  padding: 0;
-  background: transparent !important;
-}
-
-/* Archive / Categories / Tags header */
-body:has(.category-list) #banner,
-body:has(.tagcloud) #banner,
-body:has(.list-group > .h4) #banner {
-  background-color: var(--site-bg) !important;
-  background-image: url('/img/banner_page_v2.webp') !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-}
-
-body:has(.category-list) #banner::after,
-body:has(.tagcloud) #banner::after,
-body:has(.list-group > .h4) #banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 22px;
-  background: linear-gradient(to bottom, transparent, var(--site-bg));
-  pointer-events: none;
-  z-index: 1;
-}
-
-body:has(.about-avatar) .full-bg-img,
-body:has(.category-list) .full-bg-img,
-body:has(.tagcloud) .full-bg-img,
-body:has(.list-group > .h4) .full-bg-img {
-  height: 100% !important;
-}
-
-body:has(.category-list) #banner .mask,
-body:has(.tagcloud) #banner .mask,
-body:has(.list-group > .h4) #banner .mask {
-  display: flex;
-  height: 100% !important;
-  align-items: center;
-  justify-content: center;
-  padding: 3.5rem 1rem 1.5rem;
-  background: linear-gradient(180deg, rgba(25, 25, 25, 0.2), rgba(25, 25, 25, 0.52)) !important;
-}
-
-body:has(.category-list) .banner-text,
-body:has(.tagcloud) .banner-text,
-body:has(.list-group > .h4) .banner-text {
-  text-align: center;
-  color: #ffffff;
-}
-
-body:has(.category-list) .banner-text .h2,
-body:has(.category-list) .banner-text #subtitle,
-body:has(.tagcloud) .banner-text .h2,
-body:has(.tagcloud) .banner-text #subtitle,
-body:has(.list-group > .h4) .banner-text .h2,
-body:has(.list-group > .h4) .banner-text #subtitle {
-  color: #ffffff !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
-}
-
-/* Hide Fluid scroll-down decoration on compact headers */
-body:has(.about-avatar) .scroll-down-bar,
-body:has(.category-list) .scroll-down-bar,
-body:has(.tagcloud) .scroll-down-bar,
-body:has(.list-group > .h4) .scroll-down-bar {
-  display: none !important;
-}
-
-/* Hide the typing cursor on static special-page headers */
-body:has(.about-avatar) .typed-cursor,
-body:has(.category-list) .typed-cursor,
-body:has(.tagcloud) .typed-cursor,
-body:has(.list-group > .h4) .typed-cursor {
-  display: none !important;
-}
-
-@media (max-width: 767px) {
-  body:has(.about-avatar) .header-inner {
-    height: 300px !important;
-  }
-
-  body:has(.about-avatar) #banner::after {
-    height: 20px;
-  }
-
-  body:has(.category-list) #banner::after,
-  body:has(.tagcloud) #banner::after,
-  body:has(.list-group > .h4) #banner::after {
-    height: 16px;
-  }
-
-  body:has(.about-avatar) #banner {
-    background-size: cover !important;
-    background-position: 72% 48% !important;
-  }
-
-  body:has(.category-list) .header-inner,
-  body:has(.tagcloud) .header-inner,
-  body:has(.list-group > .h4) .header-inner {
-    height: 185px !important;
-  }
-
-  body:has(.category-list) #banner .mask,
-  body:has(.tagcloud) #banner .mask,
-  body:has(.list-group > .h4) #banner .mask {
-    padding: 3rem 1rem 1.2rem;
-  }
+/* About has its own portrait, independent of Fluid's dark parallax layer. */
+body:has(.portrait-banner) .header-inner {height:auto !important;padding-top:60px}
+#banner.portrait-banner {display:block;position:relative;inset:auto;width:100%;height:clamp(315px,35vw,520px);overflow:hidden}
+.portrait-banner img {width:100%;height:100%;object-fit:cover;object-position:62% 39%;display:block}
+.portrait-banner:after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,color-mix(in srgb,var(--site-bg) 18%,transparent) 64%,color-mix(in srgb,var(--site-bg) 82%,transparent) 90%,var(--site-bg))}
+[data-user-color-scheme=dark] .portrait-banner img {filter:brightness(.75) saturate(.87)}
+@media(max-width:600px){
+  #banner.portrait-banner {height:294px}
+  .portrait-banner img {object-position:78% center}
 }

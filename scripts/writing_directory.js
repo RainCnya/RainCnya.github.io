@@ -3,7 +3,7 @@
 const { escapeHTML, url_for } = require('hexo-util');
 const { extractExplicitSummary } = require('../lib/post_spaces.cjs');
 
-const yearArticle = /^_posts\/290_Writings\/\d{4}\/[^/]+\.(?:md|markdown)$/i;
+const { independent } = require('../lib/reader.cjs');
 const slot = '<!-- writing-archive -->';
 
 function renderEntry(post, date, url) {
@@ -21,11 +21,14 @@ function renderEntry(post, date, url) {
 // Fluid's normal posts include articles excluded only from the homepage archive.
 hexo.extend.filter.register('template_locals', function(locals) {
   const { page, site } = locals;
+  if (page?.source === 'here/index.md' && page.now) {
+    page.content=page.content.replace('<!-- here-note -->', () => '<p class="here-note">' + escapeHTML(String(page.now)) + '</p>');
+  }
   if (page?.source !== 'writing/index.md' || !page.content.includes(slot)) return locals;
 
   const date = hexo.extend.helper.get('date').bind(locals);
   const posts = site.posts.toArray()
-    .filter(post => yearArticle.test(post.source.replace(/\\/g, '/')))
+    .filter(independent)
     .sort((a, b) => Number(b.date) - Number(a.date) || a.path.localeCompare(b.path));
   const years = new Map();
   for (const post of posts) {

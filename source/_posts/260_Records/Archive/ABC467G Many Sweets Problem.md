@@ -2,7 +2,7 @@
 title: ABC467G Many Sweets Problem
 tags:
   - 数据结构/基础
-status: developing
+status: published
 categories:
   - 260_Records
   - Archive

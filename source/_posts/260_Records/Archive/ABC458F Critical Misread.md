@@ -4,7 +4,7 @@ tags:
   - 字符串/AC自动机
   - DP
   - 数学/线代/矩阵快速幂
-status: developing
+status: published
 categories:
   - 260_Records
   - Archive

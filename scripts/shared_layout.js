@@ -1,5 +1,7 @@
 'use strict';
 
+const { readerInfo } = require('../lib/reader.cjs');
+const { join } = require('node:path');
 const { load } = require('cheerio');
 const { readFileSync } = require('node:fs');
 const {
@@ -15,7 +17,6 @@ const readingCache = new WeakMap();
 let spaceAdjacency = { bySource: new Map(), buckets: new Map(), unattributed: [] };
 
 function readingLayout(page) {
-  if (page.path === 'algorithm/atlas/index.html') return true;
   return Boolean(page.__post && page.path !== 'index.html' && page.source !== '_posts/HomePage.md');
 }
 
@@ -80,7 +81,7 @@ function processReadingContent(page, headingSelector = 'h1,h2,h3,h4,h5,h6') {
       const isStrictMatch =
         first &&
         first.type === 'tag' &&
-        first.name === 'h2' &&
+        ['h1','h2'].includes(first.name) &&
         $(first).text().trim() === displayTitle &&
         $(first).find(DISALLOWED_LEADING_H2_DESCENDANTS).length === 0 &&
         Boolean(location && idLoc && idVal);
@@ -103,7 +104,7 @@ function processReadingContent(page, headingSelector = 'h1,h2,h3,h4,h5,h6') {
           const minLevel = Math.min(
             ...remainingHeadings.map((node) => Number(node.name.slice(1)))
           );
-          if (minLevel > 2) {
+          if (first.name === 'h2' && minLevel > 2) {
             const delta = minLevel - 2;
             for (const node of remainingHeadings) {
               const startTag = node.sourceCodeLocation?.startTag;
@@ -142,14 +143,18 @@ function processReadingContent(page, headingSelector = 'h1,h2,h3,h4,h5,h6') {
   return result;
 }
 
+hexo.extend.helper.register('site_reader', readerInfo);
 hexo.extend.helper.register('site_reading_layout', readingLayout);
 
+const cover=readFileSync(join(hexo.base_dir,'lib/views/cover.html'),'utf8');
 hexo.extend.helper.register('site_reading_content', function(page) {
+  if(page.source==='_posts/HomePage.md')return cover;
   return processReadingContent(page, getHeadingSelector(this.theme)).html;
 });
 
 hexo.extend.helper.register('site_post_has_toc', function(page) {
   if (!this.theme?.post?.toc?.enable) return false;
+  if (page && readerInfo(page).literary && page.toc !== true) return false;
   if (!page || page.toc === false || !page.__post || !readingLayout(page)) return false;
   return processReadingContent(page, getHeadingSelector(this.theme)).headingCount >= 3;
 });
@@ -232,6 +237,37 @@ hexo.extend.filter.register('before_generate', function() {
     theme.setView(target, content);
   }
 
+  const view = name => readFileSync(join(hexo.base_dir,'lib/views',name+'.ejs'),'utf8');
+  const readerHeader = view('reader');
+  override('_partials/head.ejs', [
+    ['var title = page.title ?', "var title = page.source === '_posts/HomePage.md' ? ['远方', config.title].join(separator) : page.title ?"],
+    ['<%- open_graph(ogConfig) %>', "<%- open_graph(page.source === '_posts/HomePage.md' ? Object.assign({}, ogConfig, {title:'远方'}) : ogConfig) %>"]
+  ]);
+  // Ship local UI icons even when external font services are unreachable.
+  override('_partials/css.ejs', [
+    [/<%- css\('\/\/at\.alicdn\.com[^\n]+/, ''],
+    ['<%- css(theme.static_prefix.iconfont || theme.iconfont) %>', '']
+  ]);
+  override('_partials/header/navigation.ejs', [
+    ['href="<%= url_for() %>"', "href=\"<%= url_for('/here/') %>\""],
+    ['<nav id="navbar"',`<% const siteMenu = page.source==='_posts/HomePage.md'
+      ? [{key:'cover',name:'目录',submenu:theme.navbar.menu.flatMap(item=>item.submenu || [item])}]
+      : theme.navbar.menu; %>
+      <nav id="navbar"`],
+    [/theme.navbar.menu \|\| \[\]/g, 'siteMenu']
+  ]);
+  override('_partials/archive-list.ejs', [
+    ['<div class="list-group-item-title"><%= post.title %></div>',
+      `<div class="list-group-item-title"><%= post.title %>
+        <% if (params.key === 'category' && site_reader(post).label === 'Study' && site_post_summary(post)) { %>
+          <small class="d-block"><%= site_post_summary(post) %></small>
+        <% } %>
+      </div>`]
+  ]);
+  override('links.ejs', [[/<div class="row links">[\s\S]*/, view('links')]]);
+  override('archive.ejs', [[/<%- partial\([^\n]+/, `<% if (page.path === 'archives/index.html') { %>
+    ${view('archive')}
+    <% } else { %><%- partial('_partials/archive-list.ejs', { params: { key: page.layout, postTotal: site.posts.length } }) %><% } %>`]]);
   const title = '<h1 id="seo-header"><%= page.subtitle || page.title %></h1>';
   const postTopLayout = `<div class="container-fluid nopadding-x">
   <div class="row nomargin-x">
@@ -279,7 +315,11 @@ const __mainColClass = __hasLeftBar
   ? 'col-lg-8 nopadding-x-md post-main-col'
   : (__hasToc ? 'col-lg-9 nopadding-x-md post-main-col' : 'col-12 nopadding-x-md post-main-col');
 %>
-<div class="container-fluid nopadding-x post-layout <%= __layoutClass %>">
+<% const info=site_reader(page); %>
+<div class="container-fluid nopadding-x post-layout <%= __layoutClass %>" data-type="<%= info.literary ? 'letter':'technical' %>" data-mode="<%= info.mode %>" data-edge="<%= info.edge %>">
+  <% if(info.art){ %>
+    <div class="story-art" aria-hidden="true"><img src="<%= url_for(info.art) %>" alt=""></div>
+  <% } %>
   <div class="row nomargin-x post-layout-row">
     <% if (__hasLeftBar) { %>
     <div class="side-col d-none d-lg-block col-lg-2">
@@ -289,16 +329,14 @@ const __mainColClass = __hasLeftBar
 
     <div class="<%= __mainColClass %>">`],
     [title, `<% if (site_reading_layout(page)) { %>
-              <div class="reading-header">
-                ${title}
-                <%- inject_point('postMetaTop') %>
-              </div>
+              ${readerHeader}
             <% } else { %>
-              ${title}
+              <% if (page.source !== "_posts/HomePage.md") { %>${title}<% } %>
             <% } %>`],
     ['<%- page.content %>\n                <%- inject_point(\'postMarkdownEnd\') %>',
       "<%- site_reading_content(page) %>\n                <%- inject_point('postMarkdownEnd') %>"],
-    [prevNextBlock, `              <% if (theme.post.prev_next.enable && !page.hide) { %>
+    [prevNextBlock, `              <% if (site_reading_layout(page)) { %><p class="reader-return"><a href="<%= url_for(info.path) %>">返回<%= info.label %> →</a></p><% } %>
+              <% if (theme.post.prev_next.enable && !page.hide) { %>
                 <% const prev = site_space_prev_post(page); const next = site_space_next_post(page); %>
                 <% if (prev || next) { %>
                   <nav class="post-prevnext my-3" aria-label="同区上下篇" data-space="<%= site_post_space(page) || '' %>">
@@ -392,7 +430,9 @@ const __mainColClass = __hasLeftBar
   override('_partials/header.ejs', [
     ['class="header-inner"', 'class="header-inner<%= site_reading_layout(page) ? \' reading-header-spacer\' : \'\' %>"'],
     ['<%= banner_img_height %>vh', "<%= site_reading_layout(page) ? '68px' : banner_img_height + 'vh' %>"],
-    ["<%- partial('_partials/header/banner') %>", `<% if (!site_reading_layout(page)) { %>
+    ["<%- partial('_partials/header/banner') %>", `<% if (page.layout === 'about') { %>
+    <div id="banner" class="portrait-banner"><img src="<%= url_for(theme.about.banner_img) %>" alt="靠在窗边，望向远山的米秋" fetchpriority="high"></div>
+  <% } else if (!site_reading_layout(page)) { %>
     <%- partial('_partials/header/banner') %>
   <% } %>`]
   ], 'inject/header/default.ejs');
@@ -411,29 +451,3 @@ const __mainColClass = __hasLeftBar
     ['class="modal-title', 'id="ModalLabel" class="modal-title']
   ]);
 });
-
-const heroImages = {
-  '.space-landscape img': ['/img/banner_index_v2.webp'],
-  '.here-room img': ['/img/space-pages/here-room-light.svg', '/img/space-pages/here-room-dark.svg']
-};
-
-// Run after Fluid's default-priority page filter and remove only its placeholder attributes.
-hexo.extend.filter.register('after_render:html', function(html) {
-  if (!/<html[\s>]/i.test(html) || !/class="(?:space-landscape|here-room)"/.test(html)) return html;
-
-  const $ = load(html, { sourceCodeLocationInfo: true });
-  const edits = [];
-  for (const [selector, sources] of Object.entries(heroImages)) {
-    $(selector).each((_, image) => {
-      if (!sources.includes($(image).attr('src'))) return;
-      const attributes = image.sourceCodeLocation.attrs;
-      if (!attributes.lazyload || !attributes.srcset) return;
-      if ($(image).attr('srcset') !== '/img/loading.gif') return;
-      edits.push(attributes.lazyload, attributes.srcset);
-    });
-  }
-  for (const { startOffset, endOffset } of edits.sort((a, b) => b.startOffset - a.startOffset)) {
-    html = html.slice(0, html[startOffset - 1] === ' ' ? startOffset - 1 : startOffset) + html.slice(endOffset);
-  }
-  return html;
-}, 20);

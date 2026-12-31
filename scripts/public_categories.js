@@ -17,6 +17,7 @@ const ROOT_CATEGORY_MAP = {
   "270_Solutions": "新题解",
   "280_Study": "学习论",
   "290_Writings": "文字作品",
+  "250_Learning": "学习",
 };
 
 /**

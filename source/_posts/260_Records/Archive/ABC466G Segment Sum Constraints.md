@@ -5,7 +5,7 @@ tags:
   - 方法/前缀和
   - 数据结构/带权并查集
   - DP/数位
-status: developing
+status: published
 categories:
   - 260_Records
   - Archive

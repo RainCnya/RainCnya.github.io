@@ -1,0 +1,27 @@
+/* Standalone line icons for Fluid controls. Use currentColor in both themes. */
+.iconfont {font-style:normal;line-height:1}
+.iconfont::before {
+  content:"";
+  display:inline-block;
+  width:1em;height:1em;
+  vertical-align:-.12em;
+  background-color:currentColor;
+  -webkit-mask:var(--site-symbol) center/contain no-repeat;
+  mask:var(--site-symbol) center/contain no-repeat;
+}
+.iconfont.icon-arrowup {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10l7-7 7 7M12 3v18'/%3E%3C/svg%3E")}
+.iconfont.icon-arrowdown {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 14l7 7 7-7M12 21V3'/%3E%3C/svg%3E")}
+.iconfont.icon-arrowleft {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5l-7 7 7 7M3 12h18'/%3E%3C/svg%3E")}
+.iconfont.icon-arrowright {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5l7 7-7 7M21 12H3'/%3E%3C/svg%3E")}
+.iconfont.icon-copy {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8h12v13H8z M4 16V3h11'/%3E%3C/svg%3E")}
+.iconfont.icon-success {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13l6 6L21 5'/%3E%3C/svg%3E")}
+.iconfont.icon-search {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6'/%3E%3C/svg%3E")}
+.iconfont.icon-dark {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15A10 10 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z'/%3E%3C/svg%3E")}
+.iconfont.icon-light {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4'/%3E%3C/svg%3E")}
+.iconfont.icon-date {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v16H3z M7 3v4m10-4v4M3 10h18'/%3E%3C/svg%3E")}
+.iconfont.icon-articles {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2h10l4 4v16H5z M9 9h4m-4 4h6m-6 4h5'/%3E%3C/svg%3E")}
+.iconfont.icon-list {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13'/%3E%3C/svg%3E")}
+.iconfont.icon-category {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5h7l2 3h11v12H2z'/%3E%3C/svg%3E")}
+.iconfont.icon-tags {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h10l10 10-9 9L2 11z M7 8h.5'/%3E%3C/svg%3E")}
+.iconfont.icon-link-fill {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14l4-4M8 10l-3 3a4 4 0 0 0 6 6l3-3M16 14l3-3a4 4 0 0 0-6-6l-3 3'/%3E%3C/svg%3E")}
+.iconfont.icon-github-fill {--site-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H4v16h16v-5M11 13L21 3M13 3h8v8'/%3E%3C/svg%3E")}

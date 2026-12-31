@@ -1,50 +1,46 @@
 'use strict';
-
-const { renderAtlasDirectory } = require('../lib/atlas-directory.cjs');
-
-// S10-ATLAS-V1. Topic membership and reading order are explicitly curated.
-const domains = [
-  { id: 'atlas-domain-range-maintenance', title: '区间维护', topics: [
-    { id: 'fenwick', title: '树状数组', members: ['43666fa1'] },
-    { id: 'segment-tree', title: '线段树', manualOrder: true, members: ['dba9a34f', 'c0ad84cf', 'ec824ae8'] },
-  ] },
-  { id: 'atlas-domain-graph', title: '图结构', topics: [
-    { id: 'spanning-tree', title: '生成树', manualOrder: true, members: ['msttheory26', 'mstcases26'] },
-    { id: 'scc', title: '有向图缩点', members: ['dbe3a645'] },
-  ] },
-  { id: 'atlas-domain-dp', title: '动态规划建模', topics: [
-    { id: 'lis', title: '最长上升子序列', manualOrder: true, members: ['b55c738e', 'ff454fea'] },
-    { id: 'monotone-queue', title: '单调队列优化', members: ['monoqueue26'] },
-  ] },
-];
-
-const articles = [
-  { id: '43666fa1', title: '[Note] 树状数组', updated: '', date: '2026-01-19 00:00:00' },
-  { id: 'dba9a34f', title: '线段树基础理论', updated: '2026-08-15 00:00:00', date: '2026-08-15 00:00:00' },
-  { id: 'c0ad84cf', title: '浅谈线段树懒标记', updated: '2026-08-15 00:00:00', date: '2026-08-15 00:00:00' },
-  { id: 'ec824ae8', title: '浅谈线段树信息合并', updated: '2026-08-15 00:00:00', date: '2026-08-15 00:00:00' },
-  { id: 'msttheory26', title: '生成树理论', updated: '2026-08-30 00:00:00', date: '2026-08-30 00:00:00' },
-  { id: 'mstcases26', title: '生成树题型整理', updated: '2026-08-30 00:00:00', date: '2026-08-30 00:00:00' },
-  { id: 'dbe3a645', title: '[Note] SCC 缩点', updated: '2026-08-29 00:00:00', date: '2025-12-15 11:30:00' },
-  { id: 'b55c738e', title: 'LIS模型', updated: '2026-07-11 00:00:00', date: '2026-07-11 00:00:00' },
-  { id: 'ff454fea', title: 'LIS题型整理', updated: '2026-07-12 00:00:00', date: '2026-07-11 00:00:00' },
-  { id: 'monoqueue26', title: '单调队列优化DP模型', updated: '2026-08-29', date: '2026-08-29' },
-].map(article => {
-  const parse = value => Date.parse(value.replace(' ', 'T').replace(/T(.+)$/, 'T$1+08:00'));
-  const updated = [article.updated, article.date].map(parse).find(Number.isFinite);
-  return {
-    ...article,
-    url: `/posts/${article.id}/`,
-    updated: new Date(updated ?? -8640000000000000).toISOString(),
-  };
+const {buildAtlas,buildDirectory}=require('../lib/atlas-directory.cjs');
+const {escapeHTML:esc,url_for}=require('hexo-util');
+const {extractExplicitSummary}=require('../lib/post_spaces.cjs');
+hexo.extend.helper.register('atlas_hub_data',buildAtlas);
+const paths={
+  'math/index.md':'math','algorithm/atlas/index.md':'atlas','algorithm/records/index.md':'records',
+  'algorithm/solutions/index.md':'solutions','algorithm/study/index.md':'study',
+  'algorithm/legacy/index.md':'legacy','learning/index.md':'learning'
+};
+function count(g){
+  return [g.count?g.count+' 篇':'',g.guides?g.guides+' 篇导览':''].filter(Boolean).join(' · ');
+}
+hexo.extend.filter.register('template_locals',function(locals){
+  const source=locals.page?.source;
+  const kind=paths[source];
+  if(!kind)return locals;
+  const tree=buildDirectory(kind,locals.site.posts.toArray());
+  const url=path=>esc(url_for.call(locals,path));
+  const dated=['records','solutions','study'].includes(kind);
+  const date=hexo.extend.helper.get('date').bind(locals);
+  function entries(list) {
+    if(!list.length)return '';
+    return '<ul class="index-pages">'+list.map(e=>{
+      const summary=kind==='study'?extractExplicitSummary(e.post):'';
+      const stamp=dated?'<time>'+date(e.post.date,'YYYY.MM.DD')+'</time>':'';
+      const title=esc(e.title);
+      return '<li><a href="'+url(e.path)+'">'+stamp+'<span>'+(e.guide?'<small>导览</small> ':'')+title+
+        (summary?'<small class="study-description">'+esc(summary)+'</small>':'')+'</span></a></li>';
+    }).join('')+'</ul>';
+  }
+  function render(group){
+    return entries(group.entries)+group.groups.map(g=>{
+      const id=g.id?' id="'+esc(g.id)+'"':'';
+      const prefix=g.key.match(/^(\d+)[_-]/)?.[1];
+      const title=(prefix&&kind!=='legacy'?'<span class="folder-number">'+prefix+'</span>':'')+esc(g.title);
+      return '<details class="atlas-column"'+id+'>'+
+        '<summary>'+title+'<small>'+count(g)+'</small></summary>'+render(g)+'</details>';
+    }).join('');
+  }
+  const nav=kind==='records'?'<div class="index-views" hidden><button data-view="folders" aria-pressed="true">按目录</button><button data-view="time" aria-pressed="false">按时间</button></div>':'';
+  const total=count(tree);
+  const html='<div class="index-head"><p class="atlas-total">'+esc(total)+'</p>'+nav+'</div><div class="index-tree">'+
+    (total?render(tree):'<p>这里暂时还是空的。</p>')+'</div>';
+  locals.page={...locals.page,content:locals.page.content.replace('<!-- atlas-columns -->',()=>html)};
 });
-
-hexo.extend.tag.register('atlas_directory', () =>
-  renderAtlasDirectory({ domains, articles, pinned: ['dba9a34f'], recommendationCount: 3 }));
-
-// Give the hub only the public summary; the curated membership stays here.
-hexo.extend.helper.register('atlas_hub_data', () => ({
-  domains: domains.map(({ id, title }) => ({ id, title })),
-  topicCount: domains.reduce((count, domain) => count + domain.topics.length, 0),
-  articleCount: articles.length
-}));

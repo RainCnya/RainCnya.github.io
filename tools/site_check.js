@@ -411,6 +411,13 @@ function checkGeneratedSite() {
   }
 
   checkStylesheetsNoGrid();
+  const font = path.join(PUBLIC_DIR,'vendor/lxgw-wenkai-screen-webfont');
+  if (!exists(path.join(font,'lxgwwenkaiscreen.css'))) addError('Missing bundled WenKai CSS');
+  else for (const [, file] of readText(path.join(font,'lxgwwenkaiscreen.css')).matchAll(/url\('([^']+)'\)/g))
+    if (!exists(path.join(font,file))) addError('Missing WenKai segment ' + file);
+  if (readText(path.join(PUBLIC_DIR,'css/highlight.css')) === readText(path.join(PUBLIC_DIR,'css/highlight-dark.css')))
+    addError('Reading themes unexpectedly share identical syntax colours');
+
 
   const htmlFiles = walkFiles(
     PUBLIC_DIR,
@@ -429,6 +436,30 @@ function checkGeneratedSite() {
 
     // Check Fluid config for disabled image_zoom (avoid matching code samples in body).
     const fluidConfigText = $raw("head script#fluid-configs").text();
+    // Visual contracts are checked against generated markup, not config alone.
+    if (fluidConfigText) {
+      if (!$raw('link[rel=stylesheet][href*="lxgwwenkaiscreen.css"]').length)
+        addError(displayPath + ": missing local WenKai CSS");
+      if ($raw('#navbar .navbar-brand').attr('href') !== '/here/')
+        addError(displayPath + ": brand must lead to /here/");
+      if ($raw('link[rel=stylesheet][href*="at.alicdn.com"]').length ||
+          !$raw('link[rel=stylesheet][href$="/css/site-icons.css"]').length)
+        addError(displayPath + ": missing self-hosted control icons");
+      if (normalizedPath === 'public/index.html') {
+        if ($raw('title').text().trim() !== '远方 - 米秋')
+          addError('Cover title should identify 远方');
+        if ($raw('h1').length !== 1 || $raw('.space-scroll').attr('href') !== '/here/' ||
+            $raw('.space-entrances, .writing-entry, .index-card').length)
+          addError(displayPath + ": cover must lead to 此间 without a second directory");
+      }
+      if (normalizedPath === 'public/posts/c290d52d/index.html' &&
+          ($raw('h1').length !== 1 || !$raw('#z-函数理论').length))
+        addError(displayPath + ": duplicate title or lost Z-function permalink");
+      if ($raw('.reading-header').length && !$raw('.reading-header #seo-header').length)
+        addError(displayPath + ": missing primary reading title");
+      if ($raw('.story-art').length !== $raw('.reader-options').length)
+        addError(displayPath + ": artwork and controls must be paired");
+    }
     if (fluidConfigText && /"image_zoom"\s*:\s*\{\s*"enable"\s*:\s*true/i.test(fluidConfigText)) {
       addError(`${displayPath}: Fluid image_zoom is still enabled in #fluid-configs.`);
     }
@@ -460,13 +491,13 @@ function checkGeneratedSite() {
           });
         const first = effectiveNodes[0];
 
-        if (!meta.mergeLeadingH2Disabled && first && first.type === "tag" && first.name === "h2") {
+        if (!meta.mergeLeadingH2Disabled && first && first.type === "tag" && ["h1","h2"].includes(first.name)) {
           const firstText = $raw(first).text().trim();
           const hasComplex = $raw(first).find(DISALLOWED_LEADING_H2_DESCENDANTS).length > 0;
           const firstId = String($raw(first).attr("id") || "").trim();
           if (h1Title && firstText === h1Title && !hasComplex && firstId) {
             addError(
-              `${displayPath}: leading duplicate H2 ("${firstText}") was not visually merged.`
+              `${displayPath}: leading duplicate heading ("${firstText}") was not visually merged.`
             );
           }
         }
@@ -585,11 +616,43 @@ function checkGeneratedSite() {
       });
     }
 
+    if (normalizedPath === 'public/here/index.html') {
+      const labels=$raw('.here-contents > a > span').toArray().map(a=>$raw(a).text());
+      if(labels.join('|')!=='文字与创作|算法与训练|课堂与自习' || $raw('.here-recent-count').length)
+        addError('Unexpected 此间 directory or editorial counts');
+    }
+    if (normalizedPath === 'public/algorithm/index.html') {
+      if($raw('main a[href="/posts/58ed0df4/"]').length)
+        addError('Retired algorithm guide still promoted');
+      const cols=$raw('.algorithm-matrix > li');
+      if(cols.length !== 5 || decodeURI(cols.last().find('a').attr('href') || '')!=='/math/')
+        addError('Algorithm directory needs a fifth Math entry using the folder index.');
+    }
+    if (normalizedPath === 'public/algorithm/atlas/index.html' &&
+        (!$raw('.atlas-column a[href="/posts/c290d52d/"]').length || $raw('.atlas-column:not(:has(a))').length))
+      addError('Atlas must include Z and no empty columns.');
+    if (normalizedPath === 'public/algorithm/atlas/index.html') {
+      const heads=$raw('.index-tree > details > summary .folder-number').toArray().map(el=>Number($raw(el).text()));
+      if(!heads.length || heads[0]!==0 || heads.some((x,i)=>i&&x<heads[i-1]))
+        addError('Atlas must start at 00 and follow source folder order.');
+    }
+    if ($raw('.index-tree details[open]').length)
+      addError(displayPath + ': folders must be collapsed by default');
+    if (normalizedPath === 'public/here/index.html' && !$raw('.here-contents a[href="/learning/"]').length)
+      addError('Missing learning entry');
+    if (normalizedPath === 'public/math/index.html' && !$raw('.index-tree').length)
+      addError('Missing math directory');
+    if (normalizedPath === 'public/algorithm/records/index.html' && !$raw('[data-view=time]').length)
+      addError('Missing Records timeline control');
+    if (normalizedPath === 'public/archives/index.html' && !$raw('.annual').length)
+      addError('Annual overview missing');
+    if ($raw('.reader-options').length && $raw('.reader-options [data-alpha]').length !== 3)
+      addError(displayPath + ': missing paper presets');
     // 6. About page checks
     if (normalizedPath === "public/about/index.html") {
-      const bannerStyle = String($raw("#banner").attr("style") || "");
-      if (!bannerStyle.includes("/img/banner_about_v2.webp")) {
-        addError(`${displayPath}: missing OC banner image /img/banner_about_v2.webp.`);
+      if ($raw("#banner img[src='/img/banner_about_v2.webp']").length !== 1 ||
+          $raw(".about-avatar img[srcset*='loading.gif']").length) {
+        addError(`${displayPath}: about must show the original portrait and no loading placeholder.`);
       }
       if ($raw('.about-avatar img[src="/img/avatar.jpg"]').length !== 1) {
         addError(`${displayPath}: missing about avatar /img/avatar.jpg.`);
