@@ -13,7 +13,7 @@ apple_touch_icon: /img/Rain.png
 tab_title_separator: " - "
 force_https: false
 
-# 代码块增强 (Mac 风格 + Atom Dark)
+# 代码块增强 (Atom One Light / Dark)
 code:
   copy_btn: true
   language:
@@ -24,7 +24,7 @@ code:
     line_number: true
     lib: "highlightjs"
     highlightjs:
-      style: 'atom-one-dark'
+      style: 'atom-one-light'
       style_dark: 'atom-one-dark'
     prismjs:
       style: "default"
@@ -36,7 +36,7 @@ code:
 # 有趣的功能 (打字机)
 fun_features:
   typing:
-    enable: true
+    enable: false
     typeSpeed: 70
     cursorChar: "_"
     loop: false
@@ -48,7 +48,7 @@ fun_features:
     visible: hover
     icon: ""
   progressbar:
-    enable: true
+    enable: false
     height_px: 3
     color: "#806AA8" # 柔和灰紫进度条
     options: { showSpinner: false, trickleSpeed: 100 }
@@ -61,36 +61,32 @@ dark_mode:
 # -----------------------------------------------------------------
 # 注入外部资源
 # -----------------------------------------------------------------
-head:
-  html: |
-    <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
-
 # -----------------------------------------------------------------
-# 视觉与色彩 (Purple Rain) (鸢尾花与雨)
+# 视觉与色彩 (基准 B 云母烟紫 / 基准 C 暗夜远星)
 # -----------------------------------------------------------------
 color:
-  body_bg_color: "#F3EFE7"
-  body_bg_color_dark: "#1A1B26"
-  navbar_bg_color: "#555166"
-  navbar_bg_color_dark: "#24283B"
-  navbar_text_color: "#F8F1E7"
-  navbar_text_color_dark: "#C0CAF5"
-  subtitle_color: "#FFFFFF"
-  subtitle_color_dark: "#C0CAF5"
-  text_color: "#35313F"
-  text_color_dark: "#A9B1D6"
-  board_color: "#FFFCF6"
-  board_color_dark: "#1F2335"
-  post_text_color: "#35313F"
-  post_text_color_dark: "#C0CAF5"
+  body_bg_color: "#EFECE6"
+  body_bg_color_dark: "#191919"
+  navbar_bg_color: "#EFECE6"
+  navbar_bg_color_dark: "#191919"
+  navbar_text_color: "#2E2A32"
+  navbar_text_color_dark: "#DEDAD5"
+  subtitle_color: "#2E2A32"
+  subtitle_color_dark: "#DEDAD5"
+  text_color: "#2E2A32"
+  text_color_dark: "#DEDAD5"
+  board_color: "#F6F4EF"
+  board_color_dark: "#23202A"
+  post_text_color: "#2E2A32"
+  post_text_color_dark: "#DEDAD5"
   
   # 核心点缀: 紫色
-  post_link_color: "#7863A3"
-  post_link_color_dark: "#BB9AF7"
-  link_hover_color: "#604B8D"
-  link_hover_color_dark: "#9D7CD8"
-  link_hover_bg_color: "#EEE8F2"
-  link_hover_bg_color_dark: "#292E42"
+  post_link_color: "#6D4C94"
+  post_link_color_dark: "#B48CF2"
+  link_hover_color: "#4E356B"
+  link_hover_color_dark: "#B48CF2"
+  link_hover_bg_color: "rgba(109, 76, 148, 0.08)"
+  link_hover_bg_color_dark: "rgba(180, 140, 242, 0.12)"
 
 # 字体配置 (霞鹜文楷)
 font:
@@ -99,13 +95,20 @@ font:
   code_font_size: 85%
 
 custom_js:
+  - /js/reader.js
 
 custom_css:
+  - /vendor/lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css
   - /css/custom_v1.css
+  - /css/site-icons.css
+  - /css/anchor-offset.css
   - /css/banner_v1.css
   - /css/article_v1.css
   - /css/callout_v1.css
-  - /css/home_v1.css
+  - /css/taxonomy.css
+  - /css/luogu_difficulty.css
+  - /css/long_page.css
+  - /css/space-pages.css
 
 web_analytics:
   enable: true
@@ -123,24 +126,29 @@ canonical:
 lazyload:
   enable: true
   loading_img: /img/loading.gif
-  onlypost: false
+  onlypost: true
   offset_factor: 2
 
-iconfont: //at.alicdn.com/t/c/font_1736178_k526ubmyhba.css
+
 
 #---------------------------
 # 页头
 #---------------------------
 navbar:
-  blog_title: "MiQiu"
+  blog_title: "米秋"
   ground_glass:
     enable: false # 我们在 custom.css 里手动实现了更高级的毛玻璃，这里关掉防止冲突
   menu:
-    - { key: "home", name: "首页", link: "/", icon: "iconfont icon-home-fill" }
-    - { key: "algorithm", name: "算法", link: "/posts/58ed0df4/", icon: "iconfont icon-category-fill" }
-    - { key: "writing", name: "文字", link: "/posts/cc99f7e0/", icon: "iconfont icon-books" }
-    - { key: "archive", name: "归档", link: "/archives/", icon: "iconfont icon-archive-fill" }
-    - { key: "about", name: "关于", link: "/about/", icon: "iconfont icon-user-fill" }
+    - { key: writing, name: 文字, link: /writing/ }
+    - { key: algorithm, name: 算法, link: /algorithm/ }
+    - key: more
+      name: 更多
+      submenu:
+        - { key: here, name: 此间, link: /here/ }
+        - { key: cover, name: 远方, link: / }
+        - { key: archive, name: 归档, link: /archives/ }
+        - { key: links, name: 友链, link: /links/ }
+        - { key: about, name: 关于, link: /about/ }
 
 search:
   enable: true
@@ -175,7 +183,7 @@ open_graph:
 #---------------------------
 footer:
   content: '
-    <span>© 2026 MiQiu</span>
+    <span>© 2026 米秋</span>
     <br>
     <a href="https://www.luogu.com.cn" target="_blank" rel="noopener">Luogu</a>
     ·
@@ -185,7 +193,7 @@ footer:
     '
 
   statistics:
-    enable: true
+    enable: false
     source: "leancloud"
     pv_format: "总访问量 {} 次"
     uv_format: "总访客数 {} 人"
@@ -194,15 +202,15 @@ footer:
 # Home Page
 #---------------------------
 index:
-  banner_img: /img/banner_index_v2.webp
+  banner_img: /img/Rain.png
   banner_img_height: 100
   banner_mask_alpha: 0.5
 
   slogan:
     enable: true
-    text: "愿你的旅途永远璀璨，愿你的夏日永不凋零。"
+    text: "最近留下"
   auto_excerpt:
-    enable: true
+    enable: false
   post_url_target: _self
   post_meta:
     date: true
@@ -247,15 +255,20 @@ post:
     enable: true
     specific: true
     placement: left
-    post_order_by: "title"
+    post_order_by: "title source"
     post_limit: 0
   toc:
     enable: true
     placement: right
     headingSelector: "h1,h2,h3,h4,h5,h6"
-    collapseDepth: 0
+    expand_all: false
+    collapseDepth: 2
+    hasInnerContainers: true
+    # Match the heading scroll margin in css/anchor-offset.css.
+    headingsOffset: 80
+    scrollSmoothOffset: -80
   copyright:
-    enable: true
+    enable: false
     license: 'BY'
     author:
       enable: true
@@ -270,7 +283,7 @@ post:
   image_caption:
     enable: true
   image_zoom:
-    enable: true
+    enable: false
     img_url_replace: ['', '']
   footnote:
     enable: true
@@ -331,9 +344,9 @@ category:
   banner_img: /img/banner_page_v2.webp
   banner_img_height: 60
   banner_mask_alpha: 0.42
-  order_by: "-length"
+  order_by: "-length path"
   collapse_depth: 0
-  post_order_by: "-date"
+  post_order_by: "-date source"
   post_limit: 10
 
 tag:
@@ -345,8 +358,8 @@ tag:
     min_font: 15
     max_font: 30
     unit: px
-    start_color: "#BBBBEE"
-    end_color: "#337ab7"
+    start_color: "#987DA7"
+    end_color: "#6D4C94"
 
 about:
   enable: true
@@ -354,7 +367,7 @@ about:
   banner_img_height: 80
   banner_mask_alpha: 0.28
   avatar: /img/avatar.jpg
-  name: "MiQiu"
+  name: "米秋"
   intro: "原来期待比踽凉更难，碎了时间"
   icons:
     - { class: "iconfont icon-github-fill", link: "https://github.com/RainCnya/", tip: "GitHub" }
@@ -382,19 +395,32 @@ links:
   
   items:
     - {
-      title: "Rookie__",
-      intro: "朋友的博客，分享技术、生活、思考等",
-      link: "https://blog.rookiesama.space/",
-      avatar: "https://blog.rookiesama.space/_astro/yingying.Ba81ZFjz_Z1CHxkf.webp"
+      title: "时沐风炎",
+      intro: "一个很好的朋友",
+      link: "https://smfy.space/",
+      avatar: "/img/friends/smfy.jpg"
     }
     - {
-      title: "时沐风炎",
-      intro: "时沐风炎的个人博客",
-      link: "https://smfy.space/",
-      avatar: "https://smfy.space/favicon.ico"
+      title: "梵诗",
+      intro: "一个有趣的朋友",
+      link: "https://lhhyyy666.github.io/",
+      avatar: "/img/lhhyyy.jpg"
+    }
+    - {
+      title: "iluil",
+      intro: "一个可爱的朋友",
+      link: "https://aliluil.github.io/",
+      avatar: "/img/iluil.jpg"
+    }
+    - {
+      title: "夏秋空",
+      intro: "一个爱串的朋友",
+      link: "https://xjhawk.site/",
+      avatar: "/img/friends/xiaqiukong.jpg?v=4542926"
     }
     # --- 核心刷题平台 ---
     - {
+      group: tools,
       title: "Clist",
       intro: "全网算法比赛日程表",
       link: "https://clist.by/",
@@ -403,6 +429,7 @@ links:
     
     # --- 知识库 & 圣经 ---
     - {
+      group: tools,
       title: "OI Wiki",
       intro: "算法竞赛知识圣经",
       link: "https://oi-wiki.org/",
@@ -410,18 +437,21 @@ links:
     }
     # --- 实用工具 ---
     - {
+      group: tools,
       title: "VisuAlgo",
       intro: "数据结构与算法可视化",
       link: "https://visualgo.net/zh",
       avatar: "https://visualgo.net/img/favicon.png"
     }
     - {
+      group: tools,
       title: "Graph Editor",
       intro: "CSAcademy 图论绘图工具",
       link: "https://csacademy.com/app/graph_editor/",
       avatar: "https://csacademy.com/favicon.ico"
     }
     - {
+      group: tools,
       title: "OEIS",
       intro: "整数数列在线百科全书",
       link: "https://oeis.org/",
@@ -430,29 +460,29 @@ links:
 
   onerror_avatar: /img/avatar.jpg
   custom:
-    enable: true
+    enable: false
     content: '<hr><p>欢迎交换友链！(Ver 3.2)<br>留言格式：<br>名称：MiQiu<br>简介：愿你的旅途永远璀璨<br>链接：https://你的域名</p>'
   comments:
-    enable: true
+    enable: false
     type: valine
 
 static_prefix:
   internal_js: /js
   internal_css: /css
   internal_img: /img
-  anchor: https://lib.baomitu.com/anchor-js/5.0.0/
-  github_markdown: https://lib.baomitu.com/github-markdown-css/4.0.0/
-  jquery: https://lib.baomitu.com/jquery/3.6.4/
-  bootstrap: https://lib.baomitu.com/twitter-bootstrap/4.6.1/
+  anchor: /vendor/anchor-js/
+  github_markdown: /vendor/github-markdown-css/
+  jquery: /vendor/jquery/
+  bootstrap: /vendor/bootstrap/
   prismjs: https://lib.baomitu.com/prism/1.29.0/
-  tocbot: https://lib.baomitu.com/tocbot/4.20.1/
+  tocbot: /vendor/tocbot/
   typed: https://lib.baomitu.com/typed.js/2.0.12/
   fancybox: https://lib.baomitu.com/fancybox/3.5.7/
   nprogress: https://lib.baomitu.com/nprogress/0.2.0/
   mathjax: https://lib.baomitu.com/mathjax/3.2.2/
-  katex: https://lib.baomitu.com/KaTeX/0.16.2/
+  katex: /vendor/katex/
   busuanzi: https://busuanzi.ibruce.info/busuanzi/2.3/
-  clipboard: https://lib.baomitu.com/clipboard.js/2.0.11/
+  clipboard: /vendor/clipboard/
   mermaid: https://lib.baomitu.com/mermaid/8.14.0/
   valine: https://lib.baomitu.com/valine/1.5.1/
   waline: https://registry.npmmirror.com/@waline/client/2.15.8/files/dist/
@@ -460,5 +490,5 @@ static_prefix:
   disqusjs: https://lib.baomitu.com/disqusjs/1.3.0/
   twikoo: https://lib.baomitu.com/twikoo/1.6.8/
   discuss: https://lib.baomitu.com/discuss/1.2.1/
-  hint: https://lib.baomitu.com/hint.css/2.7.0/
+  hint: /vendor/hint.css/
   moment: https://lib.baomitu.com/moment.js/2.29.4/

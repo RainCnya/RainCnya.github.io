@@ -9,7 +9,10 @@ public/
 .private/
 
 # Local application data
-/data/
+/data/*
+!/data/luogu_difficulties.json
+!/data/framework_legacy_fragments.json
+!/data/framework_page_dates.json
 *.db
 
 # Generated indexes and audit files
@@ -20,3 +23,6 @@ public/
 *.bundle
 *.bak
 *.backup
+# Local unpublished drafts
+/source/_posts/260_Records/Temp/
+/source/_posts/Attachments/

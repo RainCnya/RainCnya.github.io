@@ -1,7 +1,5 @@
 ---
-title: '[Solution] ABC467 A~F'
-tags:
-  - algorithm/比赛
+title: 'ABC467 A~F'
 status: reviewed
 categories:
   - 270_Solutions
@@ -67,8 +65,6 @@ $$
 
 所以直接比较 `400 * W >= h * h` 之间的关系就可以避免掉浮点数的误差了，这才是这题想考察的知识点。
 
-#### 实现
-
 ```cpp title:"AAA" fold
 void solve( ) {
     ll h = read( ), w = read( );
@@ -86,8 +82,6 @@ void solve( ) {
 问一共损失了多少钱？我们考虑什么时候会损失，显然是不找零的时候咯。
 
 那么直接判断，如果不找零，也就是 $S_{i} = keep$，累积损失的钱 $B_{i} - A_{i}$ 即可。
-
-#### 实现
 
 ```cpp title:"BBB" fold
 void solve( ) {
@@ -120,8 +114,6 @@ void solve( ) {
 由于第 $i$ 个位置最终的余数会影响到第 $i+1$ 个位置最终的余数，所以我们发现，理论上只要确定了第一个位置最终的余数，整个余数序列都会固定下来。每个位置的余数只有 $0,1$ 两种，所以直接枚举两种情况特判就行了。
 
 为什么用异或？题目不是加法取模吗？简单来说，在模 $2$ 的意义下，加法与异或是等价的。
-
-#### 实现
 
 ```cpp title:"CCC" fold
 void solve( ) {
@@ -183,8 +175,6 @@ $$
 $$
 
 统一用 `longlong` 判断就行。
-
-#### 实现
 
 ```cpp title:"DDD" fold
 struct Point {
@@ -269,8 +259,6 @@ $$
 
 然后我们把所有事件按前一个元素升序排序，逐步枚举每个突变的 $t$，对整体函数的影响，找到最小值即可。
 
-#### 实现
-
 ```cpp title:"EEE" fold
 ll a[maxn], b[maxn], c[maxn];
 
@@ -327,6 +315,8 @@ void solve( ) {
 
 ### [F - Email Scheduling Optimization](https://atcoder.jp/contests/abc467/tasks/abc467_f)
 
+独立整理记录见 [[ABC467F Email Scheduling Optimization]]，本节继续保留赛后原始推导与实现。
+
 > [!Question] F - Email Scheduling Optimization  
 > 有 $N$ 封邮件，第 $i$ 封邮件需要 $A_i$ 分钟编写，发送后再经过 $B_i$ 分钟收到回复。同一时间只能编写一封邮件，但可以任意安排编写顺序。求最早收到全部回复的时间。随后有 $Q$ 次单点修改，每次修改某个 $A_i$ 或 $B_i$，并重新求答案。  
 > 数据规模：$1 \le N,Q \le 10^5$，$1 \le A_i,B_i,x \le 10^9$
@@ -364,8 +354,6 @@ $$
 每次修改只会改变一到两个叶子，复杂度为 $O(\log (N+Q))$；加上离散化，总复杂度为 $O((N+Q)\log(N+Q))$。
 
 > 注：本题值域很大，需要对 $B$ 进行离散化处理。
-
-#### 实现
 
 ```cpp title:"FFF" fold
 ll read( ) { /* 模板代码略 */ }

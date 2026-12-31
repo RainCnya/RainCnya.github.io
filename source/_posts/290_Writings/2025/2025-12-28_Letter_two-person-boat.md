@@ -1,5 +1,8 @@
 ---
 title: 双人船
+illustration: /img/night-boat.png
+reading_mode: paper
+paper_edge: rough
 tags: 写作/信笺
 categories:
   - 290_Writings

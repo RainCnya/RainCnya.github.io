@@ -3,7 +3,6 @@ title: '[Leaf] [P2986] Great Cow Gathering G'
 tags:
   - DP/树形
   - 树论/重心
-  - 难度/P3
 categories:
   - 220_Library
   - 30_动态规划
@@ -140,4 +139,4 @@ int main( )
     
 - **碎碎念**：两次 DFS 实现树上换根DP，关键在于找出状态的转移。
     
-- **关联笔记**：[[树图DP#换根DP]] | [[直径与重心]]
+- **关联笔记**：[树图DP](/posts/822eff10/#换根DP) | [[直径与重心]]

@@ -2,7 +2,7 @@
 
 这是 MiQiu 的个人知识站源码仓库，内容以算法竞赛、数学体系、题解、学习笔记和文字作品为主。
 
-- 站点域名：<https://raincnya.space>
+- 站点域名：<http://miqiu.space>
 - 生成器：Hexo 8
 - 主题：Fluid 1.9
 - 部署：GitHub Pages
@@ -54,78 +54,27 @@ Hexo_Blog/
 
 ### 文章目录
 
-`source/_posts/` 的一级目录用于组织内容，并由构建脚本映射为公开分类：
-
-| 源目录 | 公开分类 |
-| --- | --- |
-| `210_Atlas` | 旧算法 |
-| `220_Library` | 旧题解 |
-| `230_Notes` | 笔记 |
-| `240_Math` | 数学 |
-| `260_Records` | 新记录 |
-| `270_Solutions` | 新题解 |
-| `280_Study` | 学习论 |
-| `290_Writings` | 文字作品 |
-
-子目录名称可以带数字排序前缀，例如 `03_数论`；公开页面会去掉前缀，显示为“数论”。映射逻辑位于 `scripts/public_categories.js`。新增或重命名一级目录时，应同步更新其中的 `ROOT_CATEGORY_MAP`。
+日常写作见 [写作与发布](docs/写作与发布.md)。分区目录按 Obsidian 的 200_Publish 相对路径生成。展示名称与目录逻辑集中在 lib/atlas-directory.cjs。旧分类地址保持兼容。
 
 ## 页面与导航
 
-当前页眉保持五个主要入口：
-
-1. 首页 `/`
-2. 算法 `/posts/58ed0df4/`
-3. 文字 `/posts/cc99f7e0/`
-4. 归档 `/archives/`
-5. 关于 `/about/`
-
-辅助页面不占用页眉：
-
-- 最近更新：`/recent/`
-- 全部标签：`/tags/`
-- 完整分类：`/categories/`
-- 友链：`/links/`
-
-首页并不是默认文章列表。`source/_posts/HomePage.md` 通过 `permalink: /` 提供个人站入口、“此间正在发生”和近期内容；Hexo 的文章列表被配置到 `/recent/`。
-
-`scripts/auxiliary_navigation.js` 会在分类页增加“全部标签”入口，并在最近更新页增加“时间归档”入口。页脚也保留分类、标签、归档和最近更新链接。
-
-内容导航页使用 WikiLink 互相连接：
-
-| 导航页 | 职责 |
-| --- | --- |
-| `HomePage.md` | 全站入口、当前状态与最近留下 |
-| `AlgorithmGuide.md` | 算法、记录与比赛内容总入口 |
-| `DPGuide.md` | 动态规划新笔记入口 |
-| `MathGuide.md` | 数学体系入口 |
-| `WritingsGuide.md` | 文字作品精选入口 |
-| `WritingsCatalogue.md` | 文字作品完整目录 |
-
-新增或重构专题时，应同时维护“首页/上级导航 → 专题”和“专题/文章 → 上级导航”的双向链接；近期形成的成熟笔记应加入首页“最近留下”，而不是只依赖时间归档被发现。
+远方从原有 HomePage.md 获得根地址，展示结构由 lib/views/cover.html 提供。此间是内容入口，文字、算法与其他学习笔记按栏目组织。最近文章仍在 /recent/，归档在 /archives/。
 
 ## 主题与配色
 
-主题配置集中在 `_config.fluid.yml`，自定义样式集中在 `source/css/`。
-
-亮色模式采用暖白、石墨灰与低饱和雨蓝：
-
-- 页面背景：`#F6F5F2`
-- 内容板：`#FBFAF8`
-- 正文：`#2C3035`
-- 主链接：`#657B8F`
+全站共用暖纸色与暗紫色夜读主题。字体、颜色和层次见 [视觉与回归](docs/视觉与回归.md)。技术文章用 Highlight.js，浅色为 Atom One Light，深色为 Atom One Dark。
 
 主要样式文件：
 
 | 文件 | 职责 |
 | --- | --- |
 | `custom_v1.css` | 全局变量、字体、背景、主板、导航、滚动条 |
+| `site-icons.css` | 本地控件图标 |
 | `banner_v1.css` | Banner 标题和文章元信息 |
 | `article_v1.css` | 正文溢出、图片、公式和表格 |
 | `callout_v1.css` | Obsidian Callout 样式 |
-| `home_v1.css` | 首页个人站入口、双路径与当前状态组件 |
+| `space-pages.css` | 远方、此间、目录与归档 |
 | `taxonomy.css` | 分类、标签和归档页面样式 |
-
-首页通过 `HomePage.md` 中的独立 HTML 结构和 `home_v1.css` 呈现个人介绍、近期内容与主要入口；Fluid 继续提供导航、夜间模式、搜索和页脚，首页不依赖运行时脚本搬运结构。
 
 调整颜色时应同时检查页面背景、`#board`、首页卡片、链接、边框和暗色模式，避免只修改主题配置而遗漏自定义 CSS。
 
@@ -196,7 +145,7 @@ npm.cmd run check
 3. 上传 `public/`
 4. 发布到 GitHub Pages
 
-因此不要提交 `public/`、`db.json` 或 `node_modules/`。仓库根目录的 `auto_push.bat` 会执行 `git add -A`，把工作区中的所有修改一起提交并推送；使用前务必检查 `git status --short`，避免把未完成的文章或目录迁移一并发布。
+不要提交 public、db.json 或 node_modules。日常发布入口为 new_push_fixed.bat，提交之前会展示文件清单并要求确认。
 
 ## 关键维护约定
 

@@ -9,7 +9,7 @@ categories:
   - 290_Writings
 abbrlink: 7525e7eb
 date: 2026-02-22 09:59:41
-updated: 2026-07-12 00:00:00
+updated: 2026-12-08 00:00:00
 ---
 
 ## 文字作品目录
@@ -18,15 +18,20 @@ updated: 2026-07-12 00:00:00
 
 ## 2026
 
-1. [[2026-02-12_Summary_2025|2025年度总结]]｜总结
-2. [[2026-04-26_Travelogue_ccpc-final-nanyang|春天替我记下了这次远行]]｜游记
-3. [[2026-04-29_Essay_thin-thread|细线]]｜随笔
-4. [[2026-05-18_Travelogue_icpc-nanchang|夏天的星位]]｜游记
-5. [[2026-06-16_Essay_Mr-King|老金？老金。]]｜随笔
-6. [[2026-06-17_Speech_seeing-home-from-afar|走远以后，我才看见家]]｜演讲
-7. [[2026-06-26_Essay_old-capital-thirteen-stars|旧都的十三星]]｜随笔
-8. [[2026-07-06_Fiction_sunny-standby-rainy-rescue|晴天待命，雨天救人]]｜小说
-9. [[2026-07-12_Fiction_are-you-still-there|还在……吗？]]｜小说
+1. [[2026-01-16_Speech_endogenous-order|内生秩序1.0]]｜演讲
+2. [[2026-02-12_Summary_2025|2025年度总结]]｜总结
+3. [[2026-04-26_Travelogue_ccpc-final-nanyang|春天替我记下了这次远行]]｜游记
+4. [[2026-04-29_Essay_thin-thread|细线]]｜随笔
+5. [[2026-05-18_Travelogue_icpc-nanchang|夏天的星位]]｜游记
+6. [[2026-06-16_Essay_Mr-King|老金？老金。]]｜随笔
+7. [[2026-06-17_Speech_seeing-home-from-afar|走远以后，我才看见家]]｜演讲
+8. [[2026-06-26_Essay_old-capital-thirteen-stars|旧都的十三星]]｜随笔
+9. [[2026-07-06_Fiction_sunny-standby-rainy-rescue|晴天待命，雨天救人]]｜小说
+10. [[2026-07-12_Fiction_are-you-still-there|还在……吗？]]｜小说
+11. [[2026-08-22_Letter_to-myself-last-year|致去年的我的一封信]]｜信笺
+12. [[2026-09-08_Fiction_a-little-earlier|早一点]]｜小说
+13. [[2026-10-27_Travelogue_icpc-chengdu|成都，带不走的只有你]]｜游记
+14. [[2026-12-08_Essay_rainbow|彩虹]]｜随笔
 
 ## 2025
 

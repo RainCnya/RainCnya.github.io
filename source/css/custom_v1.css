@@ -1,348 +1,1074 @@
 /* ==========================================================
-   Miqiu's Custom Theme: Purple Rain & Amber Echo
-   旧版微调版
-   Path: source/css/custom.css
-
-   原则：保留 Fluid 原有排版，只调整字体、主板、导航、
-   Banner、进度条、滚动条与选区，不重做正文组件。
+   Miqiu's Site Shell v2
+   Light: Benchmark B (Mica Smoke Purple / 云母烟紫)
+   Dark:  Benchmark C (Dark Night Distant Star / 暗夜远星)
+   Single responsibility visual base for navbar, board,
+   three-tier widths, typography and interaction states.
    ========================================================== */
 
-/* 1. 字体：保持旧版统一的书页感 */
-/* ==========================================================
-   字体系统
-   页面使用清晰的无衬线字体，正文保留轻微书页感
-   ========================================================== */
-
+/* ----------------------------------------------------------
+   1. Site variables
+   ---------------------------------------------------------- */
 :root {
-    --mq-board-solid: #fffcf6;
-    --mq-soft-bg: #f5efe6;
-    --mq-border: #ddd4c8;
-    --mq-border-light: #e9e1d7;
-    --mq-text: #3b3643;
-    --mq-text-secondary: #746d78;
-    --mq-heading: #302b39;
-    --mq-iris: #7863a3;
-    --mq-amber: #a87943;
-    --mq-radius: 12px;
-    --mq-radius-small: 8px;
-    --mq-font-heading: "Microsoft YaHei", "PingFang SC", sans-serif;
-    --mq-font-body: "LXGW WenKai Screen", "Microsoft YaHei", sans-serif;
-    --mq-font-code: "Cascadia Code", "Consolas", monospace;
+  /* Benchmark B · 云母烟紫 */
+  --site-bg: #F7F4ED;
+  --site-surface: #FCFAF5;
+  --site-surface-soft: #E6E1DA;
+  --site-text: #2E2A32;
+  --site-text-secondary: #6C6573;
+  --site-text-secondary-on-soft: #554E5C;
+  --site-text-visited: #595261;
+  --site-text-faint: #6C6573;
+  --site-border: #DDD7CE;
+  --site-border-strong: #CCC4B9;
+  --site-accent: #6D4C94;
+  --site-accent-deco: #6D4C94;
+  --site-accent-soft: rgba(109, 76, 148, 0.09);
+  --site-accent-strong: #4E356B;
+  --site-gold: #C08552;
+
+  /* Benchmark D · 暮云折光 (Collection identity badges; --collection-4 is decorative only) */
+  --collection-1: #564787;
+  --collection-2: #8C5884;
+  --collection-3: #4A748C;
+  --collection-4: #C08552;
+
+  --site-nav-bg: var(--site-bg);
+  --site-nav-text: #2E2A32;
+  --site-radius: 12px;
+  --site-radius-sm: 8px;
+
+  /* Three-tier maximum widths */
+  --site-home-max-width: 1120px;
+  --site-index-max-width: 900px;
+  --site-reading-content-width: 750px;
+  --site-max-width: var(--site-home-max-width);
+
+  --site-shadow-sm: none;
+  --site-shadow-hover: none;
+  --site-font-ui: "Inter", "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --site-font-body: "LXGW WenKai Screen", "LXGW WenKai", "霞鹜文楷", "Kaiti SC", "KaiTi", serif;
+  --site-font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Fluid variable mapping */
+  --body-bg-color: var(--site-bg);
+  --board-bg-color: var(--site-surface);
+  --text-color: var(--site-text);
+  --sec-text-color: var(--site-text-secondary);
+  --post-text-color: var(--site-text);
+  --post-heading-color: var(--site-text);
+  --post-link-color: var(--site-accent);
+  --link-hover-color: var(--site-accent-strong);
+  --link-hover-bg-color: var(--site-accent-soft);
+  --line-color: var(--site-border);
+  --navbar-bg-color: var(--site-nav-bg);
+  --navbar-text-color: var(--site-nav-text);
+  --subtitle-color: var(--site-text);
+  --scrollbar-color: rgba(108, 101, 115, 0.42);
+  --scrollbar-hover-color: rgba(109, 76, 148, 0.62);
+  --fold-title-color: var(--site-text);
+  --fold-border-color: var(--site-border);
+
+  /* Compatibility with older custom CSS files */
+  --mq-board-solid: var(--site-surface);
+  --mq-soft-bg: var(--site-surface-soft);
+  --mq-border: var(--site-border);
+  --mq-border-light: var(--site-border);
+  --mq-text: var(--site-text);
+  --mq-text-secondary: var(--site-text-secondary);
+  --mq-heading: var(--site-text);
+  --mq-iris: var(--site-accent);
+  --mq-amber: #C08552;
+  --mq-radius: var(--site-radius);
+  --mq-radius-small: var(--site-radius-sm);
+  --mq-font-heading: var(--site-font-ui);
+  --mq-font-body: var(--site-font-body);
+  --mq-font-code: var(--site-font-mono);
 }
 
 [data-user-color-scheme="dark"] {
-    --mq-board-solid: #1f2335;
-    --mq-soft-bg: #292e42;
-    --mq-border: rgba(192, 202, 245, 0.14);
-    --mq-border-light: rgba(192, 202, 245, 0.09);
-    --mq-text: #c0caf5;
-    --mq-text-secondary: #9aa5ce;
-    --mq-heading: #d8def8;
-    --mq-iris: #bb9af7;
-    --mq-amber: #e0af68;
+  /* Benchmark C · 暗夜远星 */
+  --site-bg: #24222B;
+  --site-surface: #2C2A33;
+  --site-surface-soft: #2C2A33;
+  --site-text: #DEDAD5;
+  --site-text-secondary: #B3ADBD;
+  --site-text-secondary-on-soft: #A39EAE;
+  --site-text-visited: #ABA5B5;
+  --site-text-faint: #B3ADBD;
+  --site-border: rgba(222, 218, 213, 0.13);
+  --site-border-strong: rgba(222, 218, 213, 0.22);
+  --site-accent: #B48CF2;
+  --site-accent-deco: #8B46CE;
+  --site-accent-soft: rgba(180, 140, 242, 0.12);
+  --site-accent-strong: #C9ABFA;
+  --site-gold: #D4A95E;
+  --site-nav-text: #DEDAD5;
+  --site-radius: 12px;
+  --site-radius-sm: 8px;
+  --site-shadow-sm: none;
+  --site-shadow-hover: none;
+
+  --body-bg-color: var(--site-bg);
+  --board-bg-color: var(--site-surface);
+  --text-color: var(--site-text);
+  --sec-text-color: var(--site-text-secondary);
+  --post-text-color: var(--site-text);
+  --post-heading-color: var(--site-text);
+  --post-link-color: var(--site-accent);
+  --link-hover-color: var(--site-accent-strong);
+  --link-hover-bg-color: var(--site-accent-soft);
+  --line-color: var(--site-border);
+  --navbar-bg-color: var(--site-nav-bg);
+  --navbar-text-color: var(--site-nav-text);
+  --subtitle-color: var(--site-text);
+  --scrollbar-color: rgba(142, 137, 153, 0.42);
+  --scrollbar-hover-color: rgba(180, 140, 242, 0.58);
+  --fold-title-color: var(--site-text);
+  --fold-border-color: var(--site-border);
+
+  /* Compatibility with older custom CSS files */
+  --mq-board-solid: var(--site-surface);
+  --mq-soft-bg: var(--site-surface-soft);
+  --mq-border: var(--site-border);
+  --mq-border-light: var(--site-border);
+  --mq-text: var(--site-text);
+  --mq-text-secondary: var(--site-text-secondary);
+  --mq-heading: var(--site-text);
+  --mq-iris: var(--site-accent);
+  --mq-amber: var(--site-gold);
+  --mq-radius: var(--site-radius);
+  --mq-radius-small: var(--site-radius-sm);
+  --mq-font-heading: var(--site-font-ui);
+  --mq-font-body: var(--site-font-body);
+  --mq-font-code: var(--site-font-mono);
 }
 
-/* 导航、分类、普通页面组件 */
+/* ----------------------------------------------------------
+   2. Base
+   ---------------------------------------------------------- */
+html {
+  background-color: var(--site-bg);
+}
+
 body {
-    font-family:
-        "Microsoft YaHei",
-        "PingFang SC",
-        "Noto Sans CJK SC",
-        sans-serif !important;
-
-    color: #35313f;
-    background-color: #f3efe7 !important;
+  font-family: var(--site-font-ui) !important;
+  background-color: var(--site-page-background, var(--site-bg)) !important;
+  color: var(--site-text);
+  letter-spacing: 0.012em;
+  overflow-x: clip;
 }
 
-[data-user-color-scheme="dark"] body {
-    color: #a9b1d6;
-    background-color: #1a1b26 !important;
-}
-
-
-/* 文章正文 */
 .markdown-body {
-    font-family:
-        "LXGW WenKai Screen",
-        "LXGW WenKai",
-        "Microsoft YaHei",
-        "PingFang SC",
-        sans-serif !important;
-
-    font-size: 1.04rem;
-    font-weight: 400;
-    line-height: 1.9;
-    letter-spacing: 0.008em;
-
-    text-rendering: optimizeLegibility;
+  font-family: var(--site-font-body) !important;
+  font-size: 1.045rem;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.008em;
+  color: var(--site-text);
+  text-rendering: optimizeLegibility;
 }
 
-
-/* 标题使用无衬线字体，避免整页都显得手写 */
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3,
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
-    font-family:
-        "Microsoft YaHei",
-        "PingFang SC",
-        "Noto Sans CJK SC",
-        sans-serif !important;
-
-    font-weight: 600;
-    letter-spacing: 0.015em;
+  font-family: var(--site-font-ui) !important;
+  color: var(--site-text);
+  font-weight: 650;
+  letter-spacing: 0.012em;
 }
 
-
-/* 移动端略微收小正文 */
-@media (max-width: 767px) {
-    .markdown-body {
-        font-size: 1rem;
-        line-height: 1.84;
-    }
+.markdown-body a {
+  color: var(--site-accent);
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-/* 2. 主板：沿用旧版毛玻璃，仅略微收敛圆角与阴影 */
-.board,
+.markdown-body a:hover,
+.markdown-body a:focus,
+.markdown-body a:active {
+  color: var(--site-accent-strong);
+  text-decoration: none !important;
+  border-bottom-color: var(--site-accent-strong);
+}
+
+/* ----------------------------------------------------------
+   3. Navbar
+   ---------------------------------------------------------- */
+#navbar {
+  background-color: var(--site-nav-bg);
+  color: var(--site-nav-text);
+  border-bottom: 1px solid var(--site-border);
+  box-shadow: none;
+  transition: none;
+}
+
+#navbar .navbar-brand {
+  color: var(--site-nav-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+#navbar .navbar-nav .nav-link {
+  color: var(--site-nav-text);
+  border-radius: var(--site-radius-sm);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+#navbar .navbar-nav .nav-link:hover,
+#navbar .navbar-nav .nav-link:focus-visible,
+#navbar .navbar-nav .nav-link[aria-current="page"] {
+  color: var(--site-accent);
+  background: var(--site-accent-soft);
+}
+
+/* Keep icons only for search / color toggle; hide old menu icons */
+.navbar .navbar-nav .nav-link i:not(:only-child) {
+  display: none;
+}
+
+#navbar .navbar-toggler .animated-icon span {
+  background-color: var(--site-nav-text);
+}
+
+#mobile-grid-menu {
+  background-color: var(--site-bg);
+  color: var(--site-nav-text);
+}
+
+#mobile-grid-menu .mobile-grid-item {
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-border);
+}
+
+#mobile-grid-menu .mobile-grid-item i,
+#mobile-grid-menu .mobile-grid-item span,
+#mobile-grid-menu a {
+  color: var(--site-nav-text);
+}
+
+#mobile-grid-menu .mobile-grid-group-header {
+  color: var(--site-text-secondary);
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------
+   4. Board / container & three-tier widths
+   ---------------------------------------------------------- */
+#board-ctn {
+  max-width: var(--site-max-width);
+}
+
 #board {
-    background-color: rgba(255, 252, 246, 0.92) !important;
-    border: 1px solid rgba(218, 207, 193, 0.72);
-    border-radius: 14px;
-
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-
-    box-shadow:
-        0 2px 8px rgba(31, 38, 78, 0.025),
-        0 8px 28px rgba(31, 38, 135, 0.055);
+  position: relative;
+  margin-top: 0 !important;
+  padding: 2.2rem 0;
+  background-color: var(--site-board-background, var(--site-surface)) !important;
+  border: var(--site-board-border, 1px solid var(--site-border));
+  border-radius: var(--site-radius);
+  box-shadow: none !important;
 }
 
-/* 暗色模式保持原来的夜色，不额外重绘正文颜色 */
-[data-user-color-scheme="dark"] .board,
-[data-user-color-scheme="dark"] #board {
-    background-color: rgba(30, 30, 40, 0.82) !important;
-    border-color: rgba(255, 255, 255, 0.055);
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.10),
-        0 10px 30px rgba(0, 0, 0, 0.18);
+/* Index / recent / links / general pages: 800px tier */
+body:has(.index-card) #board,
+body:has(.links) #board {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 1.2rem 0 2.5rem;
 }
 
-/* 只让首页卡片轻微响应，详情页主板保持安静 */
-.index-card .board {
-    transition:
-        transform 0.24s ease,
-        box-shadow 0.24s ease,
-        border-color 0.24s ease;
+body:has(.index-card) main .container.nopadding-x-md,
+body:has(.links) main .container.nopadding-x-md {
+  max-width: calc(var(--site-index-max-width) + 32px);
 }
 
-.index-card:hover .board {
-    transform: translateY(-3px);
-    border-color: rgba(126, 87, 194, 0.10);
-    box-shadow:
-        0 4px 12px rgba(31, 38, 78, 0.035),
-        0 12px 34px rgba(91, 73, 139, 0.09);
+body:has(.index-card) #board > .container > .row > .col-12,
+body:has(.links) #board > .container > .row > .col-12,
+body:has(.category-list) #board > .container > .row > .col-12,
+body:has(.tagcloud) #board > .container > .row > .col-12,
+body:has(.list-group > .h4) #board > .container > .row > .col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
 }
 
-/* 3. 顶部导航栏：保留黛紫透明感 */
-.navbar {
-    background-color: rgba(85, 81, 102, 0.86) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-
-    box-shadow: 0 2px 12px rgba(28, 29, 43, 0.08);
+.index-card {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--site-border);
 }
 
-[data-user-color-scheme="dark"] .navbar {
-    background-color: rgba(38, 40, 56, 0.88) !important;
-}
-/* 4. Banner：保持明亮通透，同时保证标题可读 */
-.banner .mask {
-    background:
-        linear-gradient(
-            180deg,
-            rgba(37, 42, 62, 0.13) 0%,
-            rgba(37, 42, 62, 0.24) 55%,
-            rgba(28, 32, 49, 0.30) 100%
-        ) !important;
+.index-card .index-header {
+  font-family: var(--site-font-ui);
+  font-size: 1.28rem;
+  font-weight: 600;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
-/* 首页 Slogan */
-#subtitle {
-    color: #ffffff !important;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-
-    text-shadow:
-        0 1px 2px rgba(35, 39, 57, 0.95),
-        0 3px 10px rgba(35, 39, 57, 0.68),
-        0 0 22px rgba(35, 39, 57, 0.28);
+.index-card .index-header a {
+  color: var(--site-text);
+  text-decoration: none;
 }
 
-/* 其他页面 Banner 标题 */
-.banner-text h1,
-.banner-text h2 {
-    color: #ffffff !important;
-
-    text-shadow:
-        0 1px 2px rgba(35, 39, 57, 0.88),
-        0 3px 12px rgba(35, 39, 57, 0.55);
+.index-card .index-header a:visited {
+  color: var(--site-text-visited);
 }
 
-/* 暗色模式下进一步压住高亮 Banner */
-[data-user-color-scheme="dark"] .banner .mask {
-    background:
-        linear-gradient(
-            180deg,
-            rgba(16, 19, 31, 0.34) 0%,
-            rgba(16, 19, 31, 0.48) 55%,
-            rgba(12, 15, 26, 0.58) 100%
-        ) !important;
+.index-card .index-header a:hover,
+.index-card .index-header a:focus-visible {
+  color: var(--site-accent);
 }
 
-/* 6. 滚动条：仍然轻量，只将颜色统一为灰紫 */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+.index-card .index-excerpt {
+  color: var(--site-text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  height: auto;
+  max-height: none;
+  margin: 0.4rem 0 0.5rem;
 }
 
-::-webkit-scrollbar-track {
-    background: transparent;
+.index-card .index-btm,
+.index-card .index-btm .post-meta,
+.index-card .index-btm a {
+  color: var(--site-text-secondary);
+  font-size: 14px;
 }
 
-::-webkit-scrollbar-thumb {
-    background-color: rgba(126, 119, 143, 0.62);
-    border-radius: 999px;
+/* Article / page content column */
+.post-content,
+.page-content {
+  max-width: var(--site-index-max-width);
+  padding-inline: var(--site-content-padding, 1.5rem) !important;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(116, 111, 167, 0.78);
+.header-inner.reading-header-spacer {
+  padding-top: 68px;
 }
 
-[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb {
-    background-color: rgba(159, 157, 181, 0.48);
+#board:has(.atlas-page) {
+  --site-board-background: transparent;
+  --site-board-border: 0;
+  max-width: var(--site-index-max-width);
+  margin-inline: auto;
+  padding: 0 0 2.5rem;
 }
 
-/* 7. 文字选区 */
-::selection {
-    color: #ffffff;
-    background: #7e70aa;
+/* Reading layout: 720px effective content width (excluding card padding) */
+body:has(#board .reading-header) {
+  --site-page-background: var(--site-bg);
 }
 
-::-moz-selection {
-    color: #ffffff;
-    background: #7e70aa;
+body:has(#board .reading-header) main {
+  padding-top: 20px;
 }
 
-/* 8. 移动端不启用悬浮位移 */
-@media (max-width: 767px) {
-    .board {
-        border-radius: 10px;
-    }
-
-    .index-card:hover .board {
-        transform: none;
-    }
+#board:has(.reading-header) {
+  --site-board-background: var(--site-surface);
+  --site-board-border: 1px solid var(--site-border);
+  --site-content-padding: 48px;
+  max-width: calc(var(--site-reading-content-width) + 2 * var(--site-content-padding) + 2px);
+  margin-inline: auto;
+  padding-block: 44px;
+  border-radius: 4px;
 }
 
-/* 9. 尊重系统的减少动态效果设置 */
-@media (prefers-reduced-motion: reduce) {
-    .index-card .board {
-        transition: none;
-    }
+/* Distinguish the paper from its surroundings in both themes. */
+html[data-user-color-scheme="dark"] #board:has(.reading-header) {
+  --site-board-background: var(--site-surface);
+  --site-board-border: 0;
+  max-width: calc(var(--site-reading-content-width) + 2 * var(--site-content-padding));
+  padding-block: 24px 40px;
 }
 
-/* 10. 正文分割线：亮色模式清晰，暗色模式柔和 */
-.markdown-body hr,
-.post-content hr {
-    height: 1px;
-    margin: 2.4rem 0;
-
-    border: 0;
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(74, 78, 105, 0.18) 12%,
-            rgba(74, 78, 105, 0.42) 50%,
-            rgba(74, 78, 105, 0.18) 88%,
-            transparent 100%
-        );
+#board:has(.reading-header) > .post-content {
+  position: relative;
+  max-width: none;
+  width: 100%;
 }
 
-/* 暗色模式 */
-[data-user-color-scheme="dark"] .markdown-body hr,
-[data-user-color-scheme="dark"] .post-content hr {
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(192, 202, 245, 0.10) 12%,
-            rgba(192, 202, 245, 0.28) 50%,
-            rgba(192, 202, 245, 0.10) 88%,
-            transparent 100%
-        );
+/* Post page TOC / column orchestration */
+.post-layout--no-toc .post-main-col {
+  flex: 0 0 100%;
+  max-width: 100%;
 }
 
-/* 10. 正文独立分割线 */
-.markdown-body hr,
-.post-content hr {
-    height: 1px;
-    margin: 2.5rem 0;
-
-    border: 0;
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(74, 78, 105, 0.20) 12%,
-            rgba(74, 78, 105, 0.46) 50%,
-            rgba(74, 78, 105, 0.20) 88%,
-            transparent 100%
-        );
+.post-layout--no-toc #board-ctn {
+  max-width: calc(var(--site-reading-content-width) + 96px + 32px);
 }
 
-[data-user-color-scheme="dark"] .markdown-body hr,
-[data-user-color-scheme="dark"] .post-content hr {
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(192, 202, 245, 0.10) 12%,
-            rgba(192, 202, 245, 0.28) 50%,
-            rgba(192, 202, 245, 0.10) 88%,
-            transparent 100%
-        );
+@media (min-width: 992px) {
+  .post-layout--with-toc > .post-layout-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(248px,24vw,284px);
+    gap: 24px;
+    max-width: 1136px;
+    margin-inline: auto !important;
+    padding-inline: 16px;
+    align-items: start;
+  }
+
+  .post-layout--with-toc .post-main-col,
+  .post-layout--with-toc .post-toc-col {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    padding-inline: 0 !important;
+  }
+
+  .post-layout--with-toc .post-toc-col {
+    --post-toc-top: 4.25rem;
+    align-self: stretch;
+  }
+
+  .post-layout--with-toc #board-ctn {
+    max-width: none;
+    padding-inline: 0 !important;
+  }
+
+  .post-layout--with-toc #board:has(.reading-header) {
+    --site-content-padding: 32px;
+    max-width: calc(var(--site-reading-content-width) + 2 * var(--site-content-padding));
+  }
+
+  .post-layout--with-toc .post-toc-col .sidebar {
+    margin-left: 0 !important;
+    top: var(--post-toc-top);
+    padding-top: 1.25rem;
+    padding-bottom: 0;
+  }
 }
 
-/* 11. H1 / H2 标题横线 */
+@media (min-width: 1280px) {
+  .post-layout--with-toc > .post-layout-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--site-reading-content-width) + 96px)) minmax(288px, 1fr);
+    gap: 28px;
+    max-width: 1520px;
+    padding-inline: 24px;
+  }
+
+  .post-layout--with-toc .post-main-col {
+    grid-column: 2;
+  }
+
+  .post-layout--with-toc .post-toc-col {
+    grid-column: 3;
+    max-width: 316px;
+  }
+
+  .post-layout--with-toc #board:has(.reading-header) {
+    --site-content-padding: 48px;
+  }
+}
+
+.reading-header {
+  margin-bottom: 1.85rem;
+}
+
+.reading-header #seo-header {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+  color: var(--site-text);
+  font: 650 clamp(1.75rem, 4vw, 2.45rem)/1.3 var(--site-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.reading-header .post-metas,
+.reading-header .post-meta {
+  color: var(--site-text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.reading-header .post-meta i {
+  color: var(--site-accent);
+}
+
+.reading-header > .mt-3,
+.reading-header > .mt-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+}
+
+.reading-header > .mt-3 {
+  margin-top: 0.45rem !important;
+}
+
+.reading-header > .mt-1 {
+  margin-top: 0.25rem !important;
+}
+
+.reading-title-anchor {
+  display: block;
+  scroll-margin-top: 80px;
+}
+
+#modalSearch .modal-content {
+  background-color: var(--site-surface);
+  color: var(--site-text);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+}
+
+#modalSearch #local-search-input {
+  color: var(--site-text);
+}
+
+#modalSearch #local-search-input + label {
+  color: var(--site-text-secondary);
+}
+
+body.modal-open[style] {
+  overflow: hidden;
+}
+
+/* ----------------------------------------------------------
+   5. Footer
+   ---------------------------------------------------------- */
+.footer-inner {
+  padding: 3.2rem 1rem 2.4rem;
+  color: var(--site-text-secondary);
+  font-size: 14px;
+}
+
+.footer-inner a {
+  color: var(--site-text-secondary);
+  transition: color 0.16s ease;
+}
+
+.footer-inner a:hover {
+  color: var(--site-accent);
+}
+
+#scroll-top-button {
+  justify-content: center;
+  background: var(--site-surface);
+  border: 1px solid var(--site-border-strong);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+#scroll-top-button i {
+  font-size: 1.15rem;
+  color: var(--site-accent);
+}
+
+#scroll-top-button:hover,
+#scroll-top-button:focus-visible {
+  border-color: var(--site-accent);
+}
+
+/* ----------------------------------------------------------
+   6. Typography details
+   ---------------------------------------------------------- */
 .markdown-body h1,
-.post-content h1 {
-    padding-bottom: 0.42em;
-    border-bottom:
-        1px solid rgba(74, 78, 105, 0.30) !important;
+.post-content > h1 {
+  padding-bottom: 0.42em;
+  border-bottom: 1px solid var(--site-border-strong) !important;
 }
 
 .markdown-body h2,
 .post-content h2 {
-    padding-bottom: 0.34em;
-    border-bottom:
-        1px solid rgba(74, 78, 105, 0.22) !important;
+  padding-bottom: 0.34em;
+  border-bottom: 1px solid var(--site-border) !important;
 }
 
-[data-user-color-scheme="dark"] .markdown-body h1,
-[data-user-color-scheme="dark"] .post-content h1 {
-    border-bottom-color:
-        rgba(192, 202, 245, 0.25) !important;
+.markdown-body hr,
+.post-content hr {
+  height: 1px;
+  margin: 2.2rem 0;
+  border: 0;
+  background: var(--site-border-strong);
 }
 
-[data-user-color-scheme="dark"] .markdown-body h2,
-[data-user-color-scheme="dark"] .post-content h2 {
-    border-bottom-color:
-        rgba(192, 202, 245, 0.18) !important;
+/* ----------------------------------------------------------
+   7. Scrollbar & selection
+   ---------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-/* Build: legacy-tuned-v2 | 2026-07-02 */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-hover-color);
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--site-accent-deco);
+}
+
+::-moz-selection {
+  color: #ffffff;
+  background: var(--site-accent-deco);
+}
+
+/* ----------------------------------------------------------
+   8. Responsive tuning
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  #board {
+    border-radius: var(--site-radius-sm);
+    padding: 1.4rem 0;
+  }
+
+  .post-content,
+  .page-content {
+    padding-inline: var(--site-content-padding, 1.1rem) !important;
+  }
+
+  #board:has(.reading-header) {
+    --site-content-padding: 18px;
+    padding-block: 24px;
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+  .markdown-body {
+    font-size: 1rem;
+    line-height: 1.84;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navbar,
+  .markdown-body a {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Special pages: About / Archive / Categories / Tags
+   ========================================================== */
+
+body:has(.about-avatar) #board,
+body:has(.category-list) #board,
+body:has(.tagcloud) #board,
+body:has(.list-group > .h4) #board {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 3rem;
+}
+
+/* Index tier width: 800px */
+body:has(.category-list) main .container.nopadding-x-md,
+body:has(.tagcloud) main .container.nopadding-x-md,
+body:has(.list-group > .h4) main .container.nopadding-x-md {
+  max-width: calc(var(--site-index-max-width) + 32px);
+}
+
+/* ----------------------------------------------------------
+   About page (Stage C)
+   ---------------------------------------------------------- */
+body:has(.about-avatar) .about-avatar {
+  position: relative;
+  z-index: 2;
+  margin: 32px auto 1.1rem;
+  text-align: center;
+}
+
+body:has(.about-avatar) .about-avatar img {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--site-bg);
+  box-shadow: none;
+}
+
+body:has(.about-avatar) .about-info {
+  margin-top: 0.6rem;
+}
+
+body:has(.about-avatar) .about-name {
+  font-family: var(--site-font-body);
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--site-text);
+}
+
+body:has(.about-avatar) .about-intro {
+  color: var(--site-text-secondary);
+  font-family: var(--site-font-body);
+  font-size: 1rem;
+}
+
+body:has(.about-avatar) .about-icons a {
+  color: var(--site-text-secondary);
+}
+
+body:has(.about-avatar) .about-icons a:hover {
+  color: var(--site-accent);
+}
+
+body:has(.about-avatar) .about-content {
+  max-width: 760px;
+  margin: 3rem auto 0;
+  padding: 0 1.5rem;
+}
+
+body:has(.about-avatar) .about-content .markdown-body {
+  font-size: 1.04rem;
+}
+
+/* Preserve freeform literary heading font on About page */
+body:has(.about-avatar) .about-content .markdown-body h2,
+body:has(.about-avatar) .about-content .markdown-body h3 {
+  font-family: var(--site-font-body) !important;
+}
+
+/* About blockquote contrast well above #6C6573 (≥ 5.4:1 on sunken surface) */
+body:has(.about-avatar) .about-content .markdown-body blockquote {
+  color: var(--site-text-secondary-on-soft);
+  background: var(--site-surface-soft);
+  border-left: 3px solid var(--site-accent-deco);
+}
+
+/* ----------------------------------------------------------
+   Archive / category detail / tag detail list
+   ---------------------------------------------------------- */
+body:has(.list-group > .h4) .list-group {
+  background: transparent;
+  border: 0;
+}
+
+body:has(.list-group > .h4) .list-group-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--site-border);
+  border-radius: 0 !important;
+  color: var(--site-text);
+}
+
+body:has(.list-group > .h4) .list-group-item:visited {
+  color: var(--site-text-visited);
+}
+
+body:has(.list-group > .h4) .list-group-item:hover,
+body:has(.list-group > .h4) .list-group-item:focus-visible {
+  color: var(--site-accent);
+  background: transparent !important;
+}
+
+body:has(.list-group > .h4) .list-group-item time {
+  min-width: 3.8rem;
+  color: var(--site-text-secondary);
+  font-family: var(--site-font-mono);
+  font-size: 14px;
+}
+
+body:has(.list-group > .h4) .list-group-item .list-group-item-title {
+  font-family: var(--site-font-ui);
+  font-weight: 550;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Keep category/tag/archive headings in rational UI font */
+body:has(.category-list) .h4,
+body:has(.tagcloud) .h4,
+body:has(.list-group > .h4) .h4,
+body:has(.list-group > .h4) .h5 {
+  font-family: var(--site-font-ui);
+  font-weight: 650;
+  color: var(--site-text);
+}
+
+body:has(.list-group > .h4) .list-group > .h5 {
+  color: var(--site-accent);
+}
+
+@media (max-width: 767px) {
+  body:has(.about-avatar) .about-avatar {
+    margin-top: 12px;
+  }
+
+  body:has(.about-avatar) .about-avatar img {
+    width: 108px;
+    height: 108px;
+  }
+
+  body:has(.about-avatar) .about-content {
+    margin-top: 2.2rem;
+    padding: 0 1.1rem;
+  }
+
+  body:has(.list-group > .h4) .list-group-item {
+    gap: 0.65rem;
+    padding: 0.8rem 0;
+  }
+
+  body:has(.list-group > .h4) .list-group-item time {
+    min-width: 3.4rem;
+  }
+}
+
+/* Shared theme controls only: keep keyboard focus visible without changing layout. */
+#color-toggle-btn > a:focus-visible,
+#mobile-color-toggle-btn > a:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------
+   Atlas Directory (Rational index, 800px tier, no grid pattern)
+   ---------------------------------------------------------- */
+.atlas-page {
+  max-width: var(--site-index-max-width);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 36px) clamp(16px, 4vw, 24px);
+}
+
+.atlas-directory {
+  counter-reset: atlas-domain;
+}
+
+.atlas-masthead {
+  margin-bottom: 32px;
+}
+
+.atlas-masthead h1 {
+  margin: 4px 0 10px;
+  font: 650 clamp(34px, 5.2vw, 52px)/1.25 var(--site-font-ui);
+  color: var(--site-text);
+}
+
+.atlas-masthead p {
+  margin: 0;
+  color: var(--site-text-secondary);
+}
+
+.atlas-masthead .atlas-stats {
+  color: var(--site-accent);
+  font: 500 14px/1.6 var(--site-font-mono);
+}
+
+.atlas-directory :is(ul, li) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-directory details {
+  counter-increment: atlas-domain;
+  border-top: 1px solid var(--site-border-strong);
+}
+
+.atlas-directory [id^="atlas-topic-"] {
+  scroll-margin-top: 80px;
+}
+
+.atlas-directory a {
+  color: var(--site-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.atlas-directory a:visited {
+  color: var(--site-text-visited);
+}
+
+.atlas-directory a:hover,
+.atlas-directory a:focus-visible {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.atlas-directory summary {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: 10px;
+  padding: 18px 0;
+  list-style: none;
+  color: var(--site-text);
+  font: 600 clamp(17px, 2.8vw, 21px)/1.45 var(--site-font-ui);
+  cursor: pointer;
+}
+
+.atlas-directory summary::-webkit-details-marker { display: none; }
+.atlas-directory summary::before {
+  content: counter(atlas-domain, decimal-leading-zero) " ·";
+  color: var(--site-text-secondary);
+  font: 500 14px/1.6 var(--site-font-mono);
+}
+.atlas-directory summary::after {
+  content: "+";
+  color: var(--site-accent);
+  font: 500 16px/1 var(--site-font-mono);
+}
+.atlas-directory details[open] > summary::after { content: "−"; }
+
+.atlas-directory .atlas-domain-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 32px;
+  padding: 0 0 24px;
+}
+
+.atlas-directory .atlas-topic-title {
+  margin: 0;
+  font: 600 17px/1.5 var(--site-font-ui);
+  color: var(--site-text);
+}
+
+.atlas-directory a.atlas-topic-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atlas-directory a.atlas-topic-title::after {
+  content: "↗";
+  flex: none;
+  color: var(--site-accent);
+  font-size: 14px;
+}
+
+.atlas-directory .atlas-domain-topics section > ul {
+  margin: 8px 0 0;
+  padding-left: 13px;
+  border-left: 1px solid var(--site-border-strong);
+}
+
+.atlas-directory .atlas-domain-topics section li + li {
+  margin-top: 6px;
+}
+
+.atlas-directory .atlas-domain-topics section a,
+.atlas-recent a {
+  font: 400 15px/1.65 var(--site-font-ui);
+}
+
+.atlas-recent {
+  margin-top: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--site-border-strong);
+}
+
+.atlas-recent h2 {
+  margin: 0 0 12px;
+  font: 600 22px/1.4 var(--site-font-ui);
+  color: var(--site-text);
+}
+
+.atlas-recent > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+
+.atlas-recent li {
+  padding-top: 10px;
+  border-top: 1px solid var(--site-border);
+}
+
+@media (max-width: 600px) {
+  .atlas-directory .atlas-domain-topics,
+  .atlas-recent > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.atlas-directory :is(summary, a):focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+/* Visually hidden semantic title utility */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* The Fluid article and page templates have different gutters. */
+#navbar .navbar-brand strong {font-weight:600;letter-spacing:.12em}
+#navbar .dropdown-menu {background:var(--site-surface);border:1px solid var(--site-border);box-shadow:none}
+#navbar .dropdown-item {color:var(--site-text);font-size:15px;padding:.55rem 1.4rem}
+#navbar .dropdown-item:hover,#navbar .dropdown-item:focus {background:var(--site-accent-soft);color:var(--site-accent)}
+body:has(.space-home) #navbar .nav-item:not(.dropdown):not(#color-toggle-btn){display:none}
+main {animation:folio-in .18s ease-out}
+@keyframes folio-in {from{opacity:.35} to{opacity:1}}
+@keyframes arrive {from{opacity:.25;transform:translateY(7px)} to{opacity:1;transform:none}}
+#site-line {position:fixed;top:0;left:0;height:2px;background:var(--site-accent);pointer-events:none;z-index:2000}
+#site-line.waiting {width:75%;animation:wait-for-page 1.4s ease-out}
+@keyframes wait-for-page {from{width:0}}
+@media(prefers-reduced-motion:reduce) {
+  main,body.from-cover main,#site-line.waiting{animation:none}
+  html {scroll-behavior:auto}
+}
+
+#search-btn .nav-link::after {content:"搜索"}
+#search-btn .icon-search {display:none}
+body:has(.about-avatar) .about-content .markdown-body {font:18px/2 var(--site-font-body) !important}
+@media(max-width:720px){body:has(.about-avatar) .about-content .markdown-body{font-size:17px !important}}
+/* Fluid disables active pointer targets on desktop. Keep click and keyboard usable. */
+#navbar .dropdown > .dropdown-toggle:active {pointer-events:auto}
+
+body:has(.about-avatar) main>.container {max-width:1110px}
+body:has(.about-avatar) #board {
+  position:relative;margin:-55px auto 0 !important;padding:0 0 64px;
+  background:transparent !important;border-radius:0 !important;
+  box-shadow:none !important;isolation:isolate
+}
+body:has(.about-avatar) #board::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent,var(--site-surface) 170px,var(--site-surface) calc(100% - 90px),transparent);
+  mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent)
+
+}
+body:has(.about-avatar) .about-avatar {height:auto;margin:0 auto -50px;transform:translateY(-46%)}
+body:has(.about-avatar) .about-avatar img {border-color:var(--site-surface)}
+body:has(.about-avatar) .about-content {max-width:898px;padding:0 32px;margin-top:46px}
+@media(max-width:760px){
+  body:has(.about-avatar) #board {margin:-36px 14px 0 !important}
+  body:has(.about-avatar) .about-content {padding:0 8px;margin-top:30px !important}
+  body:has(.about-avatar) .about-avatar {margin-bottom:-42px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.from-cover main {animation:arrive .66s ease-out both}
+  body.from-cover .here-window {animation:window-in .9s .08s ease-out both}
+  body.from-cover .here-contents {animation:arrive .62s .19s ease-out both}
+}
+@keyframes window-in {from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
