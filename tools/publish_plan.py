@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import pathlib
 import re
 import hashlib
+import subprocess
 
 if __package__:
     from .publish_images import plan_images, checked_destination, IMAGE_EXTS
@@ -71,6 +72,8 @@ def article_path(value):
             'Invalid file path')
     path = pathlib.PurePosixPath('source/_posts', *win.parts)
     name = path.as_posix()
+    require(not any(x.casefold() in {'.stversions','.git','.obsidian','.stfolder'} or
+                    '.sync-conflict-' in x.casefold() for x in path.parts), 'Private or backup path: '+name)
     require('temp' not in [x.casefold() for x in path.parts] and 'abc482' not in name.casefold() and name.casefold() not in held, 'Held or private path: '+name)
     return path
 
@@ -96,10 +99,65 @@ def check_note(item):
     return keys[0].split('#',1)[0].strip().strip("'\"").casefold()
 
 
+def check_routes(root, publish_root, selected):
+    """Only block conflicts involving the selection, including locally deleted HEAD posts."""
+    if not selected:
+        return
+    field = re.compile(r"""^['"]?abbrlink['"]?[ \t]*:[ \t]*['"]?([a-zA-Z0-9_-]+)['"]?[ \t]*(?:#.*)?$""",re.I|re.M)
+
+    def compare(path, header, *, committed=False):
+        for value in field.findall(header):
+            key = value.casefold()
+            if key in selected and path != selected[key]:
+                raise ValueError(f'Duplicate abbrlink {key}: {selected[key]} and {path}')
+            if committed and path in selected.values() and selected.get(key) != path:
+                raise ValueError('Changed published abbrlink: '+path)
+
+    def scan_error(error):
+        raise error
+
+    base = publish_root.resolve()
+    for folder, dirs, files in base.walk(on_error=scan_error):
+        dirs[:] = [d for d in dirs if d.casefold() not in {'.git','.stversions','attachments','.obsidian'}
+                   and not (folder/d).is_junction() and not (folder/d).is_symlink()]
+        for filename in files:
+            item = folder/filename
+            if item.suffix.casefold() != '.md' or item.is_symlink():
+                continue
+            name = 'source/_posts/'+item.relative_to(base).as_posix()
+            if name in selected.values():
+                continue
+            with item.open(encoding='utf-8-sig') as stream:
+                if stream.readline().strip() != '---':
+                    continue
+                for line in stream:
+                    if line.strip() == '---':
+                        break
+                    compare(name, line.rstrip('\n'))
+
+    # Read committed blobs in one batch. An unselected rename/deletion cannot free a public URL.
+    entries = subprocess.check_output(['git','ls-tree','-rz','HEAD','--','source/_posts'],cwd=root)
+    blobs = []
+    for entry in entries.rstrip(b'\0').split(b'\0'):
+        if entry.lower().endswith(b'.md'):
+            info, path = entry.split(b'\t',1)
+            blobs.append((info.split()[2],path.decode()))
+    data = subprocess.check_output(['git','cat-file','--batch'],cwd=root,
+                                   input=b''.join(oid+b'\n' for oid,_ in blobs))
+    offset = 0
+    for _, name in blobs:
+        end = data.index(b'\n',offset)
+        size = int(data[offset:end].split()[-1])
+        content = data[end+1:end+1+size].decode('utf-8-sig').replace('\r\n','\n')
+        offset = end+size+2
+        if content.startswith('---\n'):
+            compare(name,content.split('\n---',1)[0],committed=True)
+
+
 def build_plan(root, publish_root, values, *, vault=None):
     """Inspect selected files and candidates for their embedded images. This function cannot stage, move or copy them."""
     paths = {}
-    notes = set()
+    notes = {}
     fingerprints = {}
     junction = root/'source/_posts'
     require(junction.resolve()==publish_root.resolve(),'Unexpected Publish directory')
@@ -131,10 +189,11 @@ def build_plan(root, publish_root, values, *, vault=None):
         if item.suffix.lower()=='.md':
             key = check_note(item)
             require(key not in notes,'Duplicate abbrlink among selected notes: '+key)
-            notes.add(key)
+            notes[key] = name
         paths[name] = None
         fingerprints[name] = hashlib.sha256(item.read_bytes()).hexdigest()
     require(paths,'Select at least one file')
+    check_routes(root, publish_root, notes)
     moves = {}
     public, copies = plan_images(root, list(paths), vault=vault, moves=moves)
     for name in public:

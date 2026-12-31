@@ -140,12 +140,12 @@ npm.cmd run check
 
 推送 `main` 后，`.github/workflows/deploy.yml` 会自动执行：
 
-1. `npm ci`
-2. `npm run check`
+1. `npm ci --ignore-scripts --no-audit --no-fund`
+2. `node node_modules/hexo/bin/hexo generate --bail --concurrency 1` 和 `npm run check:site`
 3. 上传 `public/`
 4. 发布到 GitHub Pages
 
-不要提交 public、db.json 或 node_modules。日常发布入口为 new_push_fixed.bat，提交之前会展示文件清单并要求确认。
+不要提交 public、db.json 或 node_modules。挂载真实笔记时用 `python -B tools/daily_publish.py --verify` 隔离验证 HEAD，不在联接上直接构建。日常发布入口为 new_push_fixed.bat，确认所选路径后会先验证隔离快照。登记下次发布、撤销和部署核销见[写作与发布](docs/写作与发布.md)。
 
 ## 关键维护约定
 

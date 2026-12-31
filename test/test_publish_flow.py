@@ -2,12 +2,18 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools.daily_publish import execute, git
+from tools import publish_queue as queue
 
 
 class PublishFlow(unittest.TestCase):
     def setUp(self):
+        # The fixture has no Hexo project. Exercise real snapshots, Git and push to a local bare repo.
+        build = patch('tools.publish_snapshot.build_site')
+        self.build = build.start()
+        self.addCleanup(build.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name)
@@ -37,6 +43,106 @@ class PublishFlow(unittest.TestCase):
 
     def run_flow(self, dry=False, ask=lambda _: 'PUBLISH'):
         execute(self.root,self.posts,self.files,dry_run=dry,remote=self.remote,ask=ask)
+
+    def command(self,mode,*args):
+        return execute(self.root,self.posts,list(args),dry_run=False,mode=mode,
+                       remote=self.remote,ask=lambda _: 'PUBLISH')
+
+    def test_conflict_with_other_or_locally_removed_article(self):
+        second = self.posts/'second.md'
+        second.write_text(self.text.replace('testkey','TESTKEY'),encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'Duplicate abbrlink'):
+            self.run_flow(dry=True)
+        git(self.root,'add','--','source/_posts/second.md')
+        git(self.root,'commit','-qm','existing')
+        git(self.root,'push','-q','origin','main')
+        second.unlink()
+        with self.assertRaisesRegex(ValueError,'Duplicate abbrlink'):
+            self.run_flow(dry=True)
+        self.build.assert_not_called()
+
+    def test_handoff_changes(self):
+        key = self.command('--queue',*self.files)
+        self.assertEqual(key,self.command('--queue',*self.files))
+        self.assert_untouched()
+        self.note.write_text(self.text+'still editing',encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'Changed since handoff'):
+            self.command('--queued',key)
+        with self.assertRaisesRegex(ValueError,'Review existing'):
+            self.command('--queue',*self.files)
+        with self.assertRaisesRegex(ValueError,'Review existing'):
+            self.run_flow()
+        self.note.write_text(self.text,encoding='utf8')
+        self.image.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'Changed since handoff'):
+            self.command('--queued',key)
+        self.command('--cancel',key)
+        self.assertFalse(queue.entry(self.root,key).exists())
+        with self.assertRaisesRegex(ValueError,'Review existing'):
+            self.run_flow()
+        self.command('--release',key)
+        queue.check_available(self.root,[self.note.relative_to(self.root).as_posix()])
+        self.build.assert_not_called()
+
+    def test_remote_changes_and_equivalent_publish(self):
+        key = self.command('--queue',*self.files)
+        self.note.write_text(self.text+'remote changes',encoding='utf8')
+        git(self.root,'add','--',self.note.relative_to(self.root).as_posix())
+        git(self.root,'commit','-qm','other revision')
+        git(self.root,'push','-q','origin','main')
+        self.note.write_text(self.text,encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'Published base changed'):
+            self.command('--queued',key)
+        with self.assertRaisesRegex(ValueError,'Different remote version'):
+            self.command('--verified',git(self.root,'rev-parse','HEAD'),key)
+        self.copy.parent.mkdir(parents=True)
+        self.copy.write_bytes(self.image.read_bytes())
+        git(self.root,'add','--',self.note.relative_to(self.root).as_posix(),self.copy.relative_to(self.root).as_posix())
+        git(self.root,'commit','-qm','same public version')
+        git(self.root,'push','-q','origin','main')
+        self.command('--verified',git(self.root,'rev-parse','HEAD'),key)
+        self.assertFalse(queue.entry(self.root,key).exists())
+        with self.assertRaisesRegex(ValueError,'No changes to queue'):
+            self.command('--queue',*self.files)
+
+    def test_batch_and_receipt(self):
+        key = self.command('--queue',*self.files)
+        second = self.posts/'second.md'
+        second.write_text('---\ntitle: second\nabbrlink: second\n---\nbody\n',encoding='utf8')
+        key2 = self.command('--queue','second.md')
+        self.command('--queued',key,key2)
+        self.build.assert_called_once()
+        sha = git(Path(self.remote),'rev-parse','main')
+        self.assertEqual(queue.receipts(self.root)[sha]['ids'],[key,key2])
+        self.assertIn('second.md',git(self.root,'ls-tree','-r','--name-only','HEAD'))
+        with self.assertRaisesRegex(ValueError,'Awaiting verification'):
+            self.command('--queued',key)
+        with self.assertRaisesRegex(ValueError,'awaiting verification'):
+            self.command('--cancel',key)
+        self.command('--verified',sha)
+        self.assertEqual(queue.receipts(self.root),{})
+        self.assertFalse(queue.entry(self.root,key).exists())
+        self.assertFalse(queue.entry(self.root,key2).exists())
+
+    def test_verification_isolated_and_failure_safe(self):
+        def check(folder):
+            self.assertNotEqual(folder,self.root)
+            self.assertFalse((folder/'source/_posts/other.md').exists())
+            self.assertFalse((folder/'source/_posts/Attachments').exists())
+            self.assertEqual((folder/self.copy.relative_to(self.root)).read_bytes(),b'only selected')
+            (folder/self.note.relative_to(self.root)).write_text('modified by plugin')
+            raise ValueError('build failed')
+        self.build.side_effect=check
+        with self.assertRaisesRegex(ValueError,'build failed'):
+            self.run_flow()
+        self.assert_untouched()
+        self.assertEqual(self.note.read_text(encoding='utf8'),self.text)
+
+    def test_mutation_during_build(self):
+        self.build.side_effect=lambda _: self.note.write_text(self.text+'edit',encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'changed after preview'):
+            self.run_flow()
+        self.assert_untouched()
 
     def assert_untouched(self):
         self.assertFalse(self.copy.exists())
